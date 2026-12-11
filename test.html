@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тест · Академія Midea</title><link rel="icon" href="assets/romstal-logo.png">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css">
+<script src="assets/lessons.js"></script><script src="assets/site.js"></script></head>
+<body><div class="wrap narrow">
+<header class="top"></header>
+<div class="crumbs"><a id="back"><span class="l-uk">← До уроку</span><span class="l-en">← Back to lesson</span></a></div>
+<span class="tag" id="tag"></span>
+<h1 id="ttl"></h1>
+<p class="sub" id="intro"></p>
+<div id="login" style="margin-top:24px"></div>
+<div id="quiz" style="display:none;margin-top:24px">
+ <div class="progress"><span id="pc">0 / 0</span><div class="track"><div class="fill" id="pf"></div></div></div>
+ <form id="f"></form>
+ <p class="err" id="warn"><span class="l-uk">Дайте відповідь на всі запитання.</span><span class="l-en">Please answer all questions.</span></p>
+ <button class="btn" id="go" type="button"><span class="l-uk">Завершити тест</span><span class="l-en">Finish the test</span></button>
+ <div id="res"></div>
+</div>
+<footer class="ft">© Romstal · Midea</footer>
+</div>
+<script>
+(function(){
+ var l=SITE.lesson(SITE.param('l')||1);if(!l||l.status!=='open'){location.href='index.html';return}
+ var Q=l.questions;
+ document.getElementById('back').href='lesson.html?l='+l.id;
+ document.getElementById('tag').innerHTML=SITE.t('Урок '+l.id+' · Тест','Lesson '+l.id+' · Test');
+ document.getElementById('ttl').innerHTML=SITE.t(l.title.uk,l.title.en);
+ document.getElementById('intro').innerHTML=SITE.t(Q.length+' запитань, одна правильна відповідь у кожному. Прохідний бал '+SITE.PASS+' %. Приблизно 10 хвилин.',Q.length+' questions, one correct answer each. Pass mark '+SITE.PASS+' %. About 10 minutes.');
+ var f=document.getElementById('f');
+ Q.forEach(function(q,i){var d=document.createElement('div');d.className='q';
+  var h='<h3><em>'+(i+1)+'.</em>'+SITE.t(q.uk,q.en)+'</h3>';
+  q.ou.forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+SITE.t(o,q.oe[j])+'</span></label>'});
+  d.innerHTML=h;f.appendChild(d)});
+ function prog(){var a=f.querySelectorAll('input:checked').length;document.getElementById('pc').textContent=a+' / '+Q.length;document.getElementById('pf').style.width=(a/Q.length*100)+'%'}
+ f.addEventListener('change',function(e){e.target.closest('.q').classList.remove('miss');prog()});prog();
+ function start(){document.getElementById('login').style.display='none';document.getElementById('quiz').style.display='block';SITE.header(document.querySelector('header.top'))}
+ if(SITE.user())start();else SITE.loginForm(document.getElementById('login'),start);
+ var t0=Date.now();
+ document.getElementById('go').onclick=function(){
+  var qs=f.querySelectorAll('.q'),miss=0,ok=0,ans=[],first=null;
+  qs.forEach(function(d){var c=d.querySelector('input:checked');d.classList.toggle('miss',!c);if(!c){miss++;first=first||d}});
+  document.getElementById('warn').style.display=miss?'block':'none';if(miss){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  qs.forEach(function(d,i){var c=d.querySelector('input:checked'),k=Q[i].k,v=+c.value;d.classList.add('done');
+   d.querySelectorAll('input').forEach(function(x){x.disabled=true});
+   var ls=d.querySelectorAll('label');ls[k].classList.add('ok');if(v!==k)ls[v].classList.add('bad');else ok++;ans.push(v===k?1:0)});
+  var p=Math.round(ok/Q.length*100),u=SITE.user(),pass=p>=SITE.PASS,now=new Date().toISOString();
+  var r=SITE.saveResult(l.id,{score:ok,total:Q.length,percent:p,date:now});
+  var sending=SITE.send({ts:now,name:u.name,company:u.company,email:u.email,lesson:l.id,lessonTitle:l.title.uk,score:ok,total:Q.length,percent:p,passed:pass,attempt:r.attempts,minutes:Math.round((Date.now()-t0)/600)/100,answers:ans.join(''),lang:SITE.lang()});
+  var el=document.getElementById('res');el.style.display='block';
+  el.innerHTML='<span class="score">'+ok+' / '+Q.length+' · '+p+' %</span>'+
+   (pass?SITE.t('Вітаємо, '+SITE.esc(u.name)+'! Тест складено.','Congratulations, '+SITE.esc(u.name)+'! You passed.'):SITE.t('Поки що не вистачило до '+SITE.PASS+' %. Перегляньте запитання, позначені червоним, і спробуйте ще раз.','Not quite '+SITE.PASS+' % yet. Review the questions marked in red and try again.'))+
+   '<div class="act">'+(pass?'<a class="btn grad" href="cert.html?l='+l.id+'">'+SITE.t('Отримати сертифікат','Get certificate')+'</a>':'<a class="btn" href="test.html?l='+l.id+'">'+SITE.t('Пройти ще раз','Try again')+'</a>')+
+   '<a class="btn ghost" href="lesson.html?l='+l.id+'">'+SITE.t('До презентації','Back to slides')+'</a><a class="btn ghost" href="index.html">'+SITE.t('Усі уроки','All lessons')+'</a></div><div class="sent" id="sent"></div>';
+  sending.then(function(okSent){if(okSent)document.getElementById('sent').innerHTML=SITE.t('Результат надіслано викладачу.','Your result was sent to the trainer.')});
+  document.getElementById('go').style.display='none';el.scrollIntoView({behavior:'smooth'})};
+})();
+</script></body></html>

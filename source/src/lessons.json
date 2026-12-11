@@ -1,0 +1,16 @@
+[
+ {"id":1,"status":"open","deckSrc":"/mnt/project-files/lesson1/lesson1-midea-vrf.html","questionsSrc":"lesson1-questions.json",
+  "title":{"uk":"Огляд систем Midea VRF","en":"Midea VRF overview"},
+  "desc":{"uk":"Як працює VRF, лінійка ATOM T, V8 PRO, EasyFit V8 і Quantum, ключові технології та вибір серії під об’єкт.","en":"How VRF works, the ATOM T, V8 PRO, EasyFit V8 and Quantum lineup, key technologies and choosing a series for a project."},
+  "duration":{"uk":"1,5 год","en":"1.5 h"},
+  "topics":[
+   {"uk":"Як працює VRF і чим відрізняється від інших рішень","en":"How VRF works and how it compares to other solutions"},
+   {"uk":"Карта лінійки за потужністю","en":"Lineup map by capacity"},
+   {"uk":"ATOM T: VRF для квартири і будинку, гідромодуль","en":"ATOM T: VRF for flats and houses, hydronic module"},
+   {"uk":"V8 PRO і EasyFit V8: каскад, довжини трас і перепади","en":"V8 PRO and EasyFit V8: cascade, piping lengths and height differences"},
+   {"uk":"Quantum: одне велике приміщення","en":"Quantum: one large space"},
+   {"uk":"Внутрішні блоки, керування і розгалуження","en":"Indoor units, controls and branching"},
+   {"uk":"Технології: DC Inverter, EVI, HyperLink, автоадресація","en":"Technologies: DC Inverter, EVI, HyperLink, auto-addressing"},
+   {"uk":"Як обрати серію під об’єкт","en":"How to choose a series for a project"}]},
+ {"id":2,"status":"soon","title":{"uk":"Наступний урок","en":"Next lesson"},"desc":{"uk":"Тема та дата будуть оголошені згодом.","en":"Topic and date will be announced later."}}
+]

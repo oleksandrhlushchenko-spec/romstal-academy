@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Академія Midea · Romstal</title><link rel="icon" href="assets/romstal-logo.png">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css">
+<script src="assets/lessons.js"></script><script src="assets/site.js"></script></head>
+<body><div class="wrap">
+<header class="top"></header>
+<span class="tag"><span class="l-uk">Курс · Midea VRF</span><span class="l-en">Course · Midea VRF</span></span>
+<h1><span class="l-uk">Уроки <span class="c">Midea</span> для проєктувальників</span><span class="l-en"><span class="c">Midea</span> lessons for HVAC designers</span></h1>
+<p class="sub"><span class="l-uk">Презентації уроків, тести після кожного уроку і сертифікат Ромстал за успішне проходження. Матеріали на основі каталогу Romstal VRF V8 2026.</span><span class="l-en">Lesson slides, a test after each lesson and a Romstal certificate when you pass. Based on the Romstal VRF V8 2026 catalogue.</span></p>
+<div class="stats" id="stats"></div>
+<h2><span class="l-uk">Уроки</span><span class="l-en">Lessons</span></h2>
+<div class="grid" id="grid"></div>
+<footer class="ft">© Romstal · Midea</footer>
+</div>
+<script>
+(function(){
+ var R=SITE.results(),g=document.getElementById('grid'),open=0,passed=0,h='';
+ LESSONS.forEach(function(l){
+  if(l.status!=='open'){h+='<div class="card soon"><div class="cov"><div class="num"><small>'+SITE.t('Урок','Lesson')+'</small>'+l.id+'</div></div><div class="bd"><h3>'+SITE.t(l.title.uk,l.title.en)+'</h3><p>'+SITE.t(l.desc.uk,l.desc.en)+'</p><div class="meta"><span class="chip">'+SITE.t('Незабаром','Coming soon')+'</span></div></div></div>';return}
+  open++;var r=R[l.id],st='';
+  if(r){if(r.best>=SITE.PASS){passed++;st='<span class="chip ok">'+SITE.t('Тест складено · ','Test passed · ')+r.best+' %</span>'}else st='<span class="chip no">'+SITE.t('Тест: ','Test: ')+r.best+' %</span>'}
+  else st='<span class="chip">'+SITE.t('Тест не пройдено','Test not taken')+'</span>';
+  h+='<a class="card" href="lesson.html?l='+l.id+'"><div class="cov"><div class="num"><small>'+SITE.t('Урок','Lesson')+'</small>'+l.id+'</div></div><div class="bd"><h3>'+SITE.t(l.title.uk,l.title.en)+'</h3><p>'+SITE.t(l.desc.uk,l.desc.en)+'</p><div class="meta"><span class="chip">'+SITE.t(l.slides+' слайдів',l.slides+' slides')+'</span><span class="chip">'+SITE.t(l.questions.length+' запитань',l.questions.length+' questions')+'</span>'+st+'</div></div></a>';
+ });
+ g.innerHTML=h;
+ document.getElementById('stats').innerHTML='<div class="stat"><b>'+open+'</b><span>'+SITE.t('доступно уроків','lessons available')+'</span></div><div class="stat"><b>'+passed+' / '+open+'</b><span>'+SITE.t('тестів складено','tests passed')+'</span></div>';
+})();
+</script></body></html>
