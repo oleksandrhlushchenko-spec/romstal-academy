@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сертифікат · Академія Midea</title><link rel="icon" href="assets/romstal-logo.png">
+<title>Сертифікат · Академія Ромстал</title><link rel="icon" href="assets/romstal-logo.png">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css">
 <style>
 @page{size:A4 landscape;margin:0}
@@ -31,7 +31,7 @@
  if(!l||!u||!r||r.best<SITE.PASS){c.innerHTML='<div class="panel"><p class="sub">'+SITE.t('Сертифікат доступний після складання тесту на '+SITE.PASS+' % і більше.','The certificate is available after you pass the test with '+SITE.PASS+' % or more.')+'</p><div style="margin-top:16px"><a class="btn" href="test.html?l='+(l?l.id:1)+'">'+SITE.t('До тесту','Go to test')+'</a></div></div>';return}
  var d=new Date(r.bestDate||r.date),ds=d.toLocaleDateString(SITE.lang()==='en'?'en-GB':'uk-UA',{day:'numeric',month:'long',year:'numeric'});
  c.innerHTML='<div class="cert"><img class="lg" src="assets/romstal-logo.png" alt="Romstal">'+
-  '<div class="k">'+SITE.t('Академія Midea','Midea Academy')+'</div><div class="ti">'+SITE.t('Сертифікат','Certificate')+'</div>'+
+  '<div class="k">'+SITE.t('Академія Ромстал','Romstal Academy')+'</div><div class="ti">'+SITE.t('Сертифікат','Certificate')+'</div>'+
   '<div class="pre">'+SITE.t('засвідчує, що','This certifies that')+'</div><div class="nm">'+SITE.esc(u.name)+'</div>'+(u.company?'<div class="co">'+SITE.esc(u.company)+'</div>':'')+
   '<div class="ls">'+SITE.t('успішно пройшов(-ла) навчання та склав(-ла) тест<br>«Урок '+l.id+'. '+l.title.uk+'»','has successfully completed the training and passed the test<br>“Lesson '+l.id+'. '+l.title.en+'”')+'</div>'+
   '<div class="bt"><div><b>'+ds+'</b>Romstal · Midea</div><div class="badge">'+r.best+'%<small>'+SITE.t('РЕЗУЛЬТАТ','SCORE')+'</small></div></div></div>';

@@ -1,5 +1,5 @@
 /**
- * Академія Midea: приймає результати тестів із сайту і записує їх у цю Google Таблицю.
+ * Академія Ромстал: приймає результати тестів із сайту і записує їх у цю Google Таблицю.
  * Встановлення: див. README.md поруч.
  */
 var SHEET = 'Результати';
@@ -34,7 +34,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  return ContentService.createTextOutput('Midea Academy results endpoint is running.');
+  return ContentService.createTextOutput('Romstal Academy results endpoint is running.');
 }
 
 /** Запустіть один раз вручну, щоб створити аркуш із заголовками. */

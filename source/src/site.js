@@ -47,7 +47,7 @@ var SITE = {
     var u = SITE.user();
     el.innerHTML =
       '<a class="brand" href="index.html"><span class="logo"><img src="assets/romstal-logo.png" alt="Romstal"></span>'+
-      '<span class="brand-t">'+SITE.t('<b>Академія Midea</b>Навчання для проєктувальників','<b>Midea Academy</b>Training for HVAC designers')+'</span></a>'+
+      '<span class="brand-t">'+SITE.t('<b>Академія Ромстал</b>Навчання для проєктувальників','<b>Romstal Academy</b>Training for HVAC designers')+'</span></a>'+
       '<div class="top-r">'+
       (u ? '<span class="who">'+SITE.esc(u.name)+'</span><button class="pill-btn" id="logout" type="button">'+SITE.t('Вийти','Log out')+'</button>' : '')+
       '<button class="pill-btn" id="lang" type="button">'+SITE.t('UA · <b>EN</b>','<b>UA</b> · EN')+'</button></div>';

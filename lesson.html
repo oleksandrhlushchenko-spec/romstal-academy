@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок · Академія Midea</title><link rel="icon" href="assets/romstal-logo.png">
+<title>Урок · Академія Ромстал</title><link rel="icon" href="assets/romstal-logo.png">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css">
 <style>
 .nav{display:none;align-items:center;gap:14px;margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(169,199,230,.22);border-radius:40px;padding:8px 10px}
@@ -35,7 +35,7 @@
 <script>
 (function(){
  var l=SITE.lesson(SITE.param('l')||1);if(!l||l.status!=='open'){location.href='index.html';return}
- document.title=l.title.uk+' · Академія Midea';
+ document.title=l.title.uk+' · Академія Ромстал';
  document.getElementById('tag').innerHTML=SITE.t('Урок '+l.id+' · '+l.duration.uk,'Lesson '+l.id+' · '+l.duration.en);
  document.getElementById('ttl').innerHTML=SITE.t(l.title.uk,l.title.en);
  document.getElementById('topics').innerHTML=l.topics.map(function(t){return '<li>'+SITE.t(t.uk,t.en)+'</li>'}).join('');
