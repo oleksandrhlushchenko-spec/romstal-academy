@@ -15,12 +15,11 @@
 4. Розгорнути → Нове розгортання → тип «Веб-додаток». Виконувати від імені: «Я». Доступ: «Усі». Розгорнути.
 5. Скопіюйте URL веб-додатка (закінчується на `/exec`) і надішліть Claude: він впише його в `src/site.js` (`ENDPOINT`) і перезбере сайт.
 
-## 2. Викласти сайт (Netlify, безкоштовно)
-1. Зайдіть на https://app.netlify.com/drop (вхід через Google або email).
-2. Перетягніть папку `site` (або розпакований `site.zip`) у вікно. Сайт отримає адресу вигляду `xxx.netlify.app`.
-3. Site settings → Change site name → наприклад `midea-academy` → адреса `midea-academy.netlify.app`.
-4. Пізніше можна підключити піддомен Ромстала (наприклад `academy.romstal.ua`) у Domain settings, потрібен запис DNS від IT.
-Оновлення: Deploys → перетягнути нову папку `site`.
+## 2. Сайт онлайн (GitHub Pages)
+- Адреса: https://oleksandrhlushchenko-spec.github.io/romstal-academy/
+- Репозиторій: https://github.com/oleksandrhlushchenko-spec/romstal-academy (гілка main, корінь = зібраний сайт, джерела в `source/`).
+- Оновлення: `python3 src/build.py`, скопіювати вміст `site/` у корінь репозиторію, commit і push. Pages оновлюється приблизно за хвилину, кеш браузера до 10 хвилин.
+- Таблиця результатів: «Академія Ромстал · результати тестів» у Google Drive Alex.
 
 ## Новий урок
 Додати запис у `src/lessons.json` (`deckSrc`, `questionsSrc`, назва, опис, теми, `status: "open"`) і запустити `build.py`.
