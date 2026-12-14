@@ -20,7 +20,8 @@
   open++;var r=R[l.id],st='';
   if(r){if(r.best>=SITE.PASS){passed++;st='<span class="chip ok">'+SITE.t('Тест складено · ','Test passed · ')+r.best+' %</span>'}else st='<span class="chip no">'+SITE.t('Тест: ','Test: ')+r.best+' %</span>'}
   else st='<span class="chip">'+SITE.t('Тест не пройдено','Test not taken')+'</span>';
-  h+='<a class="card" href="lesson.html?l='+l.id+'"><div class="cov"><div class="num"><small>'+SITE.t('Урок','Lesson')+'</small>'+l.id+'</div></div><div class="bd"><h3>'+SITE.t(l.title.uk,l.title.en)+'</h3><p>'+SITE.t(l.desc.uk,l.desc.en)+'</p><div class="meta"><span class="chip">'+SITE.t(l.slides+' слайдів',l.slides+' slides')+'</span><span class="chip">'+SITE.t(l.questions.length+' запитань',l.questions.length+' questions')+'</span>'+st+'</div></div></a>';
+  var im=(l.cover||[]).map(function(c){return '<img src="'+c+'" alt="" loading="lazy">'}).join('');
+  h+='<a class="card" href="lesson.html?l='+l.id+'"><div class="cov">'+(im?'<div class="imgs n'+l.cover.length+'">'+im+'</div>':'')+'<div class="num"><small>'+SITE.t('Урок','Lesson')+'</small>'+l.id+'</div></div><div class="bd"><h3>'+SITE.t(l.title.uk,l.title.en)+'</h3><p>'+SITE.t(l.desc.uk,l.desc.en)+'</p><div class="meta"><span class="chip">'+SITE.t(l.slides+' слайдів',l.slides+' slides')+'</span><span class="chip">'+SITE.t(l.questions.length+' запитань',l.questions.length+' questions')+'</span>'+st+'</div></div></a>';
  });
  g.innerHTML=h;
  document.getElementById('stats').innerHTML='<div class="stat"><b>'+open+'</b><span>'+SITE.t('доступно уроків','lessons available')+'</span></div><div class="stat"><b>'+passed+' / '+open+'</b><span>'+SITE.t('тестів складено','tests passed')+'</span></div>';

@@ -45,6 +45,10 @@
     "uk": "Обмеження, терміни і порядок підбору",
     "en": "Limits, terms and the selection workflow"
    }
+  ],
+  "cover": [
+   "lesson0/src/assets/wall.webp",
+   "lesson0/src/assets/v8pro.webp"
   ]
  },
  {
@@ -97,6 +101,11 @@
     "uk": "Як обрати серію під об’єкт",
     "en": "How to choose a series for a project"
    }
+  ],
+  "cover": [
+   "lesson0/src/assets/atom.webp",
+   "lesson0/src/assets/v8easy.webp",
+   "lesson0/src/assets/v8pro.webp"
   ]
  },
  {
@@ -145,6 +154,10 @@
     "uk": "Висновки і гібридні рішення",
     "en": "Conclusions and hybrid solutions"
    }
+  ],
+  "cover": [
+   "lesson2/src/assets/v8pro.webp",
+   "lesson2/src/assets/mars.webp"
   ]
  },
  {
@@ -193,6 +206,9 @@
     "uk": "Живлення, лінія зв’язку, пусконалагодження",
     "en": "Power, communication line, commissioning"
    }
+  ],
+  "cover": [
+   "lesson3/src/assets/atom.webp"
   ]
  }
 ]
