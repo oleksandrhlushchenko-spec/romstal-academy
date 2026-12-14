@@ -344,5 +344,48 @@
   "cover": [
    "lesson6/src/img/large.webp"
   ]
+ },
+ {
+  "id": 7,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson7/lesson7-vrf-design.html",
+  "questionsSrc": "lesson7-questions.json",
+  "title": {
+   "uk": "Підбір і проєктування VRF Midea V8",
+   "en": "Selecting and designing Midea V8 VRF"
+  },
+  "desc": {
+   "uk": "Розрахунковий підбір EasyFit і V8 PRO за техданими: CR, поправки K1 і на обмерзання, траси й рефнети, дозаправка, витік R410A, дренаж, ізоляція, електрика.",
+   "en": "Manual selection of EasyFit and V8 PRO from the tech data: CR, K1 and frosting corrections, piping and branch joints, extra charge, R410A leak check, drainage, insulation, wiring."
+  },
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "topics": [
+   {
+    "uk": "Навантаження, індекси, вибір ВБ за WB",
+    "en": "Loads, capacity indices, IDU choice by WB"
+   },
+   {
+    "uk": "Зовнішній блок: CR, інтерполяція, K1, обмерзання",
+    "en": "Outdoor unit: CR, interpolation, K1, frosting"
+   },
+   {
+    "uk": "Траса: ліміти, діаметри, рефнети, маслопідйомні петлі",
+    "en": "Piping: limits, sizes, branch joints, oil traps"
+   },
+   {
+    "uk": "Дозаправка і перевірка витоку R410A",
+    "en": "Extra charge and R410A leak check"
+   },
+   {
+    "uk": "Розміщення ЗБ, дренаж, ізоляція, електрика",
+    "en": "ODU placement, drainage, insulation, wiring"
+   }
+  ],
+  "cover": [
+   "lesson7/src/img/v8easy.webp"
+  ]
  }
 ]
