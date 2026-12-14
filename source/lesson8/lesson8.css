@@ -1,0 +1,43 @@
+/* ---- lesson 8 additions: real screenshots of Romstal Selector ---- */
+.shot{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45);display:inline-block;max-width:100%;vertical-align:top}
+.shot .bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;background:#e3e9f0;border-bottom:1px solid #cfd8e3}
+.shot .bar i{width:12px;height:12px;border-radius:50%;background:#c3cdd8}.shot .bar i:first-child{background:#ed1d24}.shot .bar i:nth-child(2){background:#f6b23c}.shot .bar i:nth-child(3){background:#2fbf71}
+.shot .bar span{margin-left:14px;font-size:15px;color:#4a6584;background:#fff;border-radius:8px;padding:3px 14px;flex:1;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot.nob .bar{display:none}
+.sw{position:relative;display:block;line-height:0}
+.sw img{display:block;max-width:100%;height:auto}
+.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:linear-gradient(135deg,#ed1d24,#8e4fb8);color:#fff;font-size:22px;font-weight:800;line-height:44px;text-align:center;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(0,0,0,.4);opacity:0;transform:scale(.3)}
+.slide.active .mk{animation:mkpop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+html.static .mk{opacity:1!important;transform:none!important;animation:none!important}
+@keyframes mkpop{to{opacity:1;transform:scale(1)}}
+.mkbox{position:absolute;border:4px solid #ed1d24;border-radius:12px;box-shadow:0 0 0 4px rgba(237,29,36,.18);opacity:0}
+.slide.active .mkbox{animation:fin .5s forwards}html.static .mkbox{opacity:1!important;animation:none!important}
+.cap{font-size:18px;color:#9db7d6;margin-top:10px;line-height:1.35}
+/* numbered points next to a screenshot */
+.pts{display:grid;gap:14px}
+.pt{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:16px;padding:14px 18px;opacity:0}
+.slide.active .pt{animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}html.static .pt{opacity:1!important;animation:none!important}
+.pt em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ed1d24,#8e4fb8);font-size:19px;font-weight:800;color:#fff}
+.pt p{font-size:21px;line-height:1.4;color:#d5e5f6}.pt p b{color:#fff}
+.pt.n em{background:linear-gradient(135deg,#31aee8,#1d6fb0)}
+.pts.sm .pt{padding:11px 16px}.pts.sm .pt p{font-size:19.5px}
+.shotcol{display:flex;flex-direction:column;align-items:flex-start}
+.shots2{display:grid;gap:26px;align-items:start}
+.sl8 h2{margin-bottom:22px}
+/* sections overview tiles */
+.secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc{border-radius:20px;padding:20px 24px;color:#fff;opacity:0}
+.sc h3{font-size:27px;font-weight:800}.sc p{font-size:20px;line-height:1.38;color:rgba(255,255,255,.88);margin-top:4px}
+.slide.active .sc{animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}html.static .sc{opacity:1!important;animation:none!important}
+.sc.hp{background:linear-gradient(90deg,#1d6fb0,#a10e19)}.sc.ht{background:linear-gradient(90deg,#1d6fb0,#7d1540)}
+.sc.ac{background:linear-gradient(90deg,#0b7cc0,#035591)}.sc.vt{background:linear-gradient(90deg,#0b7cc0,#06666a)}
+.sc.iv{background:linear-gradient(90deg,#0b7cc0,#167a3a)}.sc.pr{background:linear-gradient(90deg,#31aee8,#8e4fb8)}
+.url{display:inline-block;font-size:30px;font-weight:800;color:#fff;background:rgba(49,174,232,.16);border:1px solid rgba(49,174,232,.5);border-radius:16px;padding:12px 26px;margin-top:6px}
+.title-grid .shot{transform:perspective(1600px) rotateY(-8deg)}
+.calc{font-size:21px;line-height:1.45;color:#d5e5f6;background:rgba(49,174,232,.1);border-left:5px solid #31aee8;border-radius:12px;padding:12px 18px;margin-top:14px}
+.calc b{color:#fff}
+.calc.r{border-left-color:#ed1d24;background:rgba(237,29,36,.1)}
+.slide.sl8{padding:54px 90px 110px}
+.sl8 h2{font-size:52px;margin:16px 0 24px}
+.sl8 .note{margin-top:16px;font-size:19px}
+.pts.c3{grid-template-columns:repeat(3,1fr);margin-top:20px}.pts.c2{grid-template-columns:1fr 1fr;margin-top:20px}
