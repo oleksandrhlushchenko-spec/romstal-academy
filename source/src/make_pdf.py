@@ -11,7 +11,6 @@
 """
 import hashlib, io, json, os, sys
 from PIL import Image
-from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, '..', 'pdf-cache')
@@ -50,6 +49,10 @@ def main(only=None):
     lessons = [l for l in json.load(open(os.path.join(HERE, 'lessons.json'))) if l['status'] == 'open']
     if only:
         lessons = [l for l in lessons if l['id'] in only]
+    todo = [l for l in lessons for lang in ('uk', 'en') if not (os.path.exists(os.path.join(CACHE, pdf_name(l['id'], lang)) + '.sha') and open(os.path.join(CACHE, pdf_name(l['id'], lang)) + '.sha').read() == deck_hash(l['deckSrc']))]
+    if not todo:
+        return
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = None
         for l in lessons:

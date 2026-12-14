@@ -254,5 +254,52 @@
   "cover": [
    "lesson4/src/img/odu_t.webp"
   ]
+ },
+ {
+  "id": 5,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson5/lesson5-ecoheat-16.html",
+  "questionsSrc": "lesson5-questions.json",
+  "title": {
+   "uk": "Romstal EcoHeat 500: теплові насоси до 16 кВт",
+   "en": "Romstal EcoHeat 500: heat pumps up to 16 kW"
+  },
+  "desc": {
+   "uk": "Arctic Split R32 і Arctic Mono R290 8–16 кВт для приватних будинків: опалення, охолодження і ГВП, вода до +75 °C, робота до −25 °C.",
+   "en": "Arctic Split R32 and Arctic Mono R290, 8–16 kW, for private houses: heating, cooling and DHW, water up to +75 °C, operation down to −25 °C."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Принцип роботи теплового насоса і як читати A7W35, A−7W55",
+    "en": "How a heat pump works and how to read A7W35, A−7W55"
+   },
+   {
+    "uk": "Лінійка: Split R32 (настінний і All-in-One) та Mono R290",
+    "en": "Lineup: Split R32 (wall-mounted and All-in-One) and Mono R290"
+   },
+   {
+    "uk": "Технології: три режими, ГВП до +75 °C, рекуперація",
+    "en": "Technologies: three modes, DHW up to +75 °C, heat recovery"
+   },
+   {
+    "uk": "Монтаж спліт і моноблока: траси, буфер, теплообмінник",
+    "en": "Split and monoblock installation: piping, buffer, heat exchanger"
+   },
+   {
+    "uk": "Підбір: точка бівалентності, бойлер ГВП, гідравліка, AquaLink",
+    "en": "Selection: bivalent point, DHW tank, hydronics, AquaLink"
+   },
+   {
+    "uk": "Типове рішення техвідділу Ромстал",
+    "en": "Romstal technical department typical layout"
+   }
+  ],
+  "cover": [
+   "lesson5/src/img/mono.webp"
+  ]
  }
 ]
