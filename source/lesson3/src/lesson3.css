@@ -108,3 +108,6 @@ table.gl.c{font-size:27px}
 .refnet .lb text{fill:#c4d8ee;font-size:30px;font-weight:700;font-family:Montserrat}
 .kp.one .k.rf b{font-size:52px}.kp.one .k.rf span{font-size:21px}
 .k b span{display:inline!important;font-size:inherit!important;margin:0!important;color:inherit!important}
+.warn.okb{background:rgba(47,191,113,.12);border-color:rgba(47,191,113,.55)}.warn.okb>b{background:#2fbf71}
+html.static .slide .fs,html.static .slide .ty,html.static .slide .av,html.static .slide .ck,html.static .slide .tool,html.static .slide .pl,html.static .slide .stp,html.static .slide .tp{opacity:1!important;animation:none!important}
+html.static .chart .draw{stroke-dashoffset:0!important;animation:none!important}
