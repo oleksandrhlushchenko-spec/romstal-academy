@@ -8,6 +8,11 @@ var SITE = {
 (function(){
   var L = localStorage.getItem('deckLang') || 'uk';
   document.documentElement.lang = L;
+  /* Тема: темна за замовчуванням, світла як на Romstal Clima */
+  var TH = localStorage.getItem('siteTheme') === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', TH);
+  SITE.theme = function(){ return document.documentElement.getAttribute('data-theme'); };
+  SITE.toggleTheme = function(){ var t = SITE.theme()==='light'?'dark':'light'; localStorage.setItem('siteTheme', t); document.documentElement.setAttribute('data-theme', t); };
   SITE.lang = function(){ return document.documentElement.lang; };
   SITE.setLang = function(l){ localStorage.setItem('deckLang', l); document.documentElement.lang = l; document.dispatchEvent(new Event('langchange')); };
   SITE.toggleLang = function(){ SITE.setLang(SITE.lang()==='uk'?'en':'uk'); };
@@ -50,8 +55,12 @@ var SITE = {
       '<span class="brand-t">'+SITE.t('<b>Академія Ромстал</b>Навчання для проєктувальників','<b>Romstal Academy</b>Training for HVAC designers')+'</span></a>'+
       '<div class="top-r">'+
       (u ? '<span class="who">'+SITE.esc(u.name)+'</span><button class="pill-btn" id="logout" type="button">'+SITE.t('Вийти','Log out')+'</button>' : '')+
+      '<button class="thm" id="thm" type="button" aria-label="Світла / темна тема" title="Світла / темна тема">'+
+      '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'+
+      '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>'+
       '<button class="pill-btn" id="lang" type="button">'+SITE.t('UA · <b>EN</b>','<b>UA</b> · EN')+'</button></div>';
     el.querySelector('#lang').onclick = SITE.toggleLang;
+    el.querySelector('#thm').onclick = SITE.toggleTheme;
     var lo = el.querySelector('#logout'); if(lo) lo.onclick = SITE.logout;
   };
 
@@ -72,7 +81,7 @@ var SITE = {
     };
   };
 
-  addEventListener('storage', function(e){ if(e.key==='deckLang' && e.newValue) document.documentElement.lang = e.newValue; });
+  addEventListener('storage', function(e){ if(e.key==='deckLang' && e.newValue) document.documentElement.lang = e.newValue; if(e.key==='siteTheme') document.documentElement.setAttribute('data-theme', e.newValue==='light'?'light':'dark'); });
 
   document.addEventListener('DOMContentLoaded', function(){
     var h = document.querySelector('header.top'); if(h) SITE.header(h);
