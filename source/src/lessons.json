@@ -387,5 +387,48 @@
   "cover": [
    "lesson7/src/img/v8easy.webp"
   ]
+ },
+ {
+  "id": 8,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson8/lesson8-romstal-selector.html",
+  "questionsSrc": "lesson8-questions.json",
+  "title": {
+   "uk": "Підбір у Romstal Selector",
+   "en": "Selecting in Romstal Selector"
+  },
+  "desc": {
+   "uk": "Онлайн-підбір обладнання Romstal: теплові насоси, котли й тепла підлога, кондиціонування і фанкойли, вентиляція, інвертори. Специфікація з артикулами, проєкт і звіт PDF.",
+   "en": "Online selection of Romstal equipment: heat pumps, boilers and underfloor heating, air conditioning and fan coils, ventilation, inverters. Itemised specification, project and PDF report."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Вхід, головний екран, налаштування",
+    "en": "Sign-in, main screen, settings"
+   },
+   {
+    "uk": "Теплові насоси: тепловтрати, бівалентність, енергія",
+    "en": "Heat pumps: heat loss, bivalence, energy"
+   },
+   {
+    "uk": "Котли, тепла підлога, вентиляція, інвертори",
+    "en": "Boilers, underfloor heating, ventilation, inverters"
+   },
+   {
+    "uk": "Кондиціонування: спліт, ATOM T, V8, Quantum",
+    "en": "Air conditioning: split, ATOM T, V8, Quantum"
+   },
+   {
+    "uk": "Проєкт, звіт PDF і межі програми",
+    "en": "Project, PDF report and program limits"
+   }
+  ],
+  "cover": [
+   "lesson8/src/img/main.webp"
+  ]
  }
 ]
