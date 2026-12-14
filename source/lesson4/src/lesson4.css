@@ -1,0 +1,58 @@
+/* ---- lesson 4 additions ---- */
+.map .row.hl .rl b{color:#ff8a8f}
+/* concept scheme */
+.qsys{width:100%;height:auto;display:block}
+.qsys .hall{fill:rgba(49,174,232,.06);stroke:rgba(169,199,230,.35);stroke-width:2;stroke-dasharray:8 6}
+.qsys .hl{fill:#9db7d6;font-size:22px;font-weight:600}
+.qsys .duct rect{fill:#2a4566;stroke:#5f84ad;stroke-width:2}
+.qsys .grills rect{fill:#7fd0f5}
+.qsys .flow path{stroke:#7fd0f5;stroke-width:4;stroke-dasharray:8 10;fill:none;opacity:.8}
+.slide.active .qsys .flow path{animation:qdash 1.2s linear infinite}
+@keyframes qdash{to{stroke-dashoffset:-36}}
+html.static .qsys .flow path{animation:none}
+.qsys .idu rect{fill:#e9eef3;stroke:#fff;stroke-width:2}.qsys .idu text{fill:#0f2a4d;font-size:26px;font-weight:800;text-anchor:middle}
+.qsys .pipe{fill:none;stroke:#d48a52;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.qsys .brn{fill:#ed1d24}
+.qsys .odu rect{fill:#e9eef3}.qsys .odu circle{fill:#1d2c40;stroke:#9aa9b8;stroke-width:3}
+.qsys .lb{fill:#fff;font-size:26px;font-weight:700}.qsys .lb.sm{font-size:20px;fill:#9db7d6;font-weight:600}
+/* ESP levels */
+.lvls{display:flex;align-items:flex-end;gap:8px;height:430px;padding-top:40px}
+.lvb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.lvb i{display:block;width:100%;height:var(--h);background:linear-gradient(180deg,#31aee8,#1a5f99);border-radius:6px 6px 0 0;transform-origin:bottom;transform:scaleY(0)}
+.slide.active .lvb i{animation:lvup .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:inherit}
+html.static .lvb i{transform:none;animation:none}
+@keyframes lvup{to{transform:scaleY(1)}}
+.lvb b{position:absolute;bottom:calc(var(--h) + 6px);font-size:15px;font-weight:700;color:#c4d8ee;white-space:nowrap}
+.lvb span{font-size:16px;color:#7f9bbb;margin-top:8px;font-weight:600}
+.lvb.d1 i{background:linear-gradient(180deg,#45c0f5,#31aee8);box-shadow:0 0 24px rgba(49,174,232,.7)}
+.lvb.d2 i{background:linear-gradient(180deg,#ff5a60,#8e4fb8);box-shadow:0 0 24px rgba(237,29,36,.6)}
+.lvb.d1 b,.lvb.d2 b{color:#fff;font-size:18px}
+.lvcap{font-size:22px;color:#c4d8ee;margin-top:18px;line-height:1.4}
+.lvcap .c1{color:#45c0f5}.lvcap .c2{color:#ff7a80}
+/* piping building */
+.pbld{width:100%;height:auto;display:block}
+.pbld .bl{fill:rgba(255,255,255,.04);stroke:#5f84ad;stroke-width:3}
+.pbld .fl{stroke:rgba(169,199,230,.3);stroke-width:2}
+.pbld .odu rect{fill:#e9eef3}.pbld .odu circle{fill:#1d2c40}
+.pbld .iu{fill:#e9eef3}
+.pbld .pipe{fill:none;stroke:#d48a52;stroke-width:7;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.slide.active .pbld .pipe{animation:pdraw 2.4s .4s ease forwards}html.static .pbld .pipe{stroke-dashoffset:0;animation:none}
+@keyframes pdraw{to{stroke-dashoffset:0}}
+.pbld .dim path{stroke:#31aee8;stroke-width:3;fill:none}
+.pbld .dim text{fill:#7fd0f5;font-size:24px;font-weight:700;text-anchor:middle}
+.pbld .dim.l text{fill:#f2b48a}
+/* formula */
+.formula{font-size:30px;font-weight:700;background:rgba(49,174,232,.1);border:1px solid rgba(49,174,232,.45);border-radius:18px;padding:24px 30px;margin-bottom:26px;line-height:1.45}
+.formula sub{font-size:.6em}
+/* lists */
+.avd.one{grid-template-columns:1fr;gap:14px}
+.av.ok i{background:#2fbf71;font-size:26px}
+.ty.sv h3{font-size:28px}.ty.sv p{font-size:22px;line-height:1.4;color:#c4d8ee;margin-top:12px}
+.tys .ty.sv:nth-child(n+4){border-left-color:#8e4fb8}
+.ty.sv h3 span,.ty.sv p span{font-size:inherit;color:inherit;margin:0;font-weight:inherit}
+.ty.sv{padding:34px 36px;min-height:300px}.ty.sv h3{font-size:32px}.ty.sv p{font-size:27px}
+.fill .card{padding:32px 36px}.fill .card h3{font-size:34px;margin-bottom:10px}.fill .card li{font-size:27px;line-height:1.45;margin-top:14px}.fill .card li::before{top:15px}
+.fill .card.sm2 li{font-size:26px}.fill .note{font-size:24px;margin-top:34px}
+.fill table.gl.sm{font-size:24px}.fill table.lim{font-size:25px}.fill table.lim td,.fill table.lim th{padding:16px 20px}
+.fill .formula{font-size:32px}
+.qsys .zone{stroke:rgba(169,199,230,.35);stroke-width:2;stroke-dasharray:6 6}

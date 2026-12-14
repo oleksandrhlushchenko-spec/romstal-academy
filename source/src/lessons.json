@@ -210,5 +210,52 @@
   "cover": [
    "lesson3/src/assets/atom.webp"
   ]
+ },
+ {
+  "id": 4,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson4/lesson4-quantum.html",
+  "questionsSrc": "lesson4-questions.json",
+  "title": {
+   "uk": "Midea Quantum: великі приміщення і промислові об’єкти",
+   "en": "Midea Quantum: large spaces and industrial sites"
+  },
+  "desc": {
+   "uk": "Quantum для цехів, складів і торгових залів: один зовнішній блок 28–56 кВт, до 4 внутрішніх, високонапірні канальні MHG до 400 Па.",
+   "en": "Quantum for production halls, warehouses and sales floors: one 28–56 kW outdoor unit, up to 4 indoor units, MHG high static ducted units up to 400 Pa."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Місце Quantum у лінійці і принцип системи",
+    "en": "Where Quantum fits and how the system works"
+   },
+   {
+    "uk": "Зовнішні блоки MOUG і канальні MHG, таблиця комбінацій",
+    "en": "MOUG outdoor units, MHG ducted units, combination table"
+   },
+   {
+    "uk": "Технології: DC Inverter, EVI, −30 °C, 80 Па, резерв датчиків",
+    "en": "Technologies: DC Inverter, EVI, −30 °C, 80 Pa, sensor backup"
+   },
+   {
+    "uk": "MHG: тиск 0–400 Па, постійна витрата, дренаж, плата розширення, УФ і H13",
+    "en": "MHG: 0–400 Pa ESP, constant airflow, drainage, expansion board, UV and H13"
+   },
+   {
+    "uk": "Траси, дозаправка, монтаж ЗБ і ВБ, живлення і зв’язок",
+    "en": "Piping, additional charge, ODU and IDU installation, power and wiring"
+   },
+   {
+    "uk": "Застосування на промислових об’єктах",
+    "en": "Applications on industrial sites"
+   }
+  ],
+  "cover": [
+   "lesson4/src/img/odu_t.webp"
+  ]
  }
 ]
