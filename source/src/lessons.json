@@ -146,5 +146,53 @@
     "en": "Conclusions and hybrid solutions"
    }
   ]
+ },
+ {
+  "id": 3,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson3/lesson3-atom-t-install.html",
+  "questionsSrc": "lesson3-questions.json",
+  "title": {
+   "uk": "ATOM T: монтаж і пусконалагодження",
+   "en": "ATOM T: installation and commissioning"
+  },
+  "desc": {
+   "uk": "Порядок монтажу міні-VRF ATOM T: сумісність, розміщення, проєктування трас, пайка, опресування, вакуум, електрика і пуск.",
+   "en": "Installing the ATOM T mini VRF: compatibility, placement, piping design, brazing, pressure test, vacuum, wiring and start-up."
+  },
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "topics": [
+   {
+    "uk": "Порядок монтажу і вимоги до R32",
+    "en": "Installation sequence and R32 rules"
+   },
+   {
+    "uk": "Транспортування, габарити, сумісність IDU і гідромодуля",
+    "en": "Transport, dimensions, IDU and hydraulic module compatibility"
+   },
+   {
+    "uk": "Розміщення блоків і сервісні зазори",
+    "en": "Unit placement and service clearances"
+   },
+   {
+    "uk": "Допустимі довжини, діаметри, рефнет FQZHN-01D",
+    "en": "Permitted lengths, pipe sizes, FQZHN-01D branch joint"
+   },
+   {
+    "uk": "Монтаж ODU та IDU, типові помилки",
+    "en": "Installing ODU and IDU, typical mistakes"
+   },
+   {
+    "uk": "Пайка з азотом, продувка, опресування, вакуум",
+    "en": "Nitrogen brazing, purging, pressure test, vacuum"
+   },
+   {
+    "uk": "Живлення, лінія зв’язку, пусконалагодження",
+    "en": "Power, communication line, commissioning"
+   }
+  ]
  }
 ]
