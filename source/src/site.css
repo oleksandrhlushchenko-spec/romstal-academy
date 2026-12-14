@@ -121,3 +121,18 @@ html[data-theme=light] #res{background:#eaf5fc;border-color:#9fd3f1;color:#16202
 html[data-theme=light] #res .score{color:#0068a8}html[data-theme=light] #res .sent{color:#5a6573}
 html[data-theme=light] .nav{background:#f1f5fa!important;border-color:#dde4ec!important}html[data-theme=light] .nav .cnt{color:#16202c!important}
 html[data-theme=light] .cert{box-shadow:0 20px 50px -20px rgba(16,40,70,.35);border:1px solid #dde4ec}
+
+/* ===== Фото обладнання на картках уроків ===== */
+.card .cov{position:relative;overflow:hidden}
+.card .cov .num{position:relative;z-index:1}
+.card .cov .imgs{position:absolute;right:14px;bottom:8px;top:14px;left:42%;display:flex;align-items:flex-end;justify-content:flex-end}
+.card .cov .imgs img{height:100%;max-height:128px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));transition:transform .4s cubic-bezier(.2,.7,.3,1)}
+.card .cov .imgs.n2 img,.card .cov .imgs.n3 img{max-width:60%}
+.card .cov .imgs img+img{margin-left:-14%}
+.card .cov .imgs img:first-child{max-height:96px}
+.card .cov .imgs.n1 img:first-child{max-height:128px}
+a.card:hover .cov .imgs img{transform:translateY(-3px) scale(1.03)}
+html[data-theme=light] .card .cov .imgs img{filter:drop-shadow(0 10px 12px rgba(16,40,70,.22))}
+.card .cov .imgs{left:44%}
+.card .cov .imgs.n3 img{max-width:42%;max-height:100px}
+.card .cov .imgs.n3 img:last-child{max-height:118px}
