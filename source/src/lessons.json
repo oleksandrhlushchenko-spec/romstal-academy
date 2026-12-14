@@ -301,5 +301,48 @@
   "cover": [
    "lesson5/src/img/mono.webp"
   ]
+ },
+ {
+  "id": 6,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson6/lesson6-ecoheat-mars.html",
+  "questionsSrc": "lesson6-questions.json",
+  "title": {
+   "uk": "Romstal EcoHeat 500 Mars: теплові насоси 35–70 кВт",
+   "en": "Romstal EcoHeat 500 Mars: heat pumps 35–70 kW"
+  },
+  "desc": {
+   "uk": "Комерційні моноблоки на R290 Mars 35 і Mars Large 50/70: вода до +85 °C, робота до −25 °C, каскад до 8 блоків.",
+   "en": "Commercial R290 monoblocks Mars 35 and Mars Large 50/70: water up to +85 °C, operation down to −25 °C, cascade up to 8 units."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Лінійка і маркування: Mars 35, Mars Large 50/70",
+    "en": "Lineup and model codes: Mars 35, Mars Large 50/70"
+   },
+   {
+    "uk": "Технології: EVI, два контури, R290, вода до +85 °C",
+    "en": "Technologies: EVI, two circuits, R290, water up to +85 °C"
+   },
+   {
+    "uk": "Продуктивність і COP за таблицями техданих",
+    "en": "Capacity and COP from the tech data tables"
+   },
+   {
+    "uk": "Підбір: точка бівалентності, години опалення, буфер",
+    "en": "Selection: bivalent point, heating hours, buffer"
+   },
+   {
+    "uk": "Гідравліка, каскад і керування",
+    "en": "Hydronics, cascade and controls"
+   }
+  ],
+  "cover": [
+   "lesson6/src/img/large.webp"
+  ]
  }
 ]
