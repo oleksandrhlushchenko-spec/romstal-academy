@@ -24,6 +24,7 @@
 </div>
 <div class="bar">
  <button class="btn ghost" id="fs" type="button"><span class="l-uk">⛶ На весь екран</span><span class="l-en">⛶ Full screen</span></button>
+ <span id="pdf"></span>
  <span class="hint"><span class="l-uk">Також працюють клавіші ← → і клік по слайду.</span><span class="l-en">Arrow keys and clicking the slide also work.</span></span>
 </div>
 <div class="two">
@@ -42,6 +43,9 @@
  var r=SITE.results()[l.id];
  document.getElementById('tinfo').innerHTML=SITE.t(l.questions.length+' запитань, прохідний бал '+SITE.PASS+' %.',l.questions.length+' questions, pass mark '+SITE.PASS+' %.')+(r?'<br>'+SITE.t('Ваш найкращий результат: <b>'+r.best+' %</b>','Your best result: <b>'+r.best+' %</b>'):'');
  document.getElementById('tgo').href='test.html?l='+l.id;
+ if(l.pdf){var pd=document.getElementById('pdf');
+  pd.innerHTML=(l.pdf.uk?'<a class="btn ghost" href="'+l.pdf.uk+'" download>'+SITE.t('⤓ PDF українською','⤓ PDF Ukrainian')+'</a> ':'')+(l.pdf.en?'<a class="btn ghost" href="'+l.pdf.en+'" download>'+SITE.t('⤓ PDF англійською','⤓ PDF English')+'</a>':'');
+  pd.style.display='contents'}
  var fr=document.getElementById('deck'),seek=document.getElementById('seek'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next'),n=l.slides;
  var start=parseInt(localStorage.getItem('slidePos'+l.id))||1;
  fr.src=l.deck+'#'+start;
