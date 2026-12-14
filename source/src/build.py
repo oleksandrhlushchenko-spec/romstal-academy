@@ -41,7 +41,9 @@ for l in lessons:
         for c in l.pop('cover'):
             name = os.path.basename(c)
             dst = os.path.join(imgdir, name)
-            if not os.path.exists(dst):
+            if c.endswith('.svg'):
+                shutil.copy(os.path.join('/mnt/project-files', c), dst)
+            elif not os.path.exists(dst):
                 im = Image.open(os.path.join('/mnt/project-files', c))
                 im.thumbnail((480, 320)); im.save(dst, 'WEBP', quality=88)
             out.append('assets/img/' + name)
