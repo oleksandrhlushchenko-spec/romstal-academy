@@ -1,9 +1,9 @@
 import json, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = [
- ("До якого обладнання НЕ можна підключати ATOM T?", "Which equipment must NOT be connected to ATOM T?",
-  ["Канальні внутрішні блоки", "Гідромодуль", "Комплект AHU для припливної установки", "Настінні блоки"],
-  ["Ducted indoor units", "Hydraulic module", "AHU kit for an air handler", "Wall-mounted units"], 2),
+ ("До яких зовнішніх блоків ATOM T можна підключити гідромодуль?", "Which ATOM T outdoor units can take a hydraulic module?",
+  ["Тільки 8 і 10 кВт", "Тільки 12, 14 і 16 кВт", "До всіх моделей 8–16 кВт", "Гідромодуль не підключається до ATOM T"],
+  ["Only 8 and 10 kW", "Only 12, 14 and 16 kW", "All 8–16 kW models", "A hydraulic module cannot be connected"], 1),
  ("Як можна підключити комплект ГВП (DHW Kit) до ATOM T?", "How can a DHW Kit be connected to ATOM T?",
   ["Окремо, без інших блоків", "Тільки разом з VRF IDU", "Тільки разом з AHU Kit", "Його взагалі не можна підключати"],
   ["Alone, without other units", "Only together with VRF IDUs", "Only together with an AHU Kit", "It cannot be connected at all"], 1),

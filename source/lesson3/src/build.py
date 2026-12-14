@@ -202,11 +202,11 @@ types = [('Компактні касетні 4-потокові', 'Compact 4-way
          ('Гідромодуль', 'Hydraulic module', '16 кВт', '16 kW'),
          ('Гідромодуль з баком ГВП', 'Hydraulic module with DHW tank', '10 / 16 кВт', '10 / 16 kW'),
          ('Комплект ГВП (DHW Kit) + бак', 'DHW Kit + tank', '12,3 кВт', '12.3 kW')]
-S('%s%s<div class="tys a">%s</div><div class="warn a"><b>!</b><p>%s</p></div>' % (
+S('%s%s<div class="tys a">%s</div><div class="warn okb a"><b>+</b><p>%s</p></div>' % (
     st('pre'), h2('Що можна підключити до ATOM T', 'What can be connected to ATOM T'),
     ''.join('<div class="ty" style="animation-delay:%.2fs"><h3>%s</h3><span>%s</span></div>' % (0.3 + i * 0.1, T(a, b), T(c, d)) for i, (a, b, c, d) in enumerate(types)),
-    T('ATOM T <b>не підключають до комплекту AHU</b>: у блоці немає датчика високого тиску, потрібного для захисту компресора в такій схемі.',
-      'ATOM T <b>cannot be connected to an AHU kit</b>: the unit has no high-pressure sensor required to protect the compressor in that configuration.')), 'big')
+    T('ATOM T також працює з <b>комплектом AHU Kit</b> для припливної установки. Схему і потужність AHU перевіряйте в Selecta.',
+      'ATOM T also works with an <b>AHU Kit</b> for an air handling unit. Check the layout and AHU capacity in Selecta.')), 'big')
 
 # ================================================================ 8 Combination ratio
 S('''%s%s<div class="grid g2 a" style="gap:40px">
@@ -544,7 +544,7 @@ S('%s%s<div class="chk a">%s</div>%s' % (st('com'), h2('Чек-лист пере
          'Use the megger on power terminals only. Never test the P–Q communication line with a megger.')))
 
 # ================================================================ 34 Takeaways
-take = [('ATOM T: 8–16 кВт, 220 В, R32. Не підключається до AHU Kit, DHW Kit — тільки разом з VRF IDU.', 'ATOM T: 8–16 kW, 220 V, R32. No AHU Kit; DHW Kit only together with VRF IDUs.'),
+take = [('ATOM T: 8–16 кВт, 220 В, R32. Гідромодуль — тільки з ODU від 12 кВт, DHW Kit — тільки разом з VRF IDU, є AHU Kit.', 'ATOM T: 8–16 kW, 220 V, R32. Hydraulic module only with 12 kW+ ODUs, DHW Kit only with VRF IDUs, AHU Kit supported.'),
         ('Траса до 100 м (14/16 кВт), від першого рефнету ≤ 20 м, перепад ODU вище до 30 м.', 'Piping up to 100 m (14/16 kW), ≤ 20 m after the first joint, ODU above up to 30 m.'),
         ('Один рефнет на всю серію — FQZHN-01D, правило 500 мм.', 'One branch joint for the whole range: FQZHN-01D, 500 mm rule.'),
         ('Пайка з азотом 0,02–0,03 МПа, продувка 0,5 МПа.', 'Brazing with nitrogen at 0.02–0.03 MPa, purging at 0.5 MPa.'),
