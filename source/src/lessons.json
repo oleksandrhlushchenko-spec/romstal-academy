@@ -516,5 +516,48 @@
   "cover": [
    "lesson10/src/img/odu2.webp"
   ]
+ },
+ {
+  "id": 11,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson11/lesson11-midea-ventilation.html",
+  "questionsSrc": "lesson11-questions.json",
+  "cover": [
+   "lesson11/src/img/doc_hrv.webp"
+  ],
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "title": {
+   "uk": "Вентиляція з Midea VRF: рекуператори HRV і AHU Kit",
+   "en": "Ventilation with Midea VRF: HRV recuperators and AHU Kit"
+  },
+  "desc": {
+   "uk": "Рекуператори Midea HRV 200–2000 м³/год: принцип, режими, автоматика, захисти, підбір і монтаж. AHU Kit: як підключити припливну DX-установку до зовнішнього блока VRF, сумісність, підбір і керування.",
+   "en": "Midea HRV recuperators 200–2000 m³/h: principle, modes, controls, protections, selection and installation. AHU Kit: how to connect a DX air handler to a VRF outdoor unit, compatibility, selection and control."
+  },
+  "topics": [
+   {
+    "uk": "Навіщо рекуператор у проєкті з VRF",
+    "en": "Why a recuperator in a VRF project"
+   },
+   {
+    "uk": "Лінійка HRV, ККД, фільтри, режими і байпас",
+    "en": "HRV range, efficiency, filters, modes and bypass"
+   },
+   {
+    "uk": "Авто-швидкість, захист від морозу, інтеграція у VRF",
+    "en": "Auto speed, frost protection, VRF integration"
+   },
+   {
+    "uk": "Підбір за кривою вентилятора і розрахунок тепла",
+    "en": "Selection on the fan curve and heat calculation"
+   },
+   {
+    "uk": "AHU Kit: схеми, сумісність, підбір, керування, монтаж",
+    "en": "AHU Kit: schemes, compatibility, selection, control, installation"
+   }
+  ]
  }
 ]
