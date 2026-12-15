@@ -430,5 +430,48 @@
   "cover": [
    "lesson8/src/img/main.webp"
   ]
+ },
+ {
+  "id": 9,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson9/lesson9-hp-piping.html",
+  "questionsSrc": "lesson9-questions.json",
+  "title": {
+   "uk": "Обв’язка теплових насосів до 16 кВт",
+   "en": "Piping heat pumps up to 16 kW"
+  },
+  "desc": {
+   "uk": "Розділювальний теплообмінник моноблока: підбір, недогрів і режими опалення, охолодження, ГВП, відтайки. Буфер BCE: 2-, 3- і 4-трубне під’єднання, розворот потоків і як його уникнути.",
+   "en": "The monoblock separation heat exchanger: sizing, approach and heating, cooling, DHW and defrost modes. BCE buffer: 2-, 3- and 4-pipe connection, flow reversal and how to avoid it."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Типова схема техвідділу Ромстал",
+    "en": "Romstal typical piping scheme"
+   },
+   {
+    "uk": "Розділювальний ТО: навіщо і як підібрати",
+    "en": "Separation HX: why and how to size it"
+   },
+   {
+    "uk": "Режими ТО: опалення, холод, ГВП, відтайка",
+    "en": "HX modes: heating, cooling, DHW, defrost"
+   },
+   {
+    "uk": "Керування, тиск, заповнення",
+    "en": "Controls, pressure, filling"
+   },
+   {
+    "uk": "Буфер: 2-, 3-, 4-трубна схема і розворот потоків",
+    "en": "Buffer: 2-, 3-, 4-pipe schemes and flow reversal"
+   }
+  ],
+  "cover": [
+   "lesson9/src/img/doc_hx.webp"
+  ]
  }
 ]
