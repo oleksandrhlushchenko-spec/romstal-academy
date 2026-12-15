@@ -473,5 +473,48 @@
   "cover": [
    "lesson9/src/img/doc_hx.webp"
   ]
+ },
+ {
+  "id": 10,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson10/lesson10-v6r-heat-recovery.html",
+  "questionsSrc": "lesson10-questions.json",
+  "title": {
+   "uk": "Midea V6R: VRF з рекуперацією теплоти",
+   "en": "Midea V6R: heat recovery VRF"
+  },
+  "desc": {
+   "uk": "Одночасне охолодження й обігрів в одній системі: три труби і чотири режими роботи, MS-блоки та правила портів, гідромодуль 25–80 °C, траса, діаметри, приклад з техданих і дозаправка.",
+   "en": "Simultaneous cooling and heating in one system: three pipes and four operating modes, MS boxes and port rules, the 25–80 °C hydro module, piping, pipe sizes, a tech data example and extra charge."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Тепловий насос чи рекуперація: де окупається",
+    "en": "Heat pump or heat recovery: where it pays off"
+   },
+   {
+    "uk": "Лінійка 8–54 HP, коефіцієнт комбінації, діапазони",
+    "en": "8–54 HP lineup, combination ratio, operating ranges"
+   },
+   {
+    "uk": "Три труби: 4 режими роботи",
+    "en": "Three pipes: 4 operating modes"
+   },
+   {
+    "uk": "MS-блоки: порти, розміщення, витік",
+    "en": "MS boxes: ports, placement, leaks"
+   },
+   {
+    "uk": "Гідромодуль, траса, діаметри, дозаправка",
+    "en": "Hydro module, piping, pipe sizes, extra charge"
+   }
+  ],
+  "cover": [
+   "lesson10/src/img/odu2.webp"
+  ]
  }
 ]
