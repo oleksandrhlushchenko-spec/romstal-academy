@@ -9,8 +9,8 @@
    "en": "What is a VRF system"
   },
   "desc": {
-   "uk": "Базовий урок: як кондиціонер переносить тепло, з чого складається VRF-система, як вона регулює, різновиди, переваги, обмеження і порядок підбору.",
-   "en": "Foundation lesson: how an air conditioner moves heat, what a VRF system consists of, how it controls, types, advantages, limits and the selection workflow."
+   "uk": "Базовий урок: як кондиціонер переносить тепло, з чого складається VRF-система, як вона регулює, різновиди (тепловий насос, рекуперація V6R, нове покоління V9 на R32), переваги, обмеження і порядок підбору.",
+   "en": "Foundation lesson: how an air conditioner moves heat, what a VRF system consists of, how it controls, types (heat pump, V6R heat recovery, the new R32 V9), advantages, limits and the selection workflow."
   },
   "duration": {
    "uk": "1 год",
@@ -30,8 +30,8 @@
     "en": "How an indoor unit meters refrigerant: EEV and sensors"
    },
    {
-    "uk": "Тепловий насос і рекуперація тепла, класифікація",
-    "en": "Heat pump vs heat recovery, classification"
+    "uk": "Тепловий насос і рекуперація тепла, класифікація, V6R і V9",
+    "en": "Heat pump vs heat recovery, classification, V6R and V9"
    },
    {
     "uk": "Типи внутрішніх блоків і рівні керування",
