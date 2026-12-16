@@ -523,7 +523,7 @@
   "deckSrc": "/mnt/project-files/lesson11/lesson11-midea-ventilation.html",
   "questionsSrc": "lesson11-questions.json",
   "cover": [
-   "lesson11/src/img/doc_hrv.webp"
+   "lesson11/src/img/cover_hrv.webp"
   ],
   "duration": {
    "uk": "1,5 год",
