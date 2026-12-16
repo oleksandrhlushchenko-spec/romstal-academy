@@ -1,0 +1,36 @@
+/* ---- lesson 12 additions ---- */
+.formula{font-size:44px;font-weight:800;text-align:center;padding:22px 26px;border-radius:20px;background:rgba(49,174,232,.12);border:2px solid rgba(49,174,232,.55);color:#fff;letter-spacing:.5px}
+.formula.sm{font-size:28px;padding:16px 20px;margin-bottom:18px}
+.formula sub{font-size:.6em}
+.svs,.bars{width:100%;display:block}
+.md9 .svs{max-height:440px}
+.odu9{fill:#dfe7f0;stroke:#9db7d6;stroke-width:3}.odul{stroke:#5f7fa3;stroke-width:6;stroke-linecap:round}
+.svb{fill:#24364d;stroke:#ffd166;stroke-width:3}
+.idu9{fill:#e9f1f9;stroke:#9db7d6;stroke-width:2}
+.tsm.dk{fill:#0f2a4d;font-weight:800}.tsm.pl{fill:#ffd166;text-anchor:start;font-size:18px}
+.pq.thin2{stroke-width:8}
+.vlv path{fill:#31d07f;stroke:#0b1a30;stroke-width:2}
+.lk,.sig{opacity:0}
+.puff{fill:#ff6a70;opacity:.7}
+.lkt{font-size:24px;font-weight:800;fill:#ff6a70;text-anchor:middle}
+.lkt2{font-size:22px;font-weight:800;fill:#ffd166;text-anchor:middle}
+.sns rect{fill:#ffd166;stroke:#0b1a30;stroke-width:2}.sns text{font-size:15px;font-weight:800;fill:#0b1a30;text-anchor:middle}
+.sig{fill:none;stroke:#ffd166;stroke-width:4;stroke-dasharray:10 10}
+.slide.active .lk,.slide.active .sig{animation:lk12 8s ease-in-out infinite}
+.slide.active .lkp .vlv path{animation:vl12 8s ease-in-out infinite}
+.slide.active .lkp .flw{animation:flw9 1.1s linear infinite,fl12 8s ease-in-out infinite}
+@keyframes lk12{0%,40%{opacity:0}48%,95%{opacity:1}100%{opacity:0}}
+@keyframes vl12{0%,52%{fill:#31d07f}58%,95%{fill:#ed1d24}100%{fill:#31d07f}}
+@keyframes fl12{0%,52%{opacity:.85}58%,95%{opacity:0}100%{opacity:.85}}
+html.static .lk,html.static .sig{opacity:1;animation:none!important}
+html.static .lkp .vlv path{fill:#ed1d24;animation:none!important}html.static .lkp .flw{opacity:0;animation:none!important}
+/* bars */
+.bp8{fill:#5f7fa3}.bv9{fill:url(#none);fill:#31aee8}
+.bvl{font-size:34px;font-weight:800;fill:#fff;text-anchor:middle}
+.bxl{font-size:32px;font-weight:700;fill:#c4d8ee;text-anchor:middle}
+.bgn{font-size:36px;font-weight:800;fill:#31d07f;text-anchor:middle}
+.blg{font-size:30px;font-weight:700;fill:#c4d8ee}
+.svgc .bars{max-height:470px}
+.grid.g2{grid-template-columns:1fr 1fr}
+.ph12{width:100%;height:250px;object-fit:cover;border-radius:18px;display:block}
+.ph12+.card{margin-top:14px}

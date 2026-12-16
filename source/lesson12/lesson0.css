@@ -1,0 +1,89 @@
+
+/* ---- lesson 0 additions ---- */
+.lead b,.card b{color:#fff}
+.scheme .fl{fill:none;stroke-width:7;stroke-dasharray:16 20;stroke-linecap:round}
+.slide.active .scheme .fl{animation:flow 1.4s linear infinite}
+.fl.hot{stroke:#ff5a4e}.fl.warm{stroke:#f4a04a}.fl.liq{stroke:#f6c26b}.fl.mix{stroke:#7fd0f5}.fl.cold{stroke:#31aee8}.fl.gas{stroke:#5b9bd8}
+.heat-out path,.heat-in path,.heat-in2 path{fill:none;stroke-width:6;stroke-linecap:round}
+.heat-out path{stroke:#ff6b4e}.heat-in path{stroke:#f4a04a}.heat-in2 path{stroke:#5cc8ff}
+.slide.active .heat-out path,.slide.active .heat-in path,.slide.active .heat-in2 path{animation:rise 1.8s ease-in-out infinite}
+.heat-out path:nth-child(2),.heat-in path:nth-child(2),.heat-in2 path:nth-child(2){animation-delay:.3s!important}
+.heat-out path:nth-child(3),.heat-in path:nth-child(3),.heat-in2 path:nth-child(3){animation-delay:.6s!important}
+@keyframes rise{0%,100%{opacity:.25;transform:translateY(6px)}50%{opacity:1;transform:translateY(-6px)}}
+.card.st h3{display:flex;align-items:center;gap:16px;font-size:28px;margin-bottom:6px}
+.card.st h3 i,.lg i,.stp em,.ti em,.lv em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#31aee8,#1d6fb0);font-size:22px;font-weight:800;color:#fff}
+.card.st{padding:20px 26px}.card.st p{font-size:22px}
+.vrf{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}
+.vrf div{position:relative;border-radius:26px;padding:24px 34px 28px;background:linear-gradient(135deg,rgba(49,174,232,.25),rgba(142,79,184,.18));border:1px solid rgba(49,174,232,.45)}
+.vrf b{display:block;font-size:150px;line-height:1;font-weight:800;background:linear-gradient(90deg,#31aee8,#ed1d24 70%,#8e4fb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vrf span{display:block;font-size:40px;font-weight:800;margin-top:4px}.vrf small{display:block;font-size:24px;color:#a9c7e6;margin-top:4px}
+.scheme .comm{fill:none;stroke:#b07fe0;stroke-width:3;stroke-dasharray:6 8}
+.slide.active .scheme .comm{animation:flow 2.4s linear infinite}
+.scheme .num circle{fill:#ed1d24;stroke:#fff;stroke-width:3}.scheme .num text{fill:#fff;font-size:22px;font-weight:800;text-anchor:middle;font-family:Montserrat}
+.legend{display:grid;gap:14px}
+.lg{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:16px;padding:14px 18px}
+.lg i{background:#ed1d24;width:38px;height:38px;font-size:19px}
+.lg b{font-size:24px;font-weight:800;display:block}.lg p{font-size:19px;color:#b9d0e8;line-height:1.35;margin-top:2px}
+.card.sm{padding:16px 22px}.card.sm p{font-size:21px}
+.scheme .air-in path,.scheme .air-out path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:22 14;marker-end:url(#ah)}
+.scheme .air-in path{stroke:#f4a04a}.scheme .air-out path{stroke:#5cc8ff}
+.slide.active .scheme .air-in path,.slide.active .scheme .air-out path{animation:flow 1.2s linear infinite}
+.scheme .sig{fill:none;stroke:#b07fe0;stroke-width:3;stroke-dasharray:6 8}
+.slide.active .scheme .sig{animation:flow 1.6s linear infinite}
+.scheme .sens circle{fill:#ffd54a;stroke:#0b1f3a;stroke-width:3}
+.slide.active .scheme .sens circle{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{fill:#fff6c2}}
+.scheme .sens text{fill:#ffd54a;font-weight:800}
+.card.vs{text-align:center}.card.vs p{font-size:21px;text-align:left}.card.vs.hl{border-color:#31aee8;background:rgba(49,174,232,.12)}
+svg.mini{width:100%;height:auto;margin:6px 0 10px}
+.mini .room{fill:#2a74b8}.mini .room.heat{fill:#d9532f}
+.mini .room.sw{fill:#2a74b8}
+.slide.active .mini .room.sw{animation:sw 6s steps(1) infinite}
+@keyframes sw{0%{fill:#2a74b8}50%{fill:#d9532f}}
+.mini .ic1,.mini .ic2{opacity:0}.mini .ic1{opacity:1}
+.slide.active .mini .ic1{animation:ic1 6s steps(1) infinite}.slide.active .mini .ic2{animation:ic2 6s steps(1) infinite}
+@keyframes ic1{0%{opacity:1}50%{opacity:0}}@keyframes ic2{0%{opacity:0}50%{opacity:1}}
+.mini .hr{fill:none;stroke:#ffd54a;stroke-width:5;stroke-dasharray:10 10;marker-end:url(#ah)}
+.slide.active .mini .hr{animation:flow 1.2s linear infinite}
+.iuc{display:grid;gap:16px}
+.iuimg{position:relative;background:#fff;border-radius:18px;height:200px;display:flex;align-items:center;justify-content:center;padding:14px}
+.iuimg img{max-width:90%;max-height:170px;object-fit:contain}
+.iuimg span{position:absolute;left:12px;bottom:10px;background:rgba(8,25,48,.85);padding:5px 14px;border-radius:16px;font-size:18px;font-weight:700}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.lv{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(169,199,230,.22);border-radius:22px;padding:30px 28px 34px}
+.lv:nth-child(1){margin-top:180px}.lv:nth-child(2){margin-top:120px}.lv:nth-child(3){margin-top:60px}
+.lv h3{font-size:30px;font-weight:800;margin:18px 0 10px}.lv p{font-size:22px;line-height:1.45;color:#c4d8ee}
+.chart .draw{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.chart .ch{stroke:#f4a04a}.chart .vr{stroke:#31aee8;stroke-width:7}
+.slide.active .chart .draw{animation:draw 3s ease-out .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+html.static .chart .draw{stroke-dashoffset:0}
+.card.adv{padding:30px 32px}.card.adv em{font-style:normal;display:block;font-size:46px;color:#31aee8;line-height:1;margin-bottom:12px}
+.card.adv p{font-size:23px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:6px}
+.stp{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(169,199,230,.22);border-radius:20px;padding:24px 26px;opacity:0}
+.slide.active .stp{animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
+html.static .stp{opacity:1;animation:none}
+.stp h3{font-size:27px;font-weight:800;margin:14px 0 6px}.stp p{font-size:21px;line-height:1.4;color:#c4d8ee}
+.stp:nth-child(4n)::after{display:none}
+.stp::after{content:"";position:absolute;right:-18px;top:44px;border-left:12px solid #31aee8;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:330px 330px;gap:20px}
+.tiles .ph>span{position:absolute;left:16px;bottom:16px;background:rgba(8,25,48,.85);padding:8px 18px;border-radius:20px;font-size:23px;font-weight:700}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:30px;padding-top:40px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:18px;height:4px;border-radius:2px;background:linear-gradient(90deg,#31aee8,#ed1d24 60%,#8e4fb8)}
+.tp{position:relative;opacity:0}.slide.active .tp{animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}html.static .tp{opacity:1;animation:none}
+.tp::before{content:"";position:absolute;left:0;top:-32px;width:22px;height:22px;border-radius:50%;background:#0b1f3a;border:4px solid #31aee8}
+.tp.new::before{background:#ed1d24;border-color:#fff}
+.tp b{display:block;font-size:36px;font-weight:800;color:#31aee8}.tp.new b{color:#ff6a70}.tp span{font-size:22px;color:#d5e5f6;font-weight:600}
+.card.nx{display:flex;align-items:center;gap:24px;padding:20px 24px}
+.card.nx img{width:170px;height:150px;object-fit:contain;background:#fff;border-radius:14px;padding:10px;flex:none}
+.card.nx h3{color:#31aee8}.card.nx p{font-size:22px}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;max-width:1700px}
+.ti{display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:18px;padding:22px 26px;border-left:5px solid #31aee8}
+.ti:last-child{border-left-color:#ed1d24}.ti:last-child em{background:linear-gradient(135deg,#ed1d24,#8e4fb8)}
+.ti p{font-size:25px;line-height:1.42;color:#e3eefa}
+.grid.lg3 .card{padding:34px 36px;min-height:300px}.grid.lg3 .card h3{font-size:34px;margin-bottom:14px}.grid.lg3 .card li{font-size:26px;margin-top:10px}.grid.lg3 .card li::before{top:15px}
+table.gl{font-size:27px}table.gl td,table.gl th{padding:18px 24px}
+.tl{margin-top:70px}.tp b{font-size:42px}.tp span{font-size:24px}
+.slide .tl + .grid{margin-top:110px!important}
+.card.nx img{width:230px;height:200px}.card.nx h3{font-size:36px}.card.nx p{font-size:24px}
