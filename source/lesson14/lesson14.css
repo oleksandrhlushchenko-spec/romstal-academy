@@ -1,0 +1,32 @@
+/* ---- lesson 14 additions ---- */
+.srcb{fill:#0f2a4d;stroke:#31aee8;stroke-width:3}.srcb.c{stroke:#31aee8}.srcb.h{stroke:#ed1d24}
+.coilb{fill:none;stroke:#cfe3f5;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.coilb.c{stroke:#5ba8de}.coilb.h{stroke:#ff6b4e}
+.fanc{fill:#0b1a30;stroke:#cfe3f5;stroke-width:3}.fanb{stroke:#cfe3f5;stroke-width:4;stroke-linecap:round}
+.fsys .fan{transform-box:view-box}.slide.active .fsys .fan{animation:spin9 2.4s linear infinite}html.static .fsys .fan{animation:none!important}
+.airb{fill:none;stroke:#7fd0f5;stroke-width:4;stroke-linecap:round}
+.sepl{stroke:rgba(169,199,230,.35);stroke-width:3;stroke-dasharray:10 10}
+.hdl{font-size:30px;font-weight:800;fill:#fff;text-anchor:middle}
+.fill .fsys{max-height:420px}
+.tech4 .svgc .p24{max-height:560px}
+.p24 .mm.m3{opacity:0}
+/* bars */
+.abw.a8{grid-template-columns:repeat(8,1fr);gap:14px;height:360px;margin-top:16px}
+.abw.a8 .ab b{font-size:23px}.abw.a8 .ab em{font-size:22px}
+.abw.a5c{grid-template-columns:repeat(5,1fr);gap:20px;height:360px;margin-top:16px}
+.ab.hl i{background:linear-gradient(180deg,#ff8a8f,#ed1d24)}
+.ab i{position:relative;overflow:hidden}
+.ab i u{position:absolute;left:0;right:0;bottom:0;height:var(--s);background:rgba(255,255,255,.35);text-decoration:none}
+.a5c .ab small{font-size:18px;color:#cfe3f5!important;font-weight:600}
+/* product pictures */
+.pim{padding:14px;margin-bottom:16px}.pim img{border-radius:8px}
+.mrow{display:flex;gap:16px;align-items:center;justify-content:space-around}
+.mrow img{margin:0!important}
+.rgrid{gap:22px;align-items:stretch}
+.rgrid .lci{height:160px;margin-bottom:10px}
+.rgrid .card.lc{padding:22px 24px}.rgrid .card.lc h3{font-size:27px}.rgrid .lkw{font-size:34px;margin:4px 0 6px}.rgrid .card.lc p{font-size:21px}
+.dvim{margin-top:44px;display:flex;gap:28px;justify-content:center;align-items:center}
+.dvim .pim{margin:0;padding:12px 18px}
+table.nw td,table.nw th{white-space:nowrap}
+.anat .card.sm2{margin-top:0;padding:18px 20px}.anat .card.sm2 h3{font-size:26px}.anat .card.sm2 li{font-size:21px}
+.rgrid .lci{height:118px}.rgrid .card.lc{padding:18px 22px}.rgrid .card.lc p{font-size:20px}
+.fill .fsys{max-height:440px}

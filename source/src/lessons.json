@@ -559,5 +559,48 @@
     "en": "AHU Kit: schemes, compatibility, selection, control, installation"
    }
   ]
+ },
+ {
+  "id": 14,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson14/lesson14-midea-fancoils.html",
+  "questionsSrc": "lesson14-questions.json",
+  "cover": [
+   "lesson14/src/img/cas4.webp"
+  ],
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "title": {
+   "uk": "Фанкойли Midea",
+   "en": "Midea fan coils"
+  },
+  "desc": {
+   "uk": "Касетні, канальні, підлогово-стельові й настінні фанкойли з асортименту Ромстал: будова, 2- і 4-трубні системи, AC і DC, підбір за таблицями Midea з урахуванням температури води, явної потужності й шуму, гідравліка, керування, монтаж.",
+   "en": "Cassette, ducted, floor-ceiling and wall fan coils from the Romstal range: design, 2- and 4-pipe systems, AC and DC, selection from Midea tables with water temperature, sensible capacity and noise, hydraulics, controls, installation."
+  },
+  "topics": [
+   {
+    "uk": "Що таке фанкойл, 2 і 4 труби",
+    "en": "What a fan coil is, 2 and 4 pipes"
+   },
+   {
+    "uk": "Двигун AC чи DC",
+    "en": "AC or DC motor"
+   },
+   {
+    "uk": "Шість серій Ромстал: MKD, MKA, MKA-V, MKT3/MKT4, MKH2, MKG",
+    "en": "Six Romstal series: MKD, MKA, MKA-V, MKT3/MKT4, MKH2, MKG"
+   },
+   {
+    "uk": "Підбір: температура води, явна потужність, шум",
+    "en": "Selection: water temperature, sensible capacity, noise"
+   },
+   {
+    "uk": "Гідравліка, керування, монтаж",
+    "en": "Hydraulics, controls, installation"
+   }
+  ]
  }
 ]
