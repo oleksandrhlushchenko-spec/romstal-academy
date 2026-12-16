@@ -136,3 +136,4 @@ html[data-theme=light] .card .cov .imgs img{filter:drop-shadow(0 10px 12px rgba(
 .card .cov .imgs{left:44%}
 .card .cov .imgs.n3 img{max-width:42%;max-height:100px}
 .card .cov .imgs.n3 img:last-child{max-height:118px}
+.grid>.grp{grid-column:1/-1;margin:18px 0 -4px;font-size:20px;font-weight:700;color:#a9c7e6;letter-spacing:.02em}.grid>.grp:first-child{margin-top:0}html[data-theme=light] .grid>.grp{color:#0b5aa6}
