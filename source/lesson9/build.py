@@ -200,7 +200,7 @@ def hx_svg(mode):
         o.append('<path d="M760 128 H612" class="harr"/><path d="M612 116 L588 128 L612 140Z" class="harrh"/>')
     o.append('<text x="680" y="104" class="hlb">%s</text>' % TS('тепло', 'heat'))
     # secondary pump 32 on return
-    o.append('<circle cx="900" cy="390" r="22" class="pmp"/><path d="M911 379 L887 390 L911 401Z" class="pmpa"/><text x="900" y="444" class="tsm">32 · P0</text>')
+    o.append('<circle cx="900" cy="390" r="22" class="pmp"/><path d="M911 379 L887 390 L911 401Z" class="pmpa"/><text x="900" y="444" class="tsm">32</text>')
     # T1 sensor on secondary supply
     o.append('<circle cx="1200" cy="210" r="15" class="sens"/><text x="1200" y="216" class="sst">T1</text>')
     # consumer
@@ -362,7 +362,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1.1fr .9fr;gap:34px;ali
     DOC('doc_hx', 'Фрагмент схеми 12 кВт: зліва гліколь (зелений), справа вода', 'Fragment of the 12 kW scheme: glycol on the left (green), water on the right', 640),
     table([('Поз.', 'Pos.'), ('Що це', 'What it is'), ('Код', 'Code')],
           [['31', ('ТО SWEP 12 кВт, тепло / холод, ізоляція 13 мм', 'SWEP HX 12 kW, heat / cool, 13 mm insulation'), '73B 2004'],
-           ['32', ('Насос вторинного контуру DAB EVOSTA3 80/180X (P0)', 'Secondary pump DAB EVOSTA3 80/180X (P0)'), '73P 1649'],
+           ['32', ('Насос вторинного контуру DAB EVOSTA3 80/180X, окремий автомат, працює постійно', 'Secondary pump DAB EVOSTA3 80/180X, own breaker, runs constantly'), '73P 1649'],
            ['30', ('Антивібраційні вставки DN32', 'Anti-vibration joints DN32'), '40ZT0001'],
            ['6 · 7', ('Розширювальний бак 12 л, 3 бар + клапан під’єднання', 'Expansion tank 12 L, 3 bar + connection valve'), '41VE0012'],
            ['14 · 33', ('Запобіжні клапани 3 бар (гліколь і вода)', 'Safety valves 3 bar (glycol and water)'), '40220447'],
@@ -453,8 +453,8 @@ S('''%s%s%s%s''' % (
             ('ставити на воді після ТО і буфера: блок сам компенсує недогрів', 'fit on the water after the HX and buffer: the unit compensates the approach itself')],
            [('Tbt (7.3.18)', 'Tbt (7.3.18)'), ('датчики буфера, Tbt1 — верхній', 'buffer sensors, Tbt1 is the top one'), ('увімкнути, датчик поз. 5 у гільзу буфера', 'enable, sensor pos. 5 in the buffer pocket')],
            [('Glycol (7.3.18.8)', 'Glycol (7.3.18.8)'), ('наявність і концентрація гліколю', 'glycol present and its concentration'), ('задати фактичну концентрацію: блок коригує витрату', 'enter the actual concentration: the unit corrects its flow')],
-           [('Pump_O (7.3.18.7)', 'Pump_O (7.3.18.7)'), ('працює постійно / керується ТН', 'runs constantly / controlled by HP'),
-            ('за інструкцією P_o стоїть у режимі ГВП, а насос 32 потрібен і в ГВП, і у відтайці: перевірте логіку підключення', 'per the manual P_o stops in DHW mode, yet pump 32 is needed in DHW and defrost too: check the wiring logic')],
+           [('Насос 32 / P_o', 'Pump 32 / P_o'), ('за інструкцією P_o стоїть у режимі ГВП', 'per the manual P_o stops in DHW mode'),
+            ('насос 32 живлять від окремого автомата, працює постійно (опалення, ГВП, охолодження, відтайка); до P_o не підключають', 'pump 32 is fed from its own breaker and runs constantly (heating, DHW, cooling, defrost); it is not wired to P_o')],
            [('t_DELAY PUMP', 't_DELAY PUMP'), ('затримка зупинки Pump_I після компресора', 'Pump_I stop delay after the compressor'), ('не обнуляти: вирівнює температуру в ТО', 'do not set to zero: it evens out HX temperature')]], 'gl sm'),
     warn('Захист від замерзання (5.7): в охолодженні — вода < 4 °C; в опаленні / ГВП — надворі < 3 °C і вода < 4 °C, або вода на виході < 2 °C. Блок зупиняє компресор і крутить насос на максимумі.',
          'Freeze protection (5.7): in cooling, water < 4 °C; in heating / DHW, outdoor < 3 °C and water < 4 °C, or leaving water < 2 °C. The unit stops the compressor and runs the pump at maximum.')), 'fill')
@@ -567,7 +567,7 @@ mist = [('Вода без гліколю в трасі моноблока без
         ('ТО «на око»: недогрів 5 K і більше', 'HX sized by eye: 5 K approach or more'),
         ('Підживлення гліколевого контуру з водопроводу', 'Topping up the glycol loop from the mains'),
         ('Один розширювальний бак на обидва контури', 'One expansion tank for both loops'),
-        ('Насос 32 стоїть у ГВП або у відтайці', 'Pump 32 stopped in DHW or defrost'),
+        ('Насос 32 підключено до P_o: стоїть у ГВП', 'Pump 32 wired to P_o: it stops in DHW'),
         ('T1 не встановлено: ТН не бачить воду будинку', 'No T1: the HP does not see the house water'),
         ('Насоси груп сильніші за насос 32: розворот', 'Group pumps stronger than pump 32: reversal'),
         ('HRE3 у схемі з охолодженням, ТО і труби холоду без ізоляції', 'HRE3 in a cooling scheme, HX and chilled pipes uninsulated')]
@@ -582,7 +582,7 @@ chk = [('Моноблок: гліколь у трасі, ТО і насос 32 �
        ('Буфер BCE 60 / 120, 3- або 4-трубне під’єднання, Tbt1 угорі', 'BCE 60 / 120 buffer, 3- or 4-pipe connection, Tbt1 at the top'),
        ('Q1 ≥ 1,1…1,2 · Q2, термометри до і після буфера', 'Q1 ≥ 1.1…1.2 · Q2, thermometers before and after the buffer'),
        ('T1 на воді після ТО, Glycol і концентрація в меню', 'T1 on the water after the HX, Glycol and concentration in the menu'),
-       ('Логіка насоса 32: працює в опаленні, ГВП, охолодженні і відтайці', 'Pump 32 logic: runs in heating, DHW, cooling and defrost')]
+       ('Насос 32 від окремого автомата: працює постійно, у всіх режимах', 'Pump 32 on its own breaker: runs constantly in all modes')]
 S('%s%s<div class="tk a">%s</div>' % (st('fin', ('чек-лист', 'checklist')), h2('Чек-лист проєктувальника', 'Designer checklist'),
     ''.join('<div class="ti"><em>✓</em><p>%s</p></div>' % T(u, e) for u, e in chk)), 'fill')
 
