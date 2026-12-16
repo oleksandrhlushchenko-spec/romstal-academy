@@ -1,0 +1,77 @@
+/* ---- lesson 7 additions ---- */
+.hero.duo{display:grid;grid-template-rows:1fr 1fr;gap:10px}.hero.duo img{max-height:380px}
+/* highlighted table cells */
+td.hl{background:rgba(237,29,36,.28)!important;color:#fff!important;font-weight:800}
+td.okc{background:rgba(47,191,113,.24)!important;color:#fff!important;font-weight:800}
+table.ld7 td,table.ld7 th{padding:12px 10px}table.ld7 tr:last-child td{border-top:2px solid rgba(169,199,230,.4)}
+table.sel7 td,table.sel7 th{padding:10px 8px;font-size:20px}
+table.fr7 td,table.fr7 th{padding:10px 8px}
+/* flowchart */
+.flow7{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px}
+.fs7{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(169,199,230,.22);border-left:6px solid #31aee8;border-radius:20px;padding:22px 26px 24px;opacity:0}
+.fs7 em{position:absolute;right:20px;top:14px;font-style:normal;font-size:52px;font-weight:800;color:rgba(49,174,232,.35)}
+.fs7 h3{font-size:30px;font-weight:800;margin-bottom:8px}.fs7 p{font-size:21px;line-height:1.42;color:#c4d8ee;padding-right:30px}
+.fs7.q{border-left-color:#ed1d24}.fs7.q em{color:rgba(237,29,36,.5)}
+.fs7:not(:nth-child(3n))::after{content:"";position:absolute;right:-24px;top:50%;margin-top:-10px;border-left:14px solid #31aee8;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.slide.active .fs7{animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}html.static .fs7{opacity:1!important;animation:none!important}
+/* capacity index tiles */
+.idx{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.ix{background:linear-gradient(180deg,rgba(49,174,232,.22),rgba(49,174,232,.06));border:1px solid rgba(49,174,232,.4);border-radius:14px;padding:14px 6px;text-align:center;opacity:0}
+.ix b{display:block;font-size:34px;font-weight:800;color:#fff}.ix span{display:block;font-size:17px;color:#9db7d6;margin-top:2px}
+.slide.active .ix{animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}html.static .ix{opacity:1!important;animation:none!important}
+/* CR formula */
+.crf{font-size:44px;font-weight:800;color:#fff;display:flex;align-items:center;gap:20px;margin:0 0 30px;background:rgba(49,174,232,.1);border-radius:20px;padding:22px 30px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-size:30px}
+.frac b{border-bottom:3px solid #fff;padding:0 12px 6px}.frac i{font-style:normal;padding-top:6px;color:#c4d8ee}
+/* sum of indices */
+.cisum{display:grid;gap:14px}
+.cir{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.06);border-radius:14px;padding:14px 24px;font-size:26px;opacity:0}
+.cir b{font-size:34px;color:#7fd0f5}.slide.active .cir{animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}html.static .cir{opacity:1!important;animation:none!important}
+.cis{font-size:34px;font-weight:700;text-align:right;padding:14px 24px;border-top:3px solid #31aee8}
+.cis b{font-size:52px;background:linear-gradient(90deg,#31aee8,#ed1d24 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* document image */
+.docimg{background:#fff;border-radius:18px;padding:16px;position:relative}
+.docimg img{width:100%;max-height:600px;object-fit:contain;display:block}
+.docimg span{display:block;font-size:18px;color:#3d5a7a;margin-top:8px;line-height:1.35}
+/* schemes */
+.lim7,.ex7,.trap7{width:100%;display:block}
+.lim7 .odu,.ex7 .odu{fill:#dfe7ef;stroke:#7f93a8;stroke-width:3}
+.lim7 .ut,.ex7 .ut{font-size:24px;font-weight:800;fill:#0f2a4d;text-anchor:middle}
+.pp{fill:none;stroke:#31aee8;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.pp.main{stroke:#ed1d24;stroke-width:8}.pp.br{stroke:#7fd0f5;stroke-width:4}
+.lim7 .bj path{fill:#ffd166}
+.lim7 .idu rect,.ex7 .iu{fill:#dfe7ef;stroke:#7f93a8;stroke-width:2}
+.pl{font-size:26px;font-weight:800;fill:#fff}.pl.c{text-anchor:middle}
+.dim{fill:none;stroke:#ffd166;stroke-width:2.5;stroke-dasharray:8 6}
+.dl{font-size:22px;font-weight:700;fill:#ffd166}
+.ex7 .sz{font-size:17px;font-weight:700;fill:#fff}.ex7 .bs{font-size:15px;fill:#9fd8f7}
+.ex7 .nm{font-size:16px;font-weight:700;fill:#c4d8ee;text-anchor:middle}
+.ex7 .hd{fill:#ffd166;stroke:none}.ex7 .hd+text{fill:#0f2a4d}
+.ex7 .jb circle{fill:#ffd166;stroke:#0b1a30;stroke-width:3}.ex7 .jt{font-size:16px;font-weight:800;fill:#0f2a4d;text-anchor:middle}
+.ex7 .seg{opacity:0}
+.slide.active .ex7 .s1{animation:fin .6s .3s forwards}.slide.active .ex7 .s2{animation:fin .6s 1.1s forwards}
+.slide.active .ex7 .s3{animation:fin .6s 1.9s forwards}.slide.active .ex7 .s4{animation:fin .6s 2.6s forwards}
+html.static .ex7 .seg{opacity:1!important;animation:none!important}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.ex table.sm td,.ex table.sm th{font-size:19px;padding:9px 12px}
+.trap7 .tp{fill:none;stroke:#31aee8;stroke-width:14;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.slide.active .trap7 .tp{animation:pdraw 2s .3s ease forwards}html.static .trap7 .tp{stroke-dashoffset:0!important;animation:none!important}
+.trap7 .ar{fill:#ed1d24}
+/* charge bars */
+.cg{display:grid;grid-template-columns:110px 1fr 330px;gap:18px;align-items:center;margin:14px 0;opacity:0}
+.slide.active .cg{animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}html.static .cg{opacity:1!important;animation:none!important}
+.cg .cd{font-size:26px;font-weight:800;color:#fff}.cg .cv{font-size:21px;color:#c4d8ee}.cg .cv b{color:#fff}
+.cgb{height:34px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.cgb i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#31aee8,#ed1d24);border-radius:10px;transform-origin:left;transform:scaleX(0)}
+.slide.active .cgb i{animation:gx .9s .4s cubic-bezier(.2,.7,.2,1) forwards}html.static .cgb i{transform:none!important;animation:none!important}
+@keyframes gx{to{transform:scaleX(1)}}
+.cgt{font-size:30px;font-weight:700;text-align:right;margin-top:18px;border-top:2px solid rgba(169,199,230,.3);padding-top:14px}
+.cgt b{font-size:44px;background:linear-gradient(90deg,#31aee8,#ed1d24 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fill .fx h3{font-size:26px}.fill .fx .fm{font-size:24px}
+
+table.nw td{white-space:nowrap}
+table.crt td:nth-child(2),table.crt td:nth-child(3){white-space:nowrap}
+table.c2nw td:nth-child(n+2){white-space:nowrap}
+/* badges: wider circle so "50–130 %" fits */
+.bdg{width:172px;height:172px}.bdg b{font-size:31px}
+.docimg span{font-size:16px}

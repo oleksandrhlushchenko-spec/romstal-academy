@@ -561,6 +561,49 @@
   ]
  },
  {
+  "id": 13,
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson13/lesson13-midea-chillers.html",
+  "questionsSrc": "lesson13-questions.json",
+  "cover": [
+   "lesson13/src/img/sup_l.webp"
+  ],
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "title": {
+   "uk": "Великі чилери Midea: Aqua thermal Super",
+   "en": "Large Midea chillers: Aqua thermal Super"
+  },
+  "desc": {
+   "uk": "Тепловий насос-чилер Aqua thermal Super 50–140 кВт на R32: опалення до 65 °C, ГВП, охолодження, робота до −25 °C, каскад до 16 блоків і Modbus BMS, проєктування водяного контуру і приклад підбору на 500 кВт.",
+   "en": "Aqua thermal Super 50–140 kW R32 heat pump chiller: heating up to 65 °C, DHW, cooling, operation down to −25 °C, cascades of up to 16 units and Modbus BMS, water-loop design and a 500 kW selection example."
+  },
+  "topics": [
+   {
+    "uk": "Три режими: опалення, ГВП, охолодження",
+    "en": "Three modes: heating, DHW, cooling"
+   },
+   {
+    "uk": "П’ять моделей 50–140 кВт і M-версії з гідромодулем",
+    "en": "Five 50–140 kW models and M versions with a hydro module"
+   },
+   {
+    "uk": "EVI, вода до 65 °C, робочі діапазони",
+    "en": "EVI, water up to 65 °C, operating ranges"
+   },
+   {
+    "uk": "Каскад до 16 блоків, Modbus BMS",
+    "en": "Cascade of up to 16 units, Modbus BMS"
+   },
+   {
+    "uk": "Гідравліка, витрата, розміщення, приклад на 500 кВт",
+    "en": "Hydraulics, flow, siting, a 500 kW example"
+   }
+  ]
+ },
+ {
   "id": 14,
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson14/lesson14-midea-fancoils.html",
