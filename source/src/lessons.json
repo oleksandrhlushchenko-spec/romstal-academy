@@ -253,6 +253,50 @@
   ]
  },
  {
+  "id": 5,
+  "group": "vrf",
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson12/lesson12-midea-v9.html",
+  "questionsSrc": "lesson12-questions.json",
+  "cover": [
+   "lesson12/src/img/odu.webp"
+  ],
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "title": {
+   "uk": "Midea V9 VRF на R32",
+   "en": "Midea V9 VRF on R32"
+  },
+  "desc": {
+   "uk": "Нова VRF-система Midea V9 на R32 для проєктувальників: модулі 8–32 HP, ефективність порівняно з V8 PRO, конструкція, безпека R32 із SV box, ліміт заправки на порт, траси, заправка і монтаж.",
+   "en": "The new Midea V9 VRF on R32 for design engineers: 8–32 HP modules, efficiency versus V8 PRO, design features, R32 safety with SV boxes, charge limit per port, piping, charging and installation."
+  },
+  "topics": [
+   {
+    "uk": "Лінійка V9, комбінації, порівняння з V8 PRO",
+    "en": "V9 range, combinations, comparison with V8 PRO"
+   },
+   {
+    "uk": "Теплообмінник 310°, ShieldBox II, охолодження електроніки",
+    "en": "310° heat exchanger, ShieldBox II, electronics cooling"
+   },
+   {
+    "uk": "Безпека R32: SV box, датчики витоку, ліміт Mmax на порт",
+    "en": "R32 safety: SV box, leak sensors, Mmax limit per port"
+   },
+   {
+    "uk": "Траси, діаметри і дозаправка",
+    "en": "Piping limits, pipe sizes and additional charge"
+   },
+   {
+    "uk": "Монтаж, зв’язок, внутрішні блоки і керування",
+    "en": "Installation, communication, indoor units and controls"
+   }
+  ]
+ },
+ {
   "id": 6,
   "group": "vrf",
   "status": "open",
