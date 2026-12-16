@@ -363,7 +363,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.62fr 1.38fr;gap:40px;a
 <div class="grid a" style="gap:22px">
 <div class="grid g3" style="gap:20px">%s%s%s</div>%s%s</div></div>''' % (
     st('line', ('діапазони', 'ranges')), h2('Робочі діапазони за температурою надворі', 'Operating ranges by outdoor temperature'),
-    DOC('doc_oplim', 'Рис. 2-10.1–2-10.3: охолодження, ГВП, обігрів', 'Fig. 2-10.1–2-10.3: cooling, DHW, heating', 760),
+    DOC('doc_oplim', 'Рис. 2-10.1–2-10.3: охолодження, ГВП, обігрів', 'Fig. 2-10.1–2-10.3: cooling, DHW, heating', 660),
     kpi('−15…+52 °C', 'охолодження (DB)', 'cooling (DB)', 'sm'), kpi('−25…+19 °C', 'обігрів (WB); −25…+27 °C DB', 'heating (WB); −25…+27 °C DB', 'sm'),
     kpi('−20…+43 °C', 'гаряча вода (DB)', 'hot water (DB)', 'sm'),
     card('Що з цього випливає для проєкту', 'What this means for the design', [
@@ -371,7 +371,8 @@ S('''%s%s<div class="split" style="grid-template-columns:.62fr 1.38fr;gap:40px;a
          'Cooling at −15 to −5 °C outdoors — only for IDUs connected via MS01 (note 6 to table 2-1.1). Put a server room that cools in winter on an MS01.'),
         ('Гаряча вода у спеку, у верхній частині діапазону ГВП, можлива лише тоді, коли працюють ВБ на охолодження (рис. 2-10.2): тепло для води береться з приміщень.',
          'Hot water in hot weather, at the top of the DHW range, is only possible while IDUs are cooling (fig. 2-10.2): the heat for the water comes from the rooms.'),
-        ('Обігрів аж до −25 °C WB, із діапазоном безперервної роботи на рис. 2-10.3.', 'Heating down to −25 °C WB, with the continuous operation range in fig. 2-10.3.')], 'sm2'),
+        ('Змішані режими вужчі (каталог V6R): переважно охолодження −15…+27 °C DB, переважно обігрів −15…+19 °C WB. Біля −15 °C змішаний режим можливий лише за певних умов.',
+         'Mixed modes are narrower (V6R catalogue): mainly cooling −15…+27 °C DB, mainly heating −15…+19 °C WB. Near −15 °C a mixed mode runs only under certain conditions.')], 'sm2'),
     note('Діаграми побудовано для еквівалентної траси 7,5 м і нульового перепаду.', 'The charts assume a 7.5 m equivalent pipe length and zero height difference.')), 'fill')
 
 # ================================================================ 9 Three pipes: roles
@@ -502,9 +503,9 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px;align-
         TS('Подача тепла у ВБ не переривається', 'Heat supply to the IDUs never stops')),
     T('Модулі комбінованої системи відтають по черзі: поки один у відтайці, інші гріють.', 'The modules of a combined system defrost in turn: while one defrosts, the others heat.'),
     card('Безперервне опалення', 'Continuous heating', [
-        ('Звичайний VRF під час відтайки зупиняє обігрів, і в приміщеннях на кілька хвилин стає прохолодніше.', 'An ordinary VRF stops heating during defrost, and the rooms cool down for a few minutes.'),
-        ('V6R у системі з двох або трьох модулів відтає по черзі: тепло подається без перерви.', 'A V6R system of two or three modules defrosts in turn: heat is delivered without a break.'),
-        ('Плюс рекуперація: під час відтайки тепло можуть давати й ВБ, що охолоджують.', 'Plus heat recovery: during defrost the cooling IDUs can also provide heat.')], 'sm2'),
+        ('Лише в системі з двох або трьох модулів: модулі відтають по черзі, до 5 хв кожен, тепло у ВБ подається без перерви.', 'Only in a system of two or three modules: the modules defrost in turn, up to 5 min each, and heat keeps flowing to the IDUs.'),
+        ('Заводське налаштування — звичайна реверсивна відтайка (135 с – 9 хв, обігрів зупиняється). Безперервне опалення вмикають DIP-перемикачем S6-2 на платі ЗБ.', 'Factory default is ordinary reverse-cycle defrost (135 s – 9 min, heating stops). Continuous heating is enabled with DIP switch S6-2 on the ODU main PCB.'),
+        ('Потрібні ВБ 2-го покоління: DC, випущені після 31.05.2020 (жовта наліпка на упаковці), або AC 2-го покоління.', 'Needs 2nd generation IDUs: DC units made after 31.05.2020 (yellow label on the box) or 2nd generation AC units.')], 'sm2'),
     card('Незалежне керування ТО і компресором', 'Independent control of the HX and the compressor', [
         ('У системі з кількох модулів ТО модуля працює навіть тоді, коли його компресор стоїть.', 'In a multi-module system a module’s heat exchanger keeps working even when its compressor is stopped.'),
         ('Уся площа теплообмінників використовується при частковому навантаженні: нижчий тиск конденсації, вища ефективність.', 'The whole heat exchanger area is used at part load: lower condensing pressure, higher efficiency.')], 'sm2')), 'fill')
