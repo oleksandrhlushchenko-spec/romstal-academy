@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 7 · Підбір і проєктування VRF Midea V8 (EasyFit і V8 PRO): розрахунковий підбір без програми. Запуск: python3 build.py [out.html]
+"""Урок 2 · Підбір і проєктування VRF Midea V8 (EasyFit і V8 PRO): розрахунковий підбір без програми. Запуск: python3 build.py [out.html]
 Джерела (Alex: цифри тільки з документації; програму підбору розглянемо окремим уроком):
   • ТП Midea V8 EasyFit MVi-252…615WV2RN1, Технічні дані 2025-04-15 V4 (UA, Drive 1Tmz-SCqlpy4rseRo0SwAjjy5bTlEjMTN):
     ч.1 §4–5 коефіцієнт комбінації і порядок підбору; ч.2 §6 техдані, §8.1–8.4 таблиці продуктивності 22HP, K1, обмерзання;
@@ -8,7 +8,7 @@
     ч.1 §5 коефіцієнт комбінації (табл. 1-5.3), §6 приклад підбору MV8-560 (B = 61,02, K1 = 0,943, рис. 1-6.3 -> img/k1_pro.webp).
   • Каталог Romstal VRF V8 2026 (у /mnt/project-files): моделі в асортименті, ліміти трас V8 PRO, рефнети FQZHN/FQZHW з кодами.
   • Midea pptx «Приклад застосування… V8» (Drive 1ha3qZs-g8ZAfOJ2lzFtvtAC6hQondvIT): лише довжини рідинних труб для прикладу дозаправки (без порівняння з конкурентами).
-Генератор і стиль з уроку 6 (deck.css + deck.js + lesson0/3/5/6.css), додатки в lesson7.css. Анімацій Romstal Clima тут немає."""
+Генератор і стиль з уроку 10 (deck.css + deck.js + lesson0/3/5/6.css), додатки в lesson7.css. Анімацій Romstal Clima тут немає."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -176,7 +176,7 @@ S('''
   <div class="bdgs a" style="margin-top:40px">%s%s%s%s</div>
  </div>
  <div class="hero a duo"><img src="%s"><img src="%s"></div>
-</div>''' % (tag('Урок 7 · Для проєктувальників', 'Lesson 7 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 2 · Для проєктувальників', 'Lesson 2 · For design engineers', 'grad'),
              T('Підбір і проєктування <span class="c">VRF Midea V8</span>', 'Selecting and designing <span class="c">Midea V8 VRF</span>'),
              T('Розрахунковий підбір EasyFit і V8 PRO за техданими: навантаження, внутрішні і зовнішні блоки, поправки, траси і рефнети, дозаправка, безпека, розміщення, дренаж, ізоляція, електрика',
                'Manual selection of EasyFit and V8 PRO per the tech data: loads, indoor and outdoor units, corrections, piping and branch joints, extra charge, safety, placement, drainage, insulation, wiring'),
@@ -595,11 +595,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 7 · Підбір і проєктування VRF Midea V8</span><span class="l-en">Lesson 7 · Selecting and designing Midea V8 VRF</span>')
-assert 'Урок 7' in JS
+    '<span class="l-uk">Урок 2 · Підбір і проєктування VRF Midea V8</span><span class="l-en">Lesson 2 · Selecting and designing Midea V8 VRF</span>')
+assert 'Урок 2' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 7. Підбір і проєктування VRF Midea V8 (EasyFit і V8 PRO)</title>
+<title>Урок 2. Підбір і проєктування VRF Midea V8 (EasyFit і V8 PRO)</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

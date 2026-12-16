@@ -38,17 +38,17 @@ for _i, _n in ((0, 3), (4, 0), (6, 2), (9, 3), (7, 0)):
     Q[_i] = _mv(Q[_i], _n)
 out = [{"uk": a, "en": b, "ou": c, "oe": d, "k": k} for a, b, c, d, k in Q]
 json.dump(out, open(os.path.join(HERE, 'lesson9-questions.json'), 'w'), ensure_ascii=False)
-key = '# Тест урок 9: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
+key = '# Тест урок 11: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
 open(os.path.join(HERE, '..', 'lesson9-test-key.md'), 'w').write(key)
 t = open('/mnt/project-files/lesson1/lesson1-test.html').read()
-t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 9 · Обв’язка теплових насосів до 16 кВт</title>')
-t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 9 · Тест</span><span class="l-en">Lesson 9 · Test</span>')
+t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 11 · Обв’язка теплових насосів до 16 кВт</title>')
+t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 11 · Тест</span><span class="l-en">Lesson 11 · Test</span>')
 t = t.replace('<h1><span class="l-uk">Огляд систем <span class="c">Midea VRF</span></span><span class="l-en"><span class="c">Midea VRF</span> overview</span></h1>',
               '<h1><span class="l-uk">Обв’язка <span class="c">теплових насосів</span> до 16 кВт</span><span class="l-en">Piping <span class="c">heat pumps</span> up to 16 kW</span></h1>')
 t = t.replace('15 запитань, одна правильна відповідь у кожному. Приблизно 10 хвилин.', '10 запитань, одна правильна відповідь у кожному. Приблизно 7 хвилин.')
 t = t.replace('15 questions, one correct answer each. About 10 minutes.', '10 questions, one correct answer each. About 7 minutes.')
 t = t.replace('Ви добре знаєте лінійку Midea VRF.', 'Ви знаєте, як правильно обв’язати тепловий насос.').replace('You know the Midea VRF lineup well.', 'You know how to pipe a heat pump correctly.')
 t = re.sub(r'var Q=\[.*?\]\s*;', lambda m: 'var Q=' + json.dumps(out, ensure_ascii=False) + ';', t, count=1, flags=re.S)
-assert 'Урок 9 · Тест' in t and 'теплових насосів</span> до 16' in t and 'розворот' in t.lower()
+assert 'Урок 11 · Тест' in t and 'теплових насосів</span> до 16' in t and 'розворот' in t.lower()
 open(os.path.join(HERE, '..', 'lesson9-test.html'), 'w').write(t)
 print('ok', len(out))

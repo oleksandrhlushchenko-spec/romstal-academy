@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Урок 14 · Фанкойли Midea (асортимент Ромстал).
+"""Урок 13 · Фанкойли Midea (асортимент Ромстал).
 Запуск: python3 build.py [out.html]
 Джерела: UA-каталог «Фанкойли Midea 2026» (Drive 1pm-uObLgY1irQkXSxGcNPmjHlwvHQ6mv, 28 МБ, текст через read_file_content),
 UA ТП: касетні MKA/MKD (TP_MKA-MKD_UA.pdf), підлогово-стельові MKH (TP_MKH_UA.pdf), настінні MKG (TP_MKG_UA.pdf), EN TM MKT4-F-CL.
 Асортимент: 49 активних артикулів Ромстал (Midea_UA.xlsx, аркуш «Фанкойли (VCV)»). Цін не показуємо.
-Генератор і стиль — з уроку 13 (lesson0–13 css), додатки в lesson14.css."""
+Генератор і стиль — з уроку 12 (lesson0–13 css), додатки в lesson14.css."""
 import base64, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, 'assets')
@@ -272,7 +272,7 @@ S('''
   <div class="bdgs a" style="margin-top:38px">%s%s%s%s</div>
  </div>
  <div class="hero a">%s</div>
-</div>''' % (tag('Урок 14 · Для проєктувальників', 'Lesson 14 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 13 · Для проєктувальників', 'Lesson 13 · For design engineers', 'grad'),
              T('Фанкойли <span class="c">Midea</span>', '<span class="c">Midea</span> fan coils'),
              T('Касетні, канальні, підлогово-стельові й настінні фанкойли з асортименту Ромстал: будова, 2- і 4-трубні системи, AC і DC, підбір за реальними таблицями Midea, керування і монтаж',
                'Cassette, ducted, floor-ceiling and wall fan coils from the Romstal range: design, 2- and 4-pipe systems, AC and DC, selection from real Midea tables, controls and installation'),
@@ -472,7 +472,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
     DOC('doc_heat', 'Таблиця теплопродуктивності MKA-600(E), ТП Midea, с. 34', 'MKA-600(E) heating table, Midea TP, p. 34', 220),
     card('Що це означає', 'What it means', [('Від котла (70 °C) касета дає 17,3 кВт, від теплового насоса (45 °C) — 7,9 кВт, при 35 °C — лише 4,2 кВт.', 'From a boiler (70 °C) the cassette gives 17.3 kW, from a heat pump (45 °C) 7.9 kW, at 35 °C only 4.2 kW.'),
                                              ('З ТН у 2-трубній системі розмір фанкойла часто визначає саме опалення, а не охолодження.', 'With a HP in a 2-pipe system, heating rather than cooling often sizes the fan coil.'),
-                                             ('Нижча температура води — вищий COP теплового насоса (урок 13), тож шукаємо баланс.', 'Lower water temperature means a higher HP COP (lesson 13), so look for a balance.')], 'sm2')), 'fill')
+                                             ('Нижча температура води — вищий COP теплового насоса (урок 12), тож шукаємо баланс.', 'Lower water temperature means a higher HP COP (lesson 12), so look for a balance.')], 'sm2')), 'fill')
 
 # ================================================================ 19 Cooling: total vs sensible
 mx = max(c for t, c, s in COOL600)
@@ -587,11 +587,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson13.css', 'lesson14.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 14 · Фанкойли Midea</span><span class="l-en">Lesson 14 · Midea fan coils</span>')
-assert 'Урок 14' in JS
+    '<span class="l-uk">Урок 13 · Фанкойли Midea</span><span class="l-en">Lesson 13 · Midea fan coils</span>')
+assert 'Урок 13' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 14. Фанкойли Midea</title>
+<title>Урок 13. Фанкойли Midea</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

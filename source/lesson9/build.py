@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 9 · Обв'язка теплових насосів EcoHeat до 16 кВт: розділювальний теплообмінник, його режими, буфер і розворот потоків.
+"""Урок 11 · Обв'язка теплових насосів EcoHeat до 16 кВт: розділювальний теплообмінник, його режими, буфер і розворот потоків.
 Запуск: python3 build.py [out.html]
 Джерела:
   • Типові схеми техвідділу Ромстал «Каталог обв'язки теплового насосу» (Drive, папка 1uqiAIRHitI3bzFPlt5CDg_9F3au8LSK9):
@@ -10,7 +10,7 @@
   • Сервісна інструкція Arctic HT (1UCuzO0Df9-Hr0uVEwizfthsEFeHKmYUl): 5.7 захист від замерзання, 6.2 відтайка, 7.3.18 Tbt / Pump_O / Glycol.
   • 3-трубне під'єднання буфера: J. Siegenthaler, PM Engineer «Combining heat pumps with buffer tanks» (практика проєктування).
 Alex (2026-12-14): гідрострілки не розглядаємо, замість них буфери для ТН; тільки ТН до 16 кВт; додати 3-трубну схему під'єднання бака.
-Генератор і стиль з уроку 7 (deck.css + deck.js + lesson0/3/5/6/7.css), додатки в lesson9.css."""
+Генератор і стиль з уроку 2 (deck.css + deck.js + lesson0/3/5/6/7.css), додатки в lesson9.css."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -323,7 +323,7 @@ S('''
   <div class="bdgs a" style="margin-top:40px">%s%s%s%s</div>
  </div>
  <div class="hero a"><img src="%s"></div>
-</div>''' % (tag('Урок 9 · Для проєктувальників', 'Lesson 9 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 11 · Для проєктувальників', 'Lesson 11 · For design engineers', 'grad'),
              T('Обв’язка <span class="c">теплових насосів</span> до 16 кВт', 'Piping <span class="c">heat pumps</span> up to 16 kW'),
              T('Розділювальний теплообмінник моноблока: навіщо, як підібрати, як він працює в опаленні, охолодженні, ГВП і відтайці. Буфер: 2-, 3- і 4-трубне під’єднання, розворот потоків і як його уникнути',
                'The monoblock separation heat exchanger: why, how to size it, how it behaves in heating, cooling, DHW and defrost. Buffer tank: 2-, 3- and 4-pipe connection, flow reversal and how to avoid it'),
@@ -609,11 +609,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 9 · Обв’язка теплових насосів до 16 кВт</span><span class="l-en">Lesson 9 · Piping heat pumps up to 16 kW</span>')
-assert 'Урок 9' in JS
+    '<span class="l-uk">Урок 11 · Обв’язка теплових насосів до 16 кВт</span><span class="l-en">Lesson 11 · Piping heat pumps up to 16 kW</span>')
+assert 'Урок 11' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 9. Обв’язка теплових насосів до 16 кВт: розділювальний теплообмінник і буфер</title>
+<title>Урок 11. Обв’язка теплових насосів до 16 кВт: розділювальний теплообмінник і буфер</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

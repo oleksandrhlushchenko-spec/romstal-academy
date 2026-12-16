@@ -33,17 +33,17 @@ Q = [
 ]
 out = [{"uk": a, "en": b, "ou": c, "oe": d, "k": k} for a, b, c, d, k in Q]
 json.dump(out, open(os.path.join(HERE, 'lesson8-questions.json'), 'w'), ensure_ascii=False)
-key = '# Тест урок 8: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
+key = '# Тест урок 14: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
 open(os.path.join(HERE, '..', 'lesson8-test-key.md'), 'w').write(key)
 t = open('/mnt/project-files/lesson1/lesson1-test.html').read()
-t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 8 · Romstal Selector</title>')
-t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 8 · Тест</span><span class="l-en">Lesson 8 · Test</span>')
+t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 14 · Romstal Selector</title>')
+t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 14 · Тест</span><span class="l-en">Lesson 14 · Test</span>')
 t = t.replace('<h1><span class="l-uk">Огляд систем <span class="c">Midea VRF</span></span><span class="l-en"><span class="c">Midea VRF</span> overview</span></h1>',
               '<h1><span class="l-uk">Підбір у <span class="c">Romstal Selector</span></span><span class="l-en">Selecting in <span class="c">Romstal Selector</span></span></h1>')
 t = t.replace('15 запитань, одна правильна відповідь у кожному. Приблизно 10 хвилин.', '10 запитань, одна правильна відповідь у кожному. Приблизно 8 хвилин.')
 t = t.replace('15 questions, one correct answer each. About 10 minutes.', '10 questions, one correct answer each. About 8 minutes.')
 t = t.replace('Ви добре знаєте лінійку Midea VRF.', 'Ви вмієте підбирати обладнання в Romstal Selector.').replace('You know the Midea VRF lineup well.', 'You can select equipment in Romstal Selector.')
 t = re.sub(r'var Q=\[.*?\]\s*;', lambda m: 'var Q=' + json.dumps(out, ensure_ascii=False) + ';', t, count=1, flags=re.S)
-assert 'Урок 8 · Тест' in t and 'Romstal Selector</span></span>' in t and 'Foma' in t and 'Урок 1' not in t.split('<script')[0]
+assert 'Урок 14 · Тест' in t and 'Romstal Selector</span></span>' in t and 'Foma' in t and 'Урок 1' not in t.split('<script')[0]
 open(os.path.join(HERE, '..', 'lesson8-test.html'), 'w').write(t)
 print('ok', len(out))

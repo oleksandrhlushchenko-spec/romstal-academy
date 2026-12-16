@@ -1,6 +1,7 @@
 [
  {
   "id": 0,
+  "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson0/lesson0-what-is-vrf.html",
   "questionsSrc": "lesson0-questions.json",
@@ -53,6 +54,7 @@
  },
  {
   "id": 1,
+  "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson1/lesson1-midea-vrf.html",
   "questionsSrc": "lesson1-questions.json",
@@ -108,16 +110,17 @@
  },
  {
   "id": 2,
+  "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson2/lesson2-vrf-vs-chiller.html",
-  "questionsSrc": "lesson2-questions.json",
+  "deckSrc": "/mnt/project-files/lesson7/lesson7-vrf-design.html",
+  "questionsSrc": "lesson7-questions.json",
   "title": {
-   "uk": "VRF чи чилер / тепловий насос",
-   "en": "VRF or chiller / heat pump"
+   "uk": "Підбір і проєктування VRF Midea V8",
+   "en": "Selecting and designing Midea V8 VRF"
   },
   "desc": {
-   "uk": "Об’єктивне порівняння двох концепцій на обладнанні Midea: критерії, розрахунки на 7 об’єктах від квартири до ТРЦ, економіка, рекуперація і вибір системи.",
-   "en": "An objective comparison of two concepts on Midea equipment: criteria, calculations on 7 sites from a flat to a mall, economics, heat recovery and system choice."
+   "uk": "Розрахунковий підбір EasyFit і V8 PRO за техданими: CR, поправки K1 і на обмерзання, траси й рефнети, дозаправка, витік R410A, дренаж, ізоляція, електрика.",
+   "en": "Manual selection of EasyFit and V8 PRO from the tech data: CR, K1 and frosting corrections, piping and branch joints, extra charge, R410A leak check, drainage, insulation, wiring."
   },
   "duration": {
    "uk": "1,5 год",
@@ -125,40 +128,33 @@
   },
   "topics": [
    {
-    "uk": "Як працюють VRF і водяна система",
-    "en": "How VRF and water systems work"
+    "uk": "Навантаження, індекси, вибір ВБ за WB",
+    "en": "Loads, capacity indices, IDU choice by WB"
    },
    {
-    "uk": "Лінійки Midea за потужністю",
-    "en": "Midea ranges by capacity"
+    "uk": "Зовнішній блок: CR, інтерполяція, K1, обмерзання",
+    "en": "Outdoor unit: CR, interpolation, K1, frosting"
    },
    {
-    "uk": "Критерії: ефективність, опалення, монтаж, керування, сервіс",
-    "en": "Criteria: efficiency, heating, installation, controls, service"
+    "uk": "Траса: ліміти, діаметри, рефнети, маслопідйомні петлі",
+    "en": "Piping: limits, sizes, branch joints, oil traps"
    },
    {
-    "uk": "Розрахунки за EN 14825 для 7 об’єктів",
-    "en": "EN 14825 calculations for 7 sites"
+    "uk": "Дозаправка і перевірка витоку R410A",
+    "en": "Extra charge and R410A leak check"
    },
    {
-    "uk": "Економіка і вибір системи під об’єкт",
-    "en": "Economics and choosing a system for a site"
-   },
-   {
-    "uk": "VRF з рекуперацією проти 4-трубної системи",
-    "en": "Heat recovery VRF vs 4-pipe system"
-   },
-   {
-    "uk": "Висновки і гібридні рішення",
-    "en": "Conclusions and hybrid solutions"
+    "uk": "Розміщення ЗБ, дренаж, ізоляція, електрика",
+    "en": "ODU placement, drainage, insulation, wiring"
    }
   ],
   "cover": [
-   "platform/covers/vrf-vs-chiller-a.svg"
+   "lesson7/src/img/v8easy.webp"
   ]
  },
  {
   "id": 3,
+  "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson3/lesson3-atom-t-install.html",
   "questionsSrc": "lesson3-questions.json",
@@ -210,6 +206,7 @@
  },
  {
   "id": 4,
+  "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson4/lesson4-quantum.html",
   "questionsSrc": "lesson4-questions.json",
@@ -256,7 +253,148 @@
   ]
  },
  {
-  "id": 5,
+  "id": 6,
+  "group": "vrf",
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson10/lesson10-v6r-heat-recovery.html",
+  "questionsSrc": "lesson10-questions.json",
+  "title": {
+   "uk": "Midea V6R: VRF з рекуперацією теплоти",
+   "en": "Midea V6R: heat recovery VRF"
+  },
+  "desc": {
+   "uk": "Одночасне охолодження й обігрів в одній системі: три труби і чотири режими роботи, MS-блоки та правила портів, гідромодуль 25–80 °C, траса, діаметри, приклад з техданих і дозаправка.",
+   "en": "Simultaneous cooling and heating in one system: three pipes and four operating modes, MS boxes and port rules, the 25–80 °C hydro module, piping, pipe sizes, a tech data example and extra charge."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Тепловий насос чи рекуперація: де окупається",
+    "en": "Heat pump or heat recovery: where it pays off"
+   },
+   {
+    "uk": "Лінійка 8–54 HP, коефіцієнт комбінації, діапазони",
+    "en": "8–54 HP lineup, combination ratio, operating ranges"
+   },
+   {
+    "uk": "Три труби: 4 режими роботи",
+    "en": "Three pipes: 4 operating modes"
+   },
+   {
+    "uk": "MS-блоки: порти, розміщення, витік",
+    "en": "MS boxes: ports, placement, leaks"
+   },
+   {
+    "uk": "Гідромодуль, траса, діаметри, дозаправка",
+    "en": "Hydro module, piping, pipe sizes, extra charge"
+   }
+  ],
+  "cover": [
+   "lesson10/src/img/odu2.webp"
+  ]
+ },
+ {
+  "id": 7,
+  "group": "vrf",
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson11/lesson11-midea-ventilation.html",
+  "questionsSrc": "lesson11-questions.json",
+  "cover": [
+   "lesson11/src/img/cover_hrv.webp"
+  ],
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "title": {
+   "uk": "Вентиляція з Midea VRF: рекуператори HRV і AHU Kit",
+   "en": "Ventilation with Midea VRF: HRV recuperators and AHU Kit"
+  },
+  "desc": {
+   "uk": "Рекуператори Midea HRV 200–2000 м³/год: принцип, режими, автоматика, захисти, підбір і монтаж. AHU Kit: як підключити припливну DX-установку до зовнішнього блока VRF, сумісність, підбір і керування.",
+   "en": "Midea HRV recuperators 200–2000 m³/h: principle, modes, controls, protections, selection and installation. AHU Kit: how to connect a DX air handler to a VRF outdoor unit, compatibility, selection and control."
+  },
+  "topics": [
+   {
+    "uk": "Навіщо рекуператор у проєкті з VRF",
+    "en": "Why a recuperator in a VRF project"
+   },
+   {
+    "uk": "Лінійка HRV, ККД, фільтри, режими і байпас",
+    "en": "HRV range, efficiency, filters, modes and bypass"
+   },
+   {
+    "uk": "Авто-швидкість, захист від морозу, інтеграція у VRF",
+    "en": "Auto speed, frost protection, VRF integration"
+   },
+   {
+    "uk": "Підбір за кривою вентилятора і розрахунок тепла",
+    "en": "Selection on the fan curve and heat calculation"
+   },
+   {
+    "uk": "AHU Kit: схеми, сумісність, підбір, керування, монтаж",
+    "en": "AHU Kit: schemes, compatibility, selection, control, installation"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "group": "water",
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson2/lesson2-vrf-vs-chiller.html",
+  "questionsSrc": "lesson2-questions.json",
+  "title": {
+   "uk": "VRF чи чилер / тепловий насос",
+   "en": "VRF or chiller / heat pump"
+  },
+  "desc": {
+   "uk": "Об’єктивне порівняння двох концепцій на обладнанні Midea: критерії, розрахунки на 7 об’єктах від квартири до ТРЦ, економіка, рекуперація і вибір системи.",
+   "en": "An objective comparison of two concepts on Midea equipment: criteria, calculations on 7 sites from a flat to a mall, economics, heat recovery and system choice."
+  },
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "topics": [
+   {
+    "uk": "Як працюють VRF і водяна система",
+    "en": "How VRF and water systems work"
+   },
+   {
+    "uk": "Лінійки Midea за потужністю",
+    "en": "Midea ranges by capacity"
+   },
+   {
+    "uk": "Критерії: ефективність, опалення, монтаж, керування, сервіс",
+    "en": "Criteria: efficiency, heating, installation, controls, service"
+   },
+   {
+    "uk": "Розрахунки за EN 14825 для 7 об’єктів",
+    "en": "EN 14825 calculations for 7 sites"
+   },
+   {
+    "uk": "Економіка і вибір системи під об’єкт",
+    "en": "Economics and choosing a system for a site"
+   },
+   {
+    "uk": "VRF з рекуперацією проти 4-трубної системи",
+    "en": "Heat recovery VRF vs 4-pipe system"
+   },
+   {
+    "uk": "Висновки і гібридні рішення",
+    "en": "Conclusions and hybrid solutions"
+   }
+  ],
+  "cover": [
+   "platform/covers/vrf-vs-chiller-a.svg"
+  ]
+ },
+ {
+  "id": 9,
+  "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson5/lesson5-ecoheat-16.html",
   "questionsSrc": "lesson5-questions.json",
@@ -303,7 +441,8 @@
   ]
  },
  {
-  "id": 6,
+  "id": 10,
+  "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson6/lesson6-ecoheat-mars.html",
   "questionsSrc": "lesson6-questions.json",
@@ -346,93 +485,8 @@
   ]
  },
  {
-  "id": 7,
-  "status": "open",
-  "deckSrc": "/mnt/project-files/lesson7/lesson7-vrf-design.html",
-  "questionsSrc": "lesson7-questions.json",
-  "title": {
-   "uk": "Підбір і проєктування VRF Midea V8",
-   "en": "Selecting and designing Midea V8 VRF"
-  },
-  "desc": {
-   "uk": "Розрахунковий підбір EasyFit і V8 PRO за техданими: CR, поправки K1 і на обмерзання, траси й рефнети, дозаправка, витік R410A, дренаж, ізоляція, електрика.",
-   "en": "Manual selection of EasyFit and V8 PRO from the tech data: CR, K1 and frosting corrections, piping and branch joints, extra charge, R410A leak check, drainage, insulation, wiring."
-  },
-  "duration": {
-   "uk": "1,5 год",
-   "en": "1.5 h"
-  },
-  "topics": [
-   {
-    "uk": "Навантаження, індекси, вибір ВБ за WB",
-    "en": "Loads, capacity indices, IDU choice by WB"
-   },
-   {
-    "uk": "Зовнішній блок: CR, інтерполяція, K1, обмерзання",
-    "en": "Outdoor unit: CR, interpolation, K1, frosting"
-   },
-   {
-    "uk": "Траса: ліміти, діаметри, рефнети, маслопідйомні петлі",
-    "en": "Piping: limits, sizes, branch joints, oil traps"
-   },
-   {
-    "uk": "Дозаправка і перевірка витоку R410A",
-    "en": "Extra charge and R410A leak check"
-   },
-   {
-    "uk": "Розміщення ЗБ, дренаж, ізоляція, електрика",
-    "en": "ODU placement, drainage, insulation, wiring"
-   }
-  ],
-  "cover": [
-   "lesson7/src/img/v8easy.webp"
-  ]
- },
- {
-  "id": 8,
-  "status": "open",
-  "deckSrc": "/mnt/project-files/lesson8/lesson8-romstal-selector.html",
-  "questionsSrc": "lesson8-questions.json",
-  "title": {
-   "uk": "Підбір у Romstal Selector",
-   "en": "Selecting in Romstal Selector"
-  },
-  "desc": {
-   "uk": "Онлайн-підбір обладнання Romstal: теплові насоси, котли й тепла підлога, кондиціонування і фанкойли, вентиляція, інвертори. Специфікація з артикулами, проєкт і звіт PDF.",
-   "en": "Online selection of Romstal equipment: heat pumps, boilers and underfloor heating, air conditioning and fan coils, ventilation, inverters. Itemised specification, project and PDF report."
-  },
-  "duration": {
-   "uk": "1 год",
-   "en": "1 h"
-  },
-  "topics": [
-   {
-    "uk": "Вхід, головний екран, налаштування",
-    "en": "Sign-in, main screen, settings"
-   },
-   {
-    "uk": "Теплові насоси: тепловтрати, бівалентність, енергія",
-    "en": "Heat pumps: heat loss, bivalence, energy"
-   },
-   {
-    "uk": "Котли, тепла підлога, вентиляція, інвертори",
-    "en": "Boilers, underfloor heating, ventilation, inverters"
-   },
-   {
-    "uk": "Кондиціонування: спліт, ATOM T, V8, Quantum",
-    "en": "Air conditioning: split, ATOM T, V8, Quantum"
-   },
-   {
-    "uk": "Проєкт, звіт PDF і межі програми",
-    "en": "Project, PDF report and program limits"
-   }
-  ],
-  "cover": [
-   "lesson8/src/img/main.webp"
-  ]
- },
- {
-  "id": 9,
+  "id": 11,
+  "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson9/lesson9-hp-piping.html",
   "questionsSrc": "lesson9-questions.json",
@@ -475,93 +529,8 @@
   ]
  },
  {
-  "id": 10,
-  "status": "open",
-  "deckSrc": "/mnt/project-files/lesson10/lesson10-v6r-heat-recovery.html",
-  "questionsSrc": "lesson10-questions.json",
-  "title": {
-   "uk": "Midea V6R: VRF з рекуперацією теплоти",
-   "en": "Midea V6R: heat recovery VRF"
-  },
-  "desc": {
-   "uk": "Одночасне охолодження й обігрів в одній системі: три труби і чотири режими роботи, MS-блоки та правила портів, гідромодуль 25–80 °C, траса, діаметри, приклад з техданих і дозаправка.",
-   "en": "Simultaneous cooling and heating in one system: three pipes and four operating modes, MS boxes and port rules, the 25–80 °C hydro module, piping, pipe sizes, a tech data example and extra charge."
-  },
-  "duration": {
-   "uk": "1 год",
-   "en": "1 h"
-  },
-  "topics": [
-   {
-    "uk": "Тепловий насос чи рекуперація: де окупається",
-    "en": "Heat pump or heat recovery: where it pays off"
-   },
-   {
-    "uk": "Лінійка 8–54 HP, коефіцієнт комбінації, діапазони",
-    "en": "8–54 HP lineup, combination ratio, operating ranges"
-   },
-   {
-    "uk": "Три труби: 4 режими роботи",
-    "en": "Three pipes: 4 operating modes"
-   },
-   {
-    "uk": "MS-блоки: порти, розміщення, витік",
-    "en": "MS boxes: ports, placement, leaks"
-   },
-   {
-    "uk": "Гідромодуль, траса, діаметри, дозаправка",
-    "en": "Hydro module, piping, pipe sizes, extra charge"
-   }
-  ],
-  "cover": [
-   "lesson10/src/img/odu2.webp"
-  ]
- },
- {
-  "id": 11,
-  "status": "open",
-  "deckSrc": "/mnt/project-files/lesson11/lesson11-midea-ventilation.html",
-  "questionsSrc": "lesson11-questions.json",
-  "cover": [
-   "lesson11/src/img/cover_hrv.webp"
-  ],
-  "duration": {
-   "uk": "1,5 год",
-   "en": "1.5 h"
-  },
-  "title": {
-   "uk": "Вентиляція з Midea VRF: рекуператори HRV і AHU Kit",
-   "en": "Ventilation with Midea VRF: HRV recuperators and AHU Kit"
-  },
-  "desc": {
-   "uk": "Рекуператори Midea HRV 200–2000 м³/год: принцип, режими, автоматика, захисти, підбір і монтаж. AHU Kit: як підключити припливну DX-установку до зовнішнього блока VRF, сумісність, підбір і керування.",
-   "en": "Midea HRV recuperators 200–2000 m³/h: principle, modes, controls, protections, selection and installation. AHU Kit: how to connect a DX air handler to a VRF outdoor unit, compatibility, selection and control."
-  },
-  "topics": [
-   {
-    "uk": "Навіщо рекуператор у проєкті з VRF",
-    "en": "Why a recuperator in a VRF project"
-   },
-   {
-    "uk": "Лінійка HRV, ККД, фільтри, режими і байпас",
-    "en": "HRV range, efficiency, filters, modes and bypass"
-   },
-   {
-    "uk": "Авто-швидкість, захист від морозу, інтеграція у VRF",
-    "en": "Auto speed, frost protection, VRF integration"
-   },
-   {
-    "uk": "Підбір за кривою вентилятора і розрахунок тепла",
-    "en": "Selection on the fan curve and heat calculation"
-   },
-   {
-    "uk": "AHU Kit: схеми, сумісність, підбір, керування, монтаж",
-    "en": "AHU Kit: schemes, compatibility, selection, control, installation"
-   }
-  ]
- },
- {
-  "id": 13,
+  "id": 12,
+  "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson13/lesson13-midea-chillers.html",
   "questionsSrc": "lesson13-questions.json",
@@ -604,7 +573,8 @@
   ]
  },
  {
-  "id": 14,
+  "id": 13,
+  "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson14/lesson14-midea-fancoils.html",
   "questionsSrc": "lesson14-questions.json",
@@ -644,6 +614,50 @@
     "uk": "Гідравліка, керування, монтаж",
     "en": "Hydraulics, controls, installation"
    }
+  ]
+ },
+ {
+  "id": 14,
+  "group": "tools",
+  "status": "open",
+  "deckSrc": "/mnt/project-files/lesson8/lesson8-romstal-selector.html",
+  "questionsSrc": "lesson8-questions.json",
+  "title": {
+   "uk": "Підбір у Romstal Selector",
+   "en": "Selecting in Romstal Selector"
+  },
+  "desc": {
+   "uk": "Онлайн-підбір обладнання Romstal: теплові насоси, котли й тепла підлога, кондиціонування і фанкойли, вентиляція, інвертори. Специфікація з артикулами, проєкт і звіт PDF.",
+   "en": "Online selection of Romstal equipment: heat pumps, boilers and underfloor heating, air conditioning and fan coils, ventilation, inverters. Itemised specification, project and PDF report."
+  },
+  "duration": {
+   "uk": "1 год",
+   "en": "1 h"
+  },
+  "topics": [
+   {
+    "uk": "Вхід, головний екран, налаштування",
+    "en": "Sign-in, main screen, settings"
+   },
+   {
+    "uk": "Теплові насоси: тепловтрати, бівалентність, енергія",
+    "en": "Heat pumps: heat loss, bivalence, energy"
+   },
+   {
+    "uk": "Котли, тепла підлога, вентиляція, інвертори",
+    "en": "Boilers, underfloor heating, ventilation, inverters"
+   },
+   {
+    "uk": "Кондиціонування: спліт, ATOM T, V8, Quantum",
+    "en": "Air conditioning: split, ATOM T, V8, Quantum"
+   },
+   {
+    "uk": "Проєкт, звіт PDF і межі програми",
+    "en": "Project, PDF report and program limits"
+   }
+  ],
+  "cover": [
+   "lesson8/src/img/main.webp"
   ]
  }
 ]

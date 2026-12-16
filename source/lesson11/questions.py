@@ -1,4 +1,4 @@
-"""Тест уроку 11 (12 запитань): генерує lesson11-questions.json, ../lesson11-test.html (з шаблону тесту уроку 9) і ../lesson11-test-key.md"""
+"""Тест уроку 7 (12 запитань): генерує lesson11-questions.json, ../lesson11-test.html (з шаблону тесту уроку 11) і ../lesson11-test-key.md"""
 import json, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = [
@@ -54,13 +54,13 @@ open(os.path.join(HERE, 'lesson11-questions.json'), 'w').write(J)
 # test page from the lesson 9 template
 t = open('/mnt/project-files/lesson9/lesson9-test.html').read()
 t = re.sub(r'var Q=\[.*?\];', lambda m: 'var Q=' + J + ';', t, count=1, flags=re.S)
-t = t.replace('<title>Тест · Урок 9 · Обв’язка теплових насосів до 16 кВт</title>', '<title>Тест · Урок 11 · Вентиляція з Midea VRF</title>')
-t = t.replace('<span class="l-uk">Урок 9 · Тест</span><span class="l-en">Lesson 9 · Test</span>', '<span class="l-uk">Урок 11 · Тест</span><span class="l-en">Lesson 11 · Test</span>')
+t = t.replace('<title>Тест · Урок 11 · Обв’язка теплових насосів до 16 кВт</title>', '<title>Тест · Урок 7 · Вентиляція з Midea VRF</title>')
+t = t.replace('<span class="l-uk">Урок 11 · Тест</span><span class="l-en">Lesson 11 · Test</span>', '<span class="l-uk">Урок 7 · Тест</span><span class="l-en">Lesson 7 · Test</span>')
 t = re.sub(r'<h1><span class="l-uk">.*?</h1>', '<h1><span class="l-uk">Вентиляція з <span class="c">Midea VRF</span></span><span class="l-en">Ventilation with <span class="c">Midea VRF</span></span></h1>', t, count=1, flags=re.S)
 t = t.replace('10 запитань', '12 запитань').replace('10 questions', '12 questions').replace('Приблизно 7 хвилин', 'Приблизно 8 хвилин').replace('About 7 minutes', 'About 8 minutes')
-assert 'Урок 11 · Тест' in t and 'HRV' in t and 'Урок 9' not in t, [m.start() for m in re.finditer('Урок 9', t)]
+assert 'Урок 7 · Тест' in t and 'HRV' in t and 'Урок 11' not in t, [m.start() for m in re.finditer('Урок 11', t)]
 open(os.path.join(HERE, '..', 'lesson11-test.html'), 'w').write(t)
 
-key = '# Тест урок 11: ключ відповідей\n\n' + ''.join('%d. %s **%s**\n' % (i + 1, q['uk'], q['ou'][q['k']]) for i, q in enumerate(out))
+key = '# Тест урок 7: ключ відповідей\n\n' + ''.join('%d. %s **%s**\n' % (i + 1, q['uk'], q['ou'][q['k']]) for i, q in enumerate(out))
 open(os.path.join(HERE, '..', 'lesson11-test-key.md'), 'w').write(key)
 print('questions', len(out), 'keys', [q['k'] for q in out])

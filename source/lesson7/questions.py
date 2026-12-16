@@ -37,17 +37,17 @@ Q = [
 ]
 out = [{"uk": a, "en": b, "ou": c, "oe": d, "k": k} for a, b, c, d, k in Q]
 json.dump(out, open(os.path.join(HERE, 'lesson7-questions.json'), 'w'), ensure_ascii=False)
-key = '# Тест урок 7: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
+key = '# Тест урок 2: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
 open(os.path.join(HERE, '..', 'lesson7-test-key.md'), 'w').write(key)
 t = open('/mnt/project-files/lesson1/lesson1-test.html').read()
-t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 7 · Підбір і проєктування VRF Midea V8</title>')
-t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 7 · Тест</span><span class="l-en">Lesson 7 · Test</span>')
+t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 2 · Підбір і проєктування VRF Midea V8</title>')
+t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 2 · Тест</span><span class="l-en">Lesson 2 · Test</span>')
 t = t.replace('<h1><span class="l-uk">Огляд систем <span class="c">Midea VRF</span></span><span class="l-en"><span class="c">Midea VRF</span> overview</span></h1>',
               '<h1><span class="l-uk">Підбір і проєктування <span class="c">VRF Midea V8</span></span><span class="l-en">Selecting and designing <span class="c">Midea V8 VRF</span></span></h1>')
 t = t.replace('15 запитань, одна правильна відповідь у кожному. Приблизно 10 хвилин.', '12 запитань, одна правильна відповідь у кожному. Приблизно 8 хвилин.')
 t = t.replace('15 questions, one correct answer each. About 10 minutes.', '12 questions, one correct answer each. About 8 minutes.')
 t = t.replace('Ви добре знаєте лінійку Midea VRF.', 'Ви вмієте підібрати VRF-систему Midea V8 за техданими.').replace('You know the Midea VRF lineup well.', 'You can select a Midea V8 VRF system from the tech data.')
 t = re.sub(r'var Q=\[.*?\]\s*;', lambda m: 'var Q=' + json.dumps(out, ensure_ascii=False) + ';', t, count=1, flags=re.S)
-assert 'Урок 7 · Тест' in t and 'VRF Midea V8</span></span>' in t and 'Маслопідйомну' in t
+assert 'Урок 2 · Тест' in t and 'VRF Midea V8</span></span>' in t and 'Маслопідйомну' in t
 open(os.path.join(HERE, '..', 'lesson7-test.html'), 'w').write(t)
 print('ok', len(out))
