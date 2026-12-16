@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Урок 13 · Великі чилери Midea: тепловий насос-чилер Aqua thermal Super MH-SU 50–140 кВт (Alex 2026-12-15: лише Super, MC-SU прибрано).
+"""Урок 12 · Великі чилери Midea: тепловий насос-чилер Aqua thermal Super MH-SU 50–140 кВт (Alex 2026-12-15: лише Super, MC-SU прибрано).
 Запуск: python3 build.py [out.html]
 Джерела: UA-брошура Midea Aqua thermal Super MH-SU50–140 2026-07 V4 (Drive 1JBul16ngsWdQPWZkgyoBhgGJ51o58LKJ, src/*.pdf) + PDC Super EN.
 Анімації Romstal Clima (assets/anim-*.js): evi, ch16, chbms (ті самі, що на сторінці aqua-super.html).
-Генератор і стиль з уроку 11 (lesson0–11 css), додатки в lesson13.css. Попередня версія з MC-SU: git історії немає, див. пам’ять проєкту."""
+Генератор і стиль з уроку 7 (lesson0–11 css), додатки в lesson13.css. Попередня версія з MC-SU: git історії немає, див. пам’ять проєкту."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -275,7 +275,7 @@ S('''
   <div class="bdgs a" style="margin-top:38px">%s%s%s%s</div>
  </div>
  <div class="hero a">%s</div>
-</div>''' % (tag('Урок 13 · Для проєктувальників', 'Lesson 13 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 12 · Для проєктувальників', 'Lesson 12 · For design engineers', 'grad'),
              T('Великі чилери <span class="c">Midea</span>', 'Large <span class="c">Midea</span> chillers'),
              T('Aqua thermal Super 50–140 кВт: інверторний тепловий насос-чилер на R32 для опалення, ГВП і охолодження. Лінійка, технології, каскад до 16 блоків, керування і проєктування водяного контуру',
                'Aqua thermal Super 50–140 kW: an R32 inverter heat pump chiller for heating, DHW and cooling. Range, technology, cascades of up to 16 units, controls and water-loop design'),
@@ -291,8 +291,8 @@ agenda = [('5', 'Де Aqua thermal Super в лінійці Ромстал і я�
 ag = ''.join('<div class="ag"><em>%s\'</em>%s</div>' % (m, T(u, e)) for m, u, e in agenda)
 S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:22px;max-width:820px"><em>15\'</em>%s</div>%s' % (
     tag('План уроку · 1 год', 'Lesson plan · 1 h'), h2('Що розберемо сьогодні', 'What we will cover today'), ag, T('Запитання та тест', 'Q&A and test'),
-    note('Цифри — з UA-брошури Midea Aqua thermal Super MH-SU50–140 (2026-07, V4) і PDC Super (EN). Анімації — з сайту Romstal Clima. Вибір «VRF чи чилер» — в уроці 2, тут не повторюємо.',
-         'Figures come from the Midea Aqua thermal Super MH-SU50–140 UA brochure (2026-07, V4) and the Super PDC (EN). Animations come from the Romstal Clima site. Choosing between VRF and a chiller is lesson 2 and is not repeated here.')))
+    note('Цифри — з UA-брошури Midea Aqua thermal Super MH-SU50–140 (2026-07, V4) і PDC Super (EN). Анімації — з сайту Romstal Clima. Вибір «VRF чи чилер» — в уроці 8, тут не повторюємо.',
+         'Figures come from the Midea Aqua thermal Super MH-SU50–140 UA brochure (2026-07, V4) and the Super PDC (EN). Animations come from the Romstal Clima site. Choosing between VRF and a chiller is lesson 8 and is not repeated here.')))
 
 # ================================================================ 3 Place in the range
 def lcard(k, h, name, kw, txt):
@@ -301,8 +301,8 @@ def lcard(k, h, name, kw, txt):
 
 S('%s%s<div class="grid g3 a" style="gap:28px;align-items:stretch">%s%s%s</div>' % (
     st('in'), h2('Гідравлічні системи Midea у Ромстал: від котеджу до ТРЦ', 'Midea hydronic systems at Romstal: from a house to a mall'),
-    lcard('arctic', 230, 'Arctic Split / Mono', 'до 16 кВт', ('Будинки і квартири: опалення, ГВП, охолодження. Уроки 5 і 9.', 'Houses and flats: heating, DHW, cooling. Lessons 5 and 9.')),
-    lcard('marsl', 230, 'Mars 35 · Mars Large 50/70', '35–70 кВт', ('Малий комерційний сегмент, R290, каскади. Урок 6.', 'Small commercial, R290, cascades. Lesson 6.')),
+    lcard('arctic', 230, 'Arctic Split / Mono', 'до 16 кВт', ('Будинки і квартири: опалення, ГВП, охолодження. Уроки 9 і 11.', 'Houses and flats: heating, DHW, cooling. Lessons 9 and 11.')),
+    lcard('marsl', 230, 'Mars 35 · Mars Large 50/70', '35–70 кВт', ('Малий комерційний сегмент, R290, каскади. Урок 10.', 'Small commercial, R290, cascades. Lesson 10.')),
     lcard('sup_l', 230, 'Aqua thermal Super', '50–140 кВт × 16', ('Офіси, ТРЦ, готелі, лікарні, виробництво, заміна котелень: до 2240 кВт в одній групі. Цей урок.', 'Offices, malls, hotels, hospitals, industry, boiler-room replacement: up to 2240 kW in one group. This lesson.'))) +
     note('Super — повністю інверторний тепловий насос-чилер повітря–вода на R32 з паровою інжекцією: опалення до 65 °C, ГВП до 62 °C (70 °C з ТЕНом у баку), охолодження води 0…20 °C.',
          'Super is a fully inverter R32 air-to-water heat pump chiller with vapour injection: heating up to 65 °C, DHW up to 62 °C (70 °C with a tank heater), chilled water 0…20 °C.'), 'fill')
@@ -478,7 +478,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
     card('Рішення', 'Decision', [
         ('5 × MH-SU110: %s кВт при W45 і %s кВт при W55 — найвищий COP з трьох варіантів (3,68 / 3,00).' % (f1(QH45), f1(QH55)), '5 × MH-SU110: %s kW at W45 and %s kW at W55, the best COP of the three (3.68 / 3.00).' % (f1(QH45), f1(QH55))),
         ('Улітку та сама група дає %s кВт холоду при 35 °C і воді 7 °C.' % f1(QC7), 'In summer the same group gives %s kW of cooling at 35 °C and 7 °C water.' % f1(QC7)),
-        ('Номінал A7 — лише для порівняння. При розрахунковому морозі потужність менша: беріть її з таблиць Midea і плануйте бівалентну точку (як в уроці 6).', 'The A7 rating is only for comparison. At design frost the capacity is lower: take it from Midea tables and plan the bivalent point (as in lesson 6).')], 'sm2'),
+        ('Номінал A7 — лише для порівняння. При розрахунковому морозі потужність менша: беріть її з таблиць Midea і плануйте бівалентну точку (як в уроці 10).', 'The A7 rating is only for comparison. At design frost the capacity is lower: take it from Midea tables and plan the bivalent point (as in lesson 10).')], 'sm2'),
     kpi('%s кВт' % f1(QH45), 'тепла групи при A7W45', 'group heat at A7W45'),
     kpi(('%s м³/год' % fmt(FLOW), '%s m³/h' % fmt(FLOW).replace(',', '.')), 'витрата при Δt = 5 K: по %s м³/год на блок' % fmt(FMOD), 'flow at Δt = 5 K: %s m³/h per unit' % fmt(FMOD).replace(',', '.')),
     kpi(('%s кВт' % fmt(PIN45), '%s kW' % fmt(PIN45).replace(',', '.')), 'електроспоживання при A7W45 (5 × 29,9 кВт)', 'power input at A7W45 (5 × 29.9 kW)'),
@@ -520,11 +520,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson13.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 13 · Великі чилери Midea</span><span class="l-en">Lesson 13 · Large Midea chillers</span>')
-assert 'Урок 13' in JS
+    '<span class="l-uk">Урок 12 · Великі чилери Midea</span><span class="l-en">Lesson 12 · Large Midea chillers</span>')
+assert 'Урок 12' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 13. Великі чилери Midea: Aqua thermal Super</title>
+<title>Урок 12. Великі чилери Midea: Aqua thermal Super</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

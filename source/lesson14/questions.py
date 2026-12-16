@@ -1,4 +1,4 @@
-"""Тест уроку 14 (10 запитань): генерує lesson14-questions.json, ../lesson14-test.html (з шаблону тесту уроку 9) і ../lesson14-test-key.md"""
+"""Тест уроку 13 (10 запитань): генерує lesson14-questions.json, ../lesson14-test.html (з шаблону тесту уроку 11) і ../lesson14-test-key.md"""
 import json, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = [
@@ -49,12 +49,12 @@ open(os.path.join(HERE, 'lesson14-questions.json'), 'w').write(J)
 
 t = open('/mnt/project-files/lesson9/lesson9-test.html').read()
 t = re.sub(r'var Q=\[.*?\];', lambda m: 'var Q=' + J + ';', t, count=1, flags=re.S)
-t = t.replace('<title>Тест · Урок 9 · Обв’язка теплових насосів до 16 кВт</title>', '<title>Тест · Урок 14 · Фанкойли Midea</title>')
-t = t.replace('<span class="l-uk">Урок 9 · Тест</span><span class="l-en">Lesson 9 · Test</span>', '<span class="l-uk">Урок 14 · Тест</span><span class="l-en">Lesson 14 · Test</span>')
+t = t.replace('<title>Тест · Урок 11 · Обв’язка теплових насосів до 16 кВт</title>', '<title>Тест · Урок 13 · Фанкойли Midea</title>')
+t = t.replace('<span class="l-uk">Урок 11 · Тест</span><span class="l-en">Lesson 11 · Test</span>', '<span class="l-uk">Урок 13 · Тест</span><span class="l-en">Lesson 13 · Test</span>')
 t = re.sub(r'<h1><span class="l-uk">.*?</h1>', '<h1><span class="l-uk">Фанкойли <span class="c">Midea</span></span><span class="l-en"><span class="c">Midea</span> fan coils</span></h1>', t, count=1, flags=re.S)
-assert 'Урок 14 · Тест' in t and 'MKA-V600F-CA' in t and 'Урок 9' not in t, [m.start() for m in re.finditer('Урок 9', t)]
+assert 'Урок 13 · Тест' in t and 'MKA-V600F-CA' in t and 'Урок 11' not in t, [m.start() for m in re.finditer('Урок 11', t)]
 open(os.path.join(HERE, '..', 'lesson14-test.html'), 'w').write(t)
 
-key = '# Тест урок 14: ключ відповідей\n\n' + ''.join('%d. %s **%s**\n' % (i + 1, q['uk'], q['ou'][q['k']]) for i, q in enumerate(out))
+key = '# Тест урок 13: ключ відповідей\n\n' + ''.join('%d. %s **%s**\n' % (i + 1, q['uk'], q['ou'][q['k']]) for i, q in enumerate(out))
 open(os.path.join(HERE, '..', 'lesson14-test-key.md'), 'w').write(key)
 print('questions', len(out), 'keys', [q['k'] for q in out])

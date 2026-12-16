@@ -29,17 +29,17 @@ Q = [
 ]
 out = [{"uk": a, "en": b, "ou": c, "oe": d, "k": k} for a, b, c, d, k in Q]
 json.dump(out, open(os.path.join(HERE, 'lesson5-questions.json'), 'w'), ensure_ascii=False)
-key = '# Тест урок 5: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
+key = '# Тест урок 9: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
 open(os.path.join(HERE, '..', 'lesson5-test-key.md'), 'w').write(key)
 t = open('/mnt/project-files/lesson1/lesson1-test.html').read()
-t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 5 · Romstal EcoHeat 500 до 16 кВт</title>')
-t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 5 · Тест</span><span class="l-en">Lesson 5 · Test</span>')
+t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 9 · Romstal EcoHeat 500 до 16 кВт</title>')
+t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 9 · Тест</span><span class="l-en">Lesson 9 · Test</span>')
 t = t.replace('<h1><span class="l-uk">Огляд систем <span class="c">Midea VRF</span></span><span class="l-en"><span class="c">Midea VRF</span> overview</span></h1>',
               '<h1><span class="l-uk">Теплові насоси <span class="c">EcoHeat 500</span> до 16 кВт</span><span class="l-en"><span class="c">EcoHeat 500</span> heat pumps up to 16 kW</span></h1>')
 t = t.replace('15 запитань, одна правильна відповідь у кожному. Приблизно 10 хвилин.', '10 запитань, одна правильна відповідь у кожному. Приблизно 7 хвилин.')
 t = t.replace('15 questions, one correct answer each. About 10 minutes.', '10 questions, one correct answer each. About 7 minutes.')
 t = t.replace('Ви добре знаєте лінійку Midea VRF.', 'Ви знаєте, як підібрати тепловий насос EcoHeat до 16 кВт.').replace('You know the Midea VRF lineup well.', 'You know how to select an EcoHeat heat pump up to 16 kW.')
 t = re.sub(r'var Q=\[.*?\]\s*;', lambda m: 'var Q=' + json.dumps(out, ensure_ascii=False) + ';', t, count=1, flags=re.S)
-assert 'Урок 5 · Тест' in t and 'EcoHeat 500</span> до 16' in t and 'AquaLink HB-CP50' in t
+assert 'Урок 9 · Тест' in t and 'EcoHeat 500</span> до 16' in t and 'AquaLink HB-CP50' in t
 open(os.path.join(HERE, '..', 'lesson5-test.html'), 'w').write(t)
 print('ok', len(out))

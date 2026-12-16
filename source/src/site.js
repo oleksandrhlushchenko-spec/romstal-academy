@@ -21,6 +21,21 @@ var SITE = {
   SITE.saveUser = function(u){ localStorage.setItem('mideaUser', JSON.stringify(u)); };
   SITE.logout = function(){ localStorage.removeItem('mideaUser'); location.reload(); };
 
+  /* 16.12.2026 уроки перенумеровано (спершу VRF і вентиляція, потім ТН, чилери, фанкойли):
+     переносимо збережені результати тестів і позиції слайдів на нові номери, один раз */
+  if(localStorage.getItem('lessonIds') !== '2'){
+    var MAP = {7:2, 12:5, 10:6, 11:7, 2:8, 5:9, 6:10, 9:11, 13:12, 14:13, 8:14}, k;
+    try{
+      var old = JSON.parse(localStorage.getItem('mideaResults')) || {}, nr = {};
+      for(k in old) nr[MAP[k] !== undefined ? MAP[k] : k] = old[k];
+      localStorage.setItem('mideaResults', JSON.stringify(nr));
+    }catch(e){}
+    var pos = {};
+    for(k in MAP){ var v = localStorage.getItem('slidePos'+k); if(v !== null) pos[MAP[k]] = v; localStorage.removeItem('slidePos'+k); }
+    for(k in pos) localStorage.setItem('slidePos'+k, pos[k]);
+    localStorage.setItem('lessonIds', '2');
+  }
+
   SITE.results = function(){ try{ return JSON.parse(localStorage.getItem('mideaResults')) || {}; }catch(e){ return {}; } };
   SITE.saveResult = function(id, r){
     var all = SITE.results(), prev = all[id] || {attempts:0, best:0};

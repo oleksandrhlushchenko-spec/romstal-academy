@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Урок 8 · Romstal Selector: підбір обладнання онлайн. Запуск: python3 prep.py && python3 build.py [out.html]
+"""Урок 14 · Romstal Selector: підбір обладнання онлайн. Запуск: python3 prep.py && python3 build.py [out.html]
 Джерела:
   • Сайт romstal-selector.pages.dev, вхід фахівця (Alex), версія 0.1.220, база номенклатури 10.11.2026 — скриншоти 2026-12-14 (shots/, prep.py).
   • Вбудована «Інструкція» застосунку (Кондиціонування, Важливо знати) — тексти алгоритму і обмежень.
   • Репозиторій oleksandrhlushchenko-spec/hp-selector-app: README, docs/TZ.md, docs/ALGORITHMS.md (принципи, розділи, методики).
   • Відеоінструкції Romstal Selector на Google Диску (папка 1YKuHspvJl7MXuEPwhoxJpS1DINC6E0jg): кадри входу і звіту PDF.
-Alex: уся програма приблизно порівну, лише справжні скриншоти. Генератор і стиль з уроку 7, додатки в lesson8.css."""
+Alex: уся програма приблизно порівну, лише справжні скриншоти. Генератор і стиль з уроку 2, додатки в lesson8.css."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -121,7 +121,7 @@ S('''
   <div class="bdgs a" style="margin-top:38px">%s%s%s%s</div>
  </div>
  <div>%s</div>
-</div>''' % (tag('Урок 8 · Для проєктувальників', 'Lesson 8 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 14 · Для проєктувальників', 'Lesson 14 · For design engineers', 'grad'),
              T('Romstal <span class="c">Selector</span>', 'Romstal <span class="c">Selector</span>'),
              T('Онлайн-підбір обладнання Romstal: теплові насоси, котли й тепла підлога, кондиціонування і фанкойли, вентиляція, інвертори. Специфікація з артикулами, проєкт і звіт PDF',
                'Online selection of Romstal equipment: heat pumps, boilers and underfloor heating, air conditioning and fan coils, ventilation, inverters. Specification with item codes, project and PDF report'),
@@ -141,8 +141,8 @@ ag = ''.join('<div class="ag"><em>%s\'</em>%s</div>' % (m, T(u, e)) for m, u, e 
 S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:22px;max-width:820px"><em>15\'</em>%s</div>%s' % (
     tag('План уроку · 1 год', 'Lesson plan · 1 h'), h2('Що розберемо сьогодні', 'What we will cover today'), ag,
     T('Запитання та тест', 'Q&A and test'),
-    note('Урок 7 був про ручний розрахунок VRF за техданими. Сьогодні — як те саме і більше робить програма, і що після неї лишається проєктувальнику. Усі скриншоти — з робочої версії сайту.',
-         'Lesson 7 covered manual VRF calculation from the tech data. Today: how the software does that and more, and what is still left to the designer. All screenshots are from the live website.')))
+    note('Урок 2 був про ручний розрахунок VRF за техданими. Сьогодні — як те саме і більше робить програма, і що після неї лишається проєктувальнику. Усі скриншоти — з робочої версії сайту.',
+         'Lesson 2 covered manual VRF calculation from the tech data. Today: how the software does that and more, and what is still left to the designer. All screenshots are from the live website.')))
 
 # ================================================================ 3 What it is
 secs = [('hp', 'Тепловий насос', 'Heat pump', 'Тепловтрати і підбір, за потужністю, басейн', 'Heat loss and selection, by capacity, pool'),
@@ -303,8 +303,8 @@ SS('ac', ('приклад 3 · VRF', 'example 3 · VRF'), 'Офіс 35,5 кВт:
               ('2', 'V8 EasyFit MVi-450WV2RN1(A): 45 кВт, SEER / SCOP 6,77 / 4,23.', 'V8 EasyFit MVi-450WV2RN1(A): 45 kW, SEER / SCOP 6.77 / 4.23.'),
               ('3', 'Коефіцієнт підключення 85 %: (56 + 28 + 140 + 160) / 450.', 'Connection ratio 85 %: (56 + 28 + 140 + 160) / 450.'),
               ('4', 'Канальний на 14 кВт → MIH160T2N18 на 16 кВт: найменший канальний блок, що покриває навантаження.', 'Ducted 14 kW → MIH160T2N18, 16 kW: the smallest ducted unit covering the load.')], 'sm') +
-         '<div class="calc r a">%s</div>' % T('Рядок «Рефнети та розгалужувачі — індивідуальний прорахунок»: траси, рефнети і дозаправку V8 рахуємо вручну, як в уроці 7.',
-                                                'The line “Branch joints and headers — individual calculation”: V8 piping, joints and extra charge are done by hand, as in lesson 7.'), '1.3fr .7fr'))
+         '<div class="calc r a">%s</div>' % T('Рядок «Рефнети та розгалужувачі — індивідуальний прорахунок»: траси, рефнети і дозаправку V8 рахуємо вручну, як в уроці 2.',
+                                                'The line “Branch joints and headers — individual calculation”: V8 piping, joints and extra charge are done by hand, as in lesson 2.'), '1.3fr .7fr'))
 
 # ================================================================ 17 Fan coils
 SS('ac', ('фанкойли', 'fan coils'), 'Фанкойли: потужність від температури води', 'Fan coils: capacity vs water temperature',
@@ -376,7 +376,7 @@ S('''%s%s<div class="grid g2 a" style="gap:30px;margin-top:10px">%s%s</div>%s'''
                                              ('Тепловтрати, енергію за рік, гідравліку теплої підлоги, тиск мережі Stabile, ємність АКБ.', 'Heat loss, annual energy, underfloor hydraulics, Stabile network pressure, battery capacity.'),
                                              ('Обв’язку ТН за альманахом Romstal, мідь Foma для спліт, мульти-спліт і ATOM T з перевіркою трас ATOM T.', 'Heat pump piping per the Romstal almanac, Foma copper for split, multi-split and ATOM T with ATOM T route checks.'),
                                              ('Проєкт з кількох підборів, PDF і Excel.', 'A multi-selection project, PDF and Excel.')]),
-    card('Лишається проєктувальнику', 'Left to the designer', [('Траси VRF V8 і Quantum, рефнети V8, дозаправка — розрахунок за техданими (урок 7).', 'V8 and Quantum VRF piping, V8 branch joints, extra charge — calculation per the tech data (lesson 7).'),
+    card('Лишається проєктувальнику', 'Left to the designer', [('Траси VRF V8 і Quantum, рефнети V8, дозаправка — розрахунок за техданими (урок 2).', 'V8 and Quantum VRF piping, V8 branch joints, extra charge — calculation per the tech data (lesson 2).'),
                                                                ('Тиск Stabile — оцінка за даташитами; трасування теплої підлоги — орієнтовне.', 'Stabile pressure is a datasheet estimate; underfloor routing is indicative.'),
                                                                ('Каскадна автоматика, гідрострілки, димохід — за проєктом.', 'Cascade controls, low-loss headers, flues — per design.'),
                                                                ('Складні об’єкти — у технічний відділ Romstal.', 'Complex projects — to the Romstal technical department.')], 'sm2'),
@@ -405,11 +405,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson8.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 8 · Romstal Selector</span><span class="l-en">Lesson 8 · Romstal Selector</span>')
-assert 'Урок 8' in JS
+    '<span class="l-uk">Урок 14 · Romstal Selector</span><span class="l-en">Lesson 14 · Romstal Selector</span>')
+assert 'Урок 14' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 8. Romstal Selector: підбір обладнання онлайн</title>
+<title>Урок 14. Romstal Selector: підбір обладнання онлайн</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

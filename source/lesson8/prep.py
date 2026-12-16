@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 8: готує скриншоти Romstal Selector -> src/img/*.webp (обрізка, приховування ПІБ у шапці).
+"""Урок 14: готує скриншоти Romstal Selector -> src/img/*.webp (обрізка, приховування ПІБ у шапці).
 Джерело: /mnt/project-files/lesson8/shots/ (знято 2026-12-14 з romstal-selector.pages.dev, версія 0.1.220;
 03–06, 62, 72 — кадри з відеоінструкцій на Google Диску)."""
 import os

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 11 · Вентиляція з Midea VRF: рекуператори Midea HRV DC (V8 HRV) і AHU Kit для DX-установок. Запуск: python3 build.py [out.html]
+"""Урок 7 · Вентиляція з Midea VRF: рекуператори Midea HRV DC (V8 HRV) і AHU Kit для DX-установок. Запуск: python3 build.py [out.html]
 Джерела (усі PDF лежать поруч у src/):
   • Technical Manual Midea VRF V8 HRV 50Hz, 2026-09 V9 (EN, Drive 1Rhor48oOEquckJ1A_TR1ZafNNILNiFvJ): табл. 1.1–1.2 характеристики, розміри,
     розміщення і сервісні зазори, основні вузли, електрика, шум, криві вентиляторів (G4) -> img/doc_*.webp.
@@ -10,7 +10,7 @@
   • ТП Midea V8 AHU Kit AHUKZ-00F…04F, технічні дані 2026-08-19 V7 (UA, Drive 1KmCNaagiokCdN90yzOy_BdCtzayX8rRi): схеми, сумісність,
     підбір за DIP-індексом, витрата повітря, об’єм теплообмінника, монтаж, керування, DIP.
   • Midea VRF + DX AHU Solution catalogue 2024-07 (EN, Drive 1dyB0BYUVt_-WGZJR34Y65O-HndrZvrhS): застосування, варіанти керування, DX AHU.
-Alex (2026-12-15): урок = рекуператори HRV + блок AHU Kit / DX, 1,5 год (60 + 30). Генератор і стиль з уроку 9, додатки в lesson11.css."""
+Alex (2026-12-15): урок = рекуператори HRV + блок AHU Kit / DX, 1,5 год (60 + 30). Генератор і стиль з уроку 11, додатки в lesson11.css."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -282,7 +282,7 @@ S('''
   <div class="bdgs a" style="margin-top:38px">%s%s%s%s</div>
  </div>
  <div class="hero a" style="background:#fff;border-radius:26px;padding:24px"><img src="%s"><img src="%s" style="margin-top:18px;max-height:170px"></div>
-</div>''' % (tag('Урок 11 · Для проєктувальників', 'Lesson 11 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 7 · Для проєктувальників', 'Lesson 7 · For design engineers', 'grad'),
              T('Вентиляція з <span class="c">Midea VRF</span>', 'Ventilation with <span class="c">Midea VRF</span>'),
              T('Рекуператори Midea HRV DC: принцип, лінійка, режими, автоматика і підбір. AHU Kit: як підключити припливну DX-установку до зовнішнього блока VRF',
                'Midea HRV DC recuperators: principle, range, modes, controls and selection. AHU Kit: how to connect a DX air handling unit to a VRF outdoor unit'),
@@ -611,11 +611,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 11 · Вентиляція з Midea VRF</span><span class="l-en">Lesson 11 · Ventilation with Midea VRF</span>')
-assert 'Урок 11' in JS
+    '<span class="l-uk">Урок 7 · Вентиляція з Midea VRF</span><span class="l-en">Lesson 7 · Ventilation with Midea VRF</span>')
+assert 'Урок 7' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 11. Вентиляція з Midea VRF: рекуператори HRV і AHU Kit</title>
+<title>Урок 7. Вентиляція з Midea VRF: рекуператори HRV і AHU Kit</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

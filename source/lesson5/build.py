@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 5 · Romstal EcoHeat 500 до 16 кВт: побутові теплові насоси повітря–вода. Запуск: python3 build.py [out.html]
+"""Урок 9 · Romstal EcoHeat 500 до 16 кВт: побутові теплові насоси повітря–вода. Запуск: python3 build.py [out.html]
 Джерела: оглядовий каталог «Теплові насоси Romstal EcoHeat 2026» (Drive 1V1zrFW9UAtG8ttLOBG50AeYJ6dI7AW7M) — усі цифри моделей,
 кодів, обв'язки й типової схеми; уточнення з українських техданих Midea: Arctic Split MHA-V4-16W (траса 2–30 м, перепад 20 м,
 заправка R32, буфер ≥25/40 л, LWT приладів, конфігурації, T5stop) і R290 Arctic HT Mono (заправка R290, насос 9 м, бак 8 л, діапазони).
@@ -154,7 +154,7 @@ S('''
   <div class="bdgs a" style="margin-top:40px">%s%s%s%s</div>
  </div>
  <div class="hero a">%s</div>
-</div>''' % (tag('Урок 5 · Теплові насоси', 'Lesson 5 · Heat pumps', 'grad'),
+</div>''' % (tag('Урок 9 · Теплові насоси', 'Lesson 9 · Heat pumps', 'grad'),
              T('теплові насоси повітря–вода до 16 кВт', 'air-to-water heat pumps up to 16 kW'),
              T('Arctic Split R32 і Arctic Mono R290 для приватних будинків: як читати характеристики, чим відрізняються спліт і моноблок, як підібрати насос і що потрібно для обв’язки',
                'Arctic Split R32 and Arctic Mono R290 for private houses: how to read the ratings, how split and monoblock differ, how to size the heat pump and what the hydronics need'),
@@ -556,11 +556,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 5 · Romstal EcoHeat 500 до 16 кВт</span><span class="l-en">Lesson 5 · Romstal EcoHeat 500 up to 16 kW</span>')
-assert 'Урок 5' in JS and 'anim-' in JS
+    '<span class="l-uk">Урок 9 · Romstal EcoHeat 500 до 16 кВт</span><span class="l-en">Lesson 9 · Romstal EcoHeat 500 up to 16 kW</span>')
+assert 'Урок 9' in JS and 'anim-' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 5. Romstal EcoHeat 500: теплові насоси повітря–вода до 16 кВт</title>
+<title>Урок 9. Romstal EcoHeat 500: теплові насоси повітря–вода до 16 кВт</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

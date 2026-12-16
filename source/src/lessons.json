@@ -109,7 +109,7 @@
   ]
  },
  {
-  "id": 7,
+  "id": 2,
   "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson7/lesson7-vrf-design.html",
@@ -253,7 +253,7 @@
   ]
  },
  {
-  "id": 10,
+  "id": 6,
   "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson10/lesson10-v6r-heat-recovery.html",
@@ -297,7 +297,7 @@
   ]
  },
  {
-  "id": 11,
+  "id": 7,
   "group": "vrf",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson11/lesson11-midea-ventilation.html",
@@ -341,7 +341,7 @@
   ]
  },
  {
-  "id": 2,
+  "id": 8,
   "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson2/lesson2-vrf-vs-chiller.html",
@@ -393,7 +393,7 @@
   ]
  },
  {
-  "id": 5,
+  "id": 9,
   "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson5/lesson5-ecoheat-16.html",
@@ -441,7 +441,7 @@
   ]
  },
  {
-  "id": 6,
+  "id": 10,
   "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson6/lesson6-ecoheat-mars.html",
@@ -485,7 +485,7 @@
   ]
  },
  {
-  "id": 9,
+  "id": 11,
   "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson9/lesson9-hp-piping.html",
@@ -529,7 +529,7 @@
   ]
  },
  {
-  "id": 13,
+  "id": 12,
   "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson13/lesson13-midea-chillers.html",
@@ -573,7 +573,7 @@
   ]
  },
  {
-  "id": 14,
+  "id": 13,
   "group": "water",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson14/lesson14-midea-fancoils.html",
@@ -617,7 +617,7 @@
   ]
  },
  {
-  "id": 8,
+  "id": 14,
   "group": "tools",
   "status": "open",
   "deckSrc": "/mnt/project-files/lesson8/lesson8-romstal-selector.html",

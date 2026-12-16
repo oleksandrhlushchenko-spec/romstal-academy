@@ -40,17 +40,17 @@ def mv(q, p):
 Q = [mv(q, p) for q, p in zip(Q, POS)]
 out = [{"uk": a, "en": b, "ou": c, "oe": d, "k": k} for a, b, c, d, k in Q]
 json.dump(out, open(os.path.join(HERE, 'lesson10-questions.json'), 'w'), ensure_ascii=False)
-key = '# Тест урок 10: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
+key = '# Тест урок 6: ключ відповідей\n\n' + '\n'.join('%d. %s **%s**' % (i + 1, q[0], q[2][q[4]]) for i, q in enumerate(Q)) + '\n'
 open(os.path.join(HERE, '..', 'lesson10-test-key.md'), 'w').write(key)
 t = open('/mnt/project-files/lesson1/lesson1-test.html').read()
-t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 10 · Midea V6R: VRF з рекуперацією теплоти</title>')
-t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 10 · Тест</span><span class="l-en">Lesson 10 · Test</span>')
+t = t.replace('<title>Тест · Урок 1 · Midea VRF</title>', '<title>Тест · Урок 6 · Midea V6R: VRF з рекуперацією теплоти</title>')
+t = t.replace('<span class="l-uk">Урок 1 · Тест</span><span class="l-en">Lesson 1 · Test</span>', '<span class="l-uk">Урок 6 · Тест</span><span class="l-en">Lesson 6 · Test</span>')
 t = t.replace('<h1><span class="l-uk">Огляд систем <span class="c">Midea VRF</span></span><span class="l-en"><span class="c">Midea VRF</span> overview</span></h1>',
               '<h1><span class="l-uk">Midea <span class="c">V6R</span>: VRF з рекуперацією теплоти</span><span class="l-en">Midea <span class="c">V6R</span>: heat recovery VRF</span></h1>')
 t = t.replace('15 запитань, одна правильна відповідь у кожному. Приблизно 10 хвилин.', '10 запитань, одна правильна відповідь у кожному. Приблизно 7 хвилин.')
 t = t.replace('15 questions, one correct answer each. About 10 minutes.', '10 questions, one correct answer each. About 7 minutes.')
 t = t.replace('Ви добре знаєте лінійку Midea VRF.', 'Ви розумієте, як працює і як проєктується VRF Midea V6R з рекуперацією.').replace('You know the Midea VRF lineup well.', 'You understand how the Midea V6R heat recovery VRF works and how to design it.')
 t = re.sub(r'var Q=\[.*?\]\s*;', lambda m: 'var Q=' + json.dumps(out, ensure_ascii=False) + ';', t, count=1, flags=re.S)
-assert 'Урок 10 · Тест' in t and 'V6R</span>: VRF' in t and 'FQZHN-09A' in t
+assert 'Урок 6 · Тест' in t and 'V6R</span>: VRF' in t and 'FQZHN-09A' in t
 open(os.path.join(HERE, '..', 'lesson10-test.html'), 'w').write(t)
 print('ok', len(out))

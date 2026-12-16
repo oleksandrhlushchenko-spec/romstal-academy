@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 6 · Romstal EcoHeat 500 Mars: комерційні теплові насоси R290 35–70 кВт. Запуск: python3 build.py [out.html]
+"""Урок 10 · Romstal EcoHeat 500 Mars: комерційні теплові насоси R290 35–70 кВт. Запуск: python3 build.py [out.html]
 Джерела (Alex: цифри з техданих на Google Drive; басейн не включаємо):
   • ТП Midea R290 Mars MHC-V26…40WD2RN7, Технічні дані (UA, Drive 1G0QPu9yi-WNpFW5vGtXmnGke9iQ4YWYM): Mars 35 кВт = Romstal RHC-V35WD2RN7 (81PC1037).
   • ТП Midea R290 Mars Large MHS-SVC50-70-RN7TL-C, Технічні дані (UA, Drive 1EbxtnnR0nm9XJEnNuu_zRgXVxEo0BXbW): 50 / 70 кВт = Romstal 81PC0141 / 81PC0142.
@@ -7,9 +7,9 @@
   • Каталог Romstal EcoHeat 2026 (1V1zrFW9UAtG8ttLOBG50AeYJ6dI7AW7M): коди товарів, лінійка, буфери Vision.
   • EVI у Mars 35 підтвердив Alex (2026-12-14).
 Графіки: таблиці теплопродуктивності EN 14511 з техданих (Mars 35: стовпець «Максимум»; Mars Large: «навантаження 100 %»), див. curves в коді.
-Генератор і стиль з уроку 5 (deck.css + deck.js + lesson0.css + lesson3.css + lesson5.css), додатки в lesson6.css.
+Генератор і стиль з уроку 9 (deck.css + deck.js + lesson0.css + lesson3.css + lesson5.css), додатки в lesson6.css.
 Анімації Romstal Clima (assets/anim-*.js): evihp, rp, wt85, hr43.
-Фото: img/large.webp (Mars 50/70, з уроку 2) і img/m35.webp (Mars 35, якщо є; інакше SVG-ілюстрація)."""
+Фото: img/large.webp (Mars 50/70, з уроку 8) і img/m35.webp (Mars 35, якщо є; інакше SVG-ілюстрація)."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -165,7 +165,7 @@ S('''
   <div class="bdgs a" style="margin-top:40px">%s%s%s%s</div>
  </div>
  <div class="hero a">%s</div>
-</div>''' % (tag('Урок 6 · Теплові насоси', 'Lesson 6 · Heat pumps', 'grad'),
+</div>''' % (tag('Урок 10 · Теплові насоси', 'Lesson 10 · Heat pumps', 'grad'),
              T('комерційні теплові насоси R290 35–70 кВт', 'commercial R290 heat pumps 35–70 kW'),
              T('Mars 35 кВт і Mars Large 50 / 70 кВт: характеристики за техданими, безпека R290, підбір з точкою бівалентності, буфер, гідравліка і каскад до 560 кВт',
                'Mars 35 kW and Mars Large 50 / 70 kW: tech-data ratings, R290 safety, sizing with the bivalent point, buffer, hydronics and cascades up to 560 kW'),
@@ -183,7 +183,7 @@ S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:26px
 
 # ================================================================ 3 Lineup ladder
 lineup = [
-    ('Arctic Split R32 / Arctic Mono R290', 'Arctic Split R32 / Arctic Mono R290', ('побутові, урок 5', 'residential, lesson 5'), '8–16', '65 / 75', ('приватні будинки', 'private houses')),
+    ('Arctic Split R32 / Arctic Mono R290', 'Arctic Split R32 / Arctic Mono R290', ('побутові, урок 9', 'residential, lesson 9'), '8–16', '65 / 75', ('приватні будинки', 'private houses')),
     ('Arctic Mono R32', 'Arctic Mono R32', ('комерційний моноблок', 'commercial monoblock'), '26', '65', ('81PC1060 · каскад до 8', '81PC1060 · cascade up to 8')),
     ('Mars R290', 'Mars R290', ('моноблок з EVI', 'monoblock with EVI'), '35', '85', ('81PC1037 · RHC-V35WD2RN7', '81PC1037 · RHC-V35WD2RN7')),
     ('Mars Large R290', 'Mars Large R290', ('два компресори, два контури', 'two compressors, two circuits'), '50 · 70', '85', ('81PC0141 / 0142 · каскад 8 × 70 = 560 кВт', '81PC0141 / 0142 · cascade 8 × 70 = 560 kW')),
@@ -446,8 +446,8 @@ S('''%s%s<div class="split" style="grid-template-columns:1.05fr .95fr;gap:36px;a
          'One unit alone heats %d %% of the hours and gives %s %% of the season\'s heat: frosty hours are few.' % (round(ST[1][1] / 64.46), fmt(ST[1][2], 0))),
         ('Решту дає котел як AHS або електронагрівач. Другий блок ставлять, коли догрів небажаний або потрібен резерв.',
          'The rest comes from a boiler as AHS or an electric heater. A second unit is for when backup is unwanted or redundancy is needed.')], 'sm2'),
-    note('Крива: Mars Large 70, вода 55 °C, навантаження 100 % (таблиці техданих). Години: бін-метод EN 14825, холодний клімат (як в уроці 2), навантаження від 0 при +16 °C. Тепловтрати умовні.',
-         'Curve: Mars Large 70, 55 °C water, 100 % load (tech data tables). Hours: EN 14825 bin method, colder climate (as in lesson 2), load from 0 at +16 °C. Heat loss is illustrative.')), 'fill rd')
+    note('Крива: Mars Large 70, вода 55 °C, навантаження 100 % (таблиці техданих). Години: бін-метод EN 14825, холодний клімат (як в уроці 8), навантаження від 0 при +16 °C. Тепловтрати умовні.',
+         'Curve: Mars Large 70, 55 °C water, 100 % load (tech data tables). Hours: EN 14825 bin method, colder climate (as in lesson 8), load from 0 at +16 °C. Heat loss is illustrative.')), 'fill rd')
 
 # ================================================================ 18 Buffer tank
 MH = 70 * 0.5 * 240 / (4.18 * 3)
@@ -552,11 +552,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 6 · Romstal EcoHeat 500 Mars 35–70 кВт</span><span class="l-en">Lesson 6 · Romstal EcoHeat 500 Mars 35–70 kW</span>')
-assert 'Урок 6' in JS and 'anim-' in JS
+    '<span class="l-uk">Урок 10 · Romstal EcoHeat 500 Mars 35–70 кВт</span><span class="l-en">Lesson 10 · Romstal EcoHeat 500 Mars 35–70 kW</span>')
+assert 'Урок 10' in JS and 'anim-' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 6. Romstal EcoHeat 500 Mars: комерційні теплові насоси R290 35–70 кВт</title>
+<title>Урок 10. Romstal EcoHeat 500 Mars: комерційні теплові насоси R290 35–70 кВт</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>

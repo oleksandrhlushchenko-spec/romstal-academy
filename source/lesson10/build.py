@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Урок 10 · Midea V6R: VRF з рекуперацією теплоти (3-трубна система, MS-блоки, гідромодуль). Запуск: python3 build.py [out.html]
+"""Урок 6 · Midea V6R: VRF з рекуперацією теплоти (3-трубна система, MS-блоки, гідромодуль). Запуск: python3 build.py [out.html]
 Джерела (Alex 2026-12-15: урок про V6R; V6R немає в каталозі Romstal, тому моделі Midea без кодів Romstal):
   • Midea V6R Series Engineering Data Book, EU 8–18HP, 50 Hz, 2022-02-17 V1.1 (EN, 178 с.; Alex завантажив, копія src/V6R_EU_tech_manual_8-18HP_2022_v1.1.pdf):
     ч.1 табл. 1-1.5/1-1.6, 1-5.1/1-5.2 (CR); ч.2 табл. 2-1.1…2-1.10 (техдані ЗБ і MS), рис. 2-10.1…2-10.3 (діапазони), табл. 2-12.4 (аксесуари);
@@ -7,7 +7,7 @@
     Рисунки -> img/doc_*.webp, фото ЗБ / MS / гідромодуля -> img/odu*.webp, ms*.webp, ht.webp.
   • Каталог Midea VRF EU, розділ 04 (UA, Drive 1aftGO7CyIwSPgAXdKUlUW1a6fSHEbzvQ, с. 175–180): EER до 7,8 при одночасній роботі (8 HP),
     гаряча вода 25–80 °C, безперервне опалення під час відтайки, незалежне керування ТО і компресором, MS01: кульовий клапан 3200 кроків, сухий контакт витоку.
-Схеми режимів 3-трубної системи — власні анімовані SVG (у мануалі їх немає). Генератор і стиль з уроку 7."""
+Схеми режимів 3-трубної системи — власні анімовані SVG (у мануалі їх немає). Генератор і стиль з уроку 2."""
 import base64, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -262,7 +262,7 @@ S('''
   <div class="bdgs a" style="margin-top:40px">%s%s%s%s</div>
  </div>
  <div class="hero a duo10"><img src="%s"><img src="%s"></div>
-</div>''' % (tag('Урок 10 · Для проєктувальників', 'Lesson 10 · For design engineers', 'grad'),
+</div>''' % (tag('Урок 6 · Для проєктувальників', 'Lesson 6 · For design engineers', 'grad'),
              T('Midea <span class="c">V6R</span>: VRF з рекуперацією теплоти', 'Midea <span class="c">V6R</span>: heat recovery VRF'),
              T('Одночасне охолодження й обігрів в одній системі: три труби, MS-блоки, гаряча вода 25–80 °C, правила траси і підбору MS-блоків',
                'Simultaneous cooling and heating in one system: three pipes, MS boxes, 25–80 °C hot water, piping and MS box selection rules'),
@@ -277,8 +277,8 @@ ag = ''.join('<div class="ag"><em>%s\'</em>%s</div>' % (m, T(u, e)) for m, u, e 
 S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:26px;max-width:820px"><em>15\'</em>%s</div>%s' % (
     tag('План уроку · 1 год', 'Lesson plan · 1 h'), h2('Що розберемо сьогодні', 'What we will cover today'), ag,
     T('Запитання та тест', 'Q&A and test'),
-    note('Усі цифри — з техданих Midea V6R (Engineering Data Book, EU, 8–18 HP) і каталогу Midea VRF EU. V6R працює на R410A. Як підбирати ВБ і ЗБ за таблицями, ми розібрали в уроці 7: для V6R порядок той самий.',
-         'All figures come from the Midea V6R tech data (Engineering Data Book, EU, 8–18 HP) and the Midea VRF EU catalogue. V6R runs on R410A. Selecting IDUs and ODUs from the tables was covered in lesson 7: for V6R the procedure is the same.')))
+    note('Усі цифри — з техданих Midea V6R (Engineering Data Book, EU, 8–18 HP) і каталогу Midea VRF EU. V6R працює на R410A. Як підбирати ВБ і ЗБ за таблицями, ми розібрали в уроці 2: для V6R порядок той самий.',
+         'All figures come from the Midea V6R tech data (Engineering Data Book, EU, 8–18 HP) and the Midea VRF EU catalogue. V6R runs on R410A. Selecting IDUs and ODUs from the tables was covered in lesson 2: for V6R the procedure is the same.')))
 
 # ================================================================ 3 Two pipes vs three pipes
 S('''%s%s<div class="grid g2 a" style="gap:40px;margin-top:10px">
@@ -355,7 +355,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1.25fr .75fr;gap:40px;a
         ('Тому один модуль 8 HP (індекс 224) може живити ВБ із сумою до 448.', 'So a single 8 HP module (index 224) can feed IDUs totalling up to 448.')], 'sm2'),
     card('Умова для CR понад 130 %', 'Condition for CR above 130 %', [
         ('Середній об’єм теплообмінників ВБ — менше 0,284 л/кВт. Програма підбору Midea враховує це автоматично.', 'The average IDU heat exchanger volume must be below 0.284 L/kW. The Midea selection software checks this automatically.'),
-        ('Пікові навантаження все одно перевіряють за таблицями при фактичному CR (урок 7).', 'Peak loads are still checked against the tables at the actual CR (lesson 7).')], 'sm2')), 'fill')
+        ('Пікові навантаження все одно перевіряють за таблицями при фактичному CR (урок 2).', 'Peak loads are still checked against the tables at the actual CR (lesson 2).')], 'sm2')), 'fill')
 
 # ================================================================ 8 Operating ranges
 S('''%s%s<div class="split" style="grid-template-columns:.62fr 1.38fr;gap:40px;align-items:start">
@@ -463,7 +463,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:36px;align-
     st('ms', ('розміщення і витік', 'placement and leaks')), h2('Де ставити MS і як захиститися від витоку', 'Where to put the MS and how to guard against leaks'),
     DOC('doc_leak', 'Рис. 3-4.14: витік у найменшому приміщенні — розрахунок A / B', 'Fig. 3-4.14: a leak in the smallest room — the A / B check', 380),
     card('Витік R410A', 'R410A leak', [
-        ('Перевірка, як в уроці 7: A (уся заправка) / B (об’єм найменшого приміщення) < 0,44 кг/м³.', 'The check as in lesson 7: A (total charge) / B (volume of the smallest room) < 0.44 kg/m³.'),
+        ('Перевірка, як в уроці 2: A (уся заправка) / B (об’єм найменшого приміщення) < 0,44 кг/м³.', 'The check as in lesson 2: A (total charge) / B (volume of the smallest room) < 0.44 kg/m³.'),
         ('Якщо ні — механічна вентиляція: постійна або від датчика витоку. R410A важчий за повітря: увага підвалам.', 'If not — mechanical ventilation: continuous or driven by a leak detector. R410A is heavier than air: watch basements.')], 'sm2'),
     card('Розміщення MS-блока', 'MS box placement', [
         ('Не над приміщеннями з вимогами до тиші: коридори, підсобні, технічні зони.', 'Not above rooms that must be quiet: corridors, utility and technical areas.'),
@@ -617,11 +617,11 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson10.css'))
 JS = open(os.path.join(HERE, 'deck.js')).read().replace(
     '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 10 · Midea V6R: VRF з рекуперацією теплоти</span><span class="l-en">Lesson 10 · Midea V6R: heat recovery VRF</span>')
-assert 'Урок 10' in JS
+    '<span class="l-uk">Урок 6 · Midea V6R: VRF з рекуперацією теплоти</span><span class="l-en">Lesson 6 · Midea V6R: heat recovery VRF</span>')
+assert 'Урок 6' in JS
 html = '''<!DOCTYPE html>
 <html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 10. Midea V6R: VRF з рекуперацією теплоти</title>
+<title>Урок 6. Midea V6R: VRF з рекуперацією теплоти</title>
 <style>%s</style><style>%s</style></head><body>
 <div id="stage">%s</div>
 <div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>
