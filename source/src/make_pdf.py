@@ -3,7 +3,7 @@
 
 Кожен слайд знімається в headless Chrome у статичному режимі (?static) 1920×1080,
 керування колоди (кнопки, лічильник, перемикач мови) приховується.
-Результат кешується в ../pdf-cache за хешем файлу колоди, тож перезйомка йде
+Результат кешується в PDF_CACHE (paths.py, за замовчуванням ../pdf-cache) за хешем файлу колоди, тож перезйомка йде
 лише для змінених уроків.
 
 Запуск: python3 make_pdf.py            (усі відкриті уроки)
@@ -12,9 +12,7 @@
 import hashlib, io, json, os, sys
 from PIL import Image
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(HERE, '..', 'pdf-cache')
-CHROME = '/usr/bin/google-chrome'
+from paths import HERE, CHROME, PDF_CACHE as CACHE, src
 HIDE = '#ui,#nav,#progress,#counter{display:none!important}'
 W, H = 1920, 1080
 
@@ -49,21 +47,21 @@ def main(only=None):
     lessons = [l for l in json.load(open(os.path.join(HERE, 'lessons.json'))) if l['status'] == 'open']
     if only:
         lessons = [l for l in lessons if l['id'] in only]
-    todo = [l for l in lessons for lang in ('uk', 'en') if not (os.path.exists(os.path.join(CACHE, pdf_name(l['id'], lang)) + '.sha') and open(os.path.join(CACHE, pdf_name(l['id'], lang)) + '.sha').read() == deck_hash(l['deckSrc']))]
+    todo = [l for l in lessons for lang in ('uk', 'en') if not (os.path.exists(os.path.join(CACHE, pdf_name(l['id'], lang)) + '.sha') and open(os.path.join(CACHE, pdf_name(l['id'], lang)) + '.sha').read() == deck_hash(src(l['deckSrc'])))]
     if not todo:
         return
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = None
         for l in lessons:
-            h = deck_hash(l['deckSrc'])
+            h = deck_hash(src(l['deckSrc']))
             for lang in ('uk', 'en'):
                 out = os.path.join(CACHE, pdf_name(l['id'], lang))
                 stamp = out + '.sha'
                 if os.path.exists(out) and os.path.exists(stamp) and open(stamp).read() == h:
                     continue
                 browser = browser or p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
-                n = render(browser, l['deckSrc'], lang, out)
+                n = render(browser, src(l['deckSrc']), lang, out)
                 open(stamp, 'w').write(h)
                 print('lesson %d %s: %d slides, %.1f MB' % (l['id'], lang, n, os.path.getsize(out) / 1e6))
         if browser:

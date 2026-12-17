@@ -3,13 +3,12 @@
 Новий урок: додати запис у lessons.json (deckSrc, questionsSrc, title, desc, topics) і перезібрати."""
 import json, os, re, shutil
 from PIL import Image
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, '..', 'site')
+from paths import HERE, OUT, PDF_CACHE, src  # шляхи машини: див. paths.py
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, 'assets'))
-for f in ('fonts.css', 'site.css', 'site.js'):
+for f in ('fonts.css', 'site.css', 'config.js', 'site.js'):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, 'assets', f))
-shutil.copy('/mnt/project-files/brand/romstal-logo.png', os.path.join(OUT, 'assets', 'romstal-logo.png'))
+shutil.copy(src('brand/romstal-logo.png'), os.path.join(OUT, 'assets', 'romstal-logo.png'))
 for f in ('index.html', 'lesson.html', 'test.html', 'cert.html'):
     shutil.copy(os.path.join(HERE, f), os.path.join(OUT, f))
 # PDF презентацій: перезнімаються лише змінені колоди (кеш у ../pdf-cache)
@@ -20,19 +19,19 @@ for l in lessons:
     l = dict(l)
     if l['status'] == 'open':
         d = os.path.join(OUT, 'lessons', 'lesson%d' % l['id']); os.makedirs(d)
-        html = open(l.pop('deckSrc')).read()
+        html = open(src(l.pop('deckSrc'))).read()
         shutil.copy  # deck is self-contained
         open(os.path.join(d, 'deck.html'), 'w').write(html)
         l['deck'] = 'lessons/lesson%d/deck.html' % l['id']
         l['slides'] = len(re.findall(r'class="slide[ "]', html))
         l['questions'] = json.load(open(os.path.join(HERE, l.pop('questionsSrc'))))
-        # PDF презентації (готуються make_pdf.py у ../pdf-cache)
+        # PDF презентації (готуються make_pdf.py у PDF_CACHE)
         pdfs = {}
         for lang in ('uk', 'en'):
-            src = os.path.join(HERE, '..', 'pdf-cache', 'romstal-lesson%d-%s.pdf' % (l['id'], lang))
-            if os.path.exists(src):
-                shutil.copy(src, os.path.join(d, os.path.basename(src)))
-                pdfs[lang] = 'lessons/lesson%d/%s' % (l['id'], os.path.basename(src))
+            pdf = os.path.join(PDF_CACHE, 'romstal-lesson%d-%s.pdf' % (l['id'], lang))
+            if os.path.exists(pdf):
+                shutil.copy(pdf, os.path.join(d, os.path.basename(pdf)))
+                pdfs[lang] = 'lessons/lesson%d/%s' % (l['id'], os.path.basename(pdf))
         if pdfs: l['pdf'] = pdfs
     # фото обладнання на картку уроку
     if l.get('cover'):
@@ -41,10 +40,13 @@ for l in lessons:
         for c in l.pop('cover'):
             name = os.path.basename(c)
             dst = os.path.join(imgdir, name)
-            if c.endswith('.svg'):
-                shutil.copy(os.path.join('/mnt/project-files', c), dst)
+            ready = os.path.join(HERE, '..', 'covers', name)  # готове фото без фону (зроблене вручну) має перевагу
+            if os.path.exists(ready):
+                shutil.copy(ready, dst)
+            elif c.endswith('.svg'):
+                shutil.copy(src(c), dst)
             elif not os.path.exists(dst):
-                im = Image.open(os.path.join('/mnt/project-files', c))
+                im = Image.open(src(c))
                 im.thumbnail((480, 320)); im.save(dst, 'WEBP', quality=88)
             out.append('assets/img/' + name)
         l['cover'] = out

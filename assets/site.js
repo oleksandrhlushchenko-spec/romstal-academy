@@ -1,9 +1,13 @@
 /* Midea · Romstal learning platform — shared logic */
-var SITE = {
-  // URL веб-додатка Google Apps Script (див. apps-script/README.md). Порожньо = результати лише в браузері.
-  ENDPOINT: 'https://script.google.com/macros/s/AKfycbwKLfKMOJc8VIRgQhV7362dHoa53YOjLW8UZz2nqfHMh8ug1rcw-3uq7g91zerQNJxhMA/exec',
-  PASS: 80
-};
+/* Адреси та ключі задаються в assets/config.js (ACADEMY_CONFIG); тут значення за замовчуванням. */
+var SITE = (function(c){
+  c = c || {};
+  return {
+    ENDPOINT: c.ENDPOINT !== undefined ? c.ENDPOINT : '',
+    PASS: c.PASS || 80,
+    KP: c.STORAGE_PREFIX || ''   // префікс ключів localStorage даних Академії
+  };
+})(typeof ACADEMY_CONFIG !== 'undefined' ? ACADEMY_CONFIG : null);
 
 (function(){
   var L = localStorage.getItem('deckLang') || 'uk';
@@ -17,32 +21,32 @@ var SITE = {
   SITE.setLang = function(l){ localStorage.setItem('deckLang', l); document.documentElement.lang = l; document.dispatchEvent(new Event('langchange')); };
   SITE.toggleLang = function(){ SITE.setLang(SITE.lang()==='uk'?'en':'uk'); };
 
-  SITE.user = function(){ try{ return JSON.parse(localStorage.getItem('mideaUser')); }catch(e){ return null; } };
-  SITE.saveUser = function(u){ localStorage.setItem('mideaUser', JSON.stringify(u)); };
-  SITE.logout = function(){ localStorage.removeItem('mideaUser'); location.reload(); };
+  SITE.user = function(){ try{ return JSON.parse(localStorage.getItem(SITE.KP+'mideaUser')); }catch(e){ return null; } };
+  SITE.saveUser = function(u){ localStorage.setItem(SITE.KP+'mideaUser', JSON.stringify(u)); };
+  SITE.logout = function(){ localStorage.removeItem(SITE.KP+'mideaUser'); location.reload(); };
 
   /* 16.12.2026 уроки перенумеровано (спершу VRF і вентиляція, потім ТН, чилери, фанкойли):
      переносимо збережені результати тестів і позиції слайдів на нові номери, один раз */
-  if(localStorage.getItem('lessonIds') !== '2'){
+  if(localStorage.getItem(SITE.KP+'lessonIds') !== '2'){
     var MAP = {7:2, 12:5, 10:6, 11:7, 2:8, 5:9, 6:10, 9:11, 13:12, 14:13, 8:14}, k;
     try{
-      var old = JSON.parse(localStorage.getItem('mideaResults')) || {}, nr = {};
+      var old = JSON.parse(localStorage.getItem(SITE.KP+'mideaResults')) || {}, nr = {};
       for(k in old) nr[MAP[k] !== undefined ? MAP[k] : k] = old[k];
-      localStorage.setItem('mideaResults', JSON.stringify(nr));
+      localStorage.setItem(SITE.KP+'mideaResults', JSON.stringify(nr));
     }catch(e){}
     var pos = {};
-    for(k in MAP){ var v = localStorage.getItem('slidePos'+k); if(v !== null) pos[MAP[k]] = v; localStorage.removeItem('slidePos'+k); }
-    for(k in pos) localStorage.setItem('slidePos'+k, pos[k]);
-    localStorage.setItem('lessonIds', '2');
+    for(k in MAP){ var v = localStorage.getItem(SITE.KP+'slidePos'+k); if(v !== null) pos[MAP[k]] = v; localStorage.removeItem(SITE.KP+'slidePos'+k); }
+    for(k in pos) localStorage.setItem(SITE.KP+'slidePos'+k, pos[k]);
+    localStorage.setItem(SITE.KP+'lessonIds', '2');
   }
 
-  SITE.results = function(){ try{ return JSON.parse(localStorage.getItem('mideaResults')) || {}; }catch(e){ return {}; } };
+  SITE.results = function(){ try{ return JSON.parse(localStorage.getItem(SITE.KP+'mideaResults')) || {}; }catch(e){ return {}; } };
   SITE.saveResult = function(id, r){
     var all = SITE.results(), prev = all[id] || {attempts:0, best:0};
     r.attempts = prev.attempts + 1;
     r.best = Math.max(prev.best, r.percent);
     r.bestDate = r.percent >= prev.best ? r.date : prev.bestDate;
-    all[id] = r; localStorage.setItem('mideaResults', JSON.stringify(all));
+    all[id] = r; localStorage.setItem(SITE.KP+'mideaResults', JSON.stringify(all));
     return r;
   };
   SITE.lesson = function(id){ for(var i=0;i<LESSONS.length;i++) if(String(LESSONS[i].id)===String(id)) return LESSONS[i]; return null; };
@@ -52,13 +56,13 @@ var SITE = {
 
   /* Надсилання результатів у Google Таблицю; невідправлені зберігаються і відправляються пізніше */
   SITE.send = function(payload){
-    var q; try{ q = JSON.parse(localStorage.getItem('mideaQueue')) || []; }catch(e){ q = []; }
+    var q; try{ q = JSON.parse(localStorage.getItem(SITE.KP+'mideaQueue')) || []; }catch(e){ q = []; }
     if(payload) q.push(payload);
-    localStorage.setItem('mideaQueue', JSON.stringify(q));
+    localStorage.setItem(SITE.KP+'mideaQueue', JSON.stringify(q));
     if(!SITE.ENDPOINT || !q.length) return Promise.resolve(false);
     return Promise.all(q.map(function(p){
       return fetch(SITE.ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(p)});
-    })).then(function(){ localStorage.setItem('mideaQueue','[]'); return true; })
+    })).then(function(){ localStorage.setItem(SITE.KP+'mideaQueue','[]'); return true; })
       .catch(function(){ return false; });
   };
 
