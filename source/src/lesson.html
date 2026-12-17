@@ -9,7 +9,7 @@
 .nav .cnt{flex:none;min-width:74px;text-align:center;font-weight:700;font-size:15px;color:#d5e5f6}
 @media(max-width:820px){.nav{display:flex}}
 </style>
-<script src="assets/lessons.js"></script><script src="assets/site.js"></script></head>
+<script src="assets/lessons.js"></script><script src="assets/config.js"></script><script src="assets/site.js"></script></head>
 <body><div class="wrap">
 <header class="top"></header>
 <div class="crumbs"><a href="index.html"><span class="l-uk">← Усі уроки</span><span class="l-en">← All lessons</span></a></div>
@@ -47,10 +47,10 @@
   pd.innerHTML=(l.pdf.uk?'<a class="btn ghost" href="'+l.pdf.uk+'" download>'+SITE.t('⤓ PDF українською','⤓ PDF Ukrainian')+'</a> ':'')+(l.pdf.en?'<a class="btn ghost" href="'+l.pdf.en+'" download>'+SITE.t('⤓ PDF англійською','⤓ PDF English')+'</a>':'');
   pd.style.display='contents'}
  var fr=document.getElementById('deck'),seek=document.getElementById('seek'),cnt=document.getElementById('cnt'),pv=document.getElementById('prev'),nx=document.getElementById('next'),n=l.slides;
- var start=parseInt(localStorage.getItem('slidePos'+l.id))||1;
+ var start=parseInt(localStorage.getItem(SITE.KP+'slidePos'+l.id))||1;
  fr.src=l.deck+'#'+start;
  function cur(){try{return parseInt(fr.contentWindow.location.hash.slice(1))||1}catch(e){return 1}}
- function sync(){var c=cur();seek.max=n;seek.value=c;cnt.textContent=c+' / '+n;pv.disabled=c<=1;nx.disabled=c>=n;localStorage.setItem('slidePos'+l.id,c)}
+ function sync(){var c=cur();seek.max=n;seek.value=c;cnt.textContent=c+' / '+n;pv.disabled=c<=1;nx.disabled=c>=n;localStorage.setItem(SITE.KP+'slidePos'+l.id,c)}
  function go(i){i=Math.max(1,Math.min(n,i));fr.contentWindow.location.hash='#'+i;setTimeout(sync,30)}
  fr.addEventListener('load',function(){
   try{n=fr.contentDocument.querySelectorAll('.slide').length||n;fr.contentWindow.addEventListener('hashchange',sync)}catch(e){}

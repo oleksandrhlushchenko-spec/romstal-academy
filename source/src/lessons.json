@@ -3,7 +3,7 @@
   "id": 0,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson0/lesson0-what-is-vrf.html",
+  "deckSrc": "lesson0/lesson0-what-is-vrf.html",
   "questionsSrc": "lesson0-questions.json",
   "title": {
    "uk": "Що таке VRF-система",
@@ -56,7 +56,7 @@
   "id": 1,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson1/lesson1-midea-vrf.html",
+  "deckSrc": "lesson1/lesson1-midea-vrf.html",
   "questionsSrc": "lesson1-questions.json",
   "title": {
    "uk": "Огляд систем Midea VRF",
@@ -116,7 +116,7 @@
   "id": 2,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson7/lesson7-vrf-design.html",
+  "deckSrc": "lesson7/lesson7-vrf-design.html",
   "questionsSrc": "lesson7-questions.json",
   "title": {
    "uk": "Підбір і проєктування VRF Midea V8",
@@ -160,7 +160,7 @@
   "id": 3,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson3/lesson3-atom-t-install.html",
+  "deckSrc": "lesson3/lesson3-atom-t-install.html",
   "questionsSrc": "lesson3-questions.json",
   "title": {
    "uk": "ATOM T: монтаж і пусконалагодження",
@@ -212,7 +212,7 @@
   "id": 4,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson4/lesson4-quantum.html",
+  "deckSrc": "lesson4/lesson4-quantum.html",
   "questionsSrc": "lesson4-questions.json",
   "title": {
    "uk": "Midea Quantum: великі приміщення і промислові об’єкти",
@@ -260,7 +260,7 @@
   "id": 5,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson12/lesson12-midea-v9.html",
+  "deckSrc": "lesson12/lesson12-midea-v9.html",
   "questionsSrc": "lesson12-questions.json",
   "cover": [
    "lesson12/src/img/odu.webp"
@@ -304,7 +304,7 @@
   "id": 6,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson10/lesson10-v6r-heat-recovery.html",
+  "deckSrc": "lesson10/lesson10-v6r-heat-recovery.html",
   "questionsSrc": "lesson10-questions.json",
   "title": {
    "uk": "Midea V6R: VRF з рекуперацією теплоти",
@@ -348,7 +348,7 @@
   "id": 7,
   "group": "vrf",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson11/lesson11-midea-ventilation.html",
+  "deckSrc": "lesson11/lesson11-midea-ventilation.html",
   "questionsSrc": "lesson11-questions.json",
   "cover": [
    "lesson11/src/img/cover_hrv.webp"
@@ -392,7 +392,7 @@
   "id": 8,
   "group": "water",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson2/lesson2-vrf-vs-chiller.html",
+  "deckSrc": "lesson2/lesson2-vrf-vs-chiller.html",
   "questionsSrc": "lesson2-questions.json",
   "title": {
    "uk": "VRF чи чилер / тепловий насос",
@@ -444,7 +444,7 @@
   "id": 9,
   "group": "water",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson5/lesson5-ecoheat-16.html",
+  "deckSrc": "lesson5/lesson5-ecoheat-16.html",
   "questionsSrc": "lesson5-questions.json",
   "title": {
    "uk": "Romstal EcoHeat 500: теплові насоси до 16 кВт",
@@ -492,7 +492,7 @@
   "id": 10,
   "group": "water",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson6/lesson6-ecoheat-mars.html",
+  "deckSrc": "lesson6/lesson6-ecoheat-mars.html",
   "questionsSrc": "lesson6-questions.json",
   "title": {
    "uk": "Romstal EcoHeat 500 Mars: теплові насоси 35–70 кВт",
@@ -536,7 +536,7 @@
   "id": 11,
   "group": "water",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson9/lesson9-hp-piping.html",
+  "deckSrc": "lesson9/lesson9-hp-piping.html",
   "questionsSrc": "lesson9-questions.json",
   "title": {
    "uk": "Обв’язка теплових насосів до 16 кВт",
@@ -580,7 +580,7 @@
   "id": 12,
   "group": "water",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson13/lesson13-midea-chillers.html",
+  "deckSrc": "lesson13/lesson13-midea-chillers.html",
   "questionsSrc": "lesson13-questions.json",
   "cover": [
    "lesson13/src/img/sup_l.webp"
@@ -624,7 +624,7 @@
   "id": 13,
   "group": "water",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson14/lesson14-midea-fancoils.html",
+  "deckSrc": "lesson14/lesson14-midea-fancoils.html",
   "questionsSrc": "lesson14-questions.json",
   "cover": [
    "lesson14/src/img/cover_fc.webp"
@@ -668,7 +668,7 @@
   "id": 14,
   "group": "tools",
   "status": "open",
-  "deckSrc": "/mnt/project-files/lesson8/lesson8-romstal-selector.html",
+  "deckSrc": "lesson8/lesson8-romstal-selector.html",
   "questionsSrc": "lesson8-questions.json",
   "title": {
    "uk": "Підбір у Romstal Selector",
