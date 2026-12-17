@@ -105,7 +105,7 @@ S('''%s%s
   <path class="flow liq" d="M190 300 H330 V120 H820 M330 300 H820 M330 300 V480 H820"/>
   <g class="idu"><rect x="760" y="80" width="110" height="60" rx="10"/><rect x="760" y="270" width="110" height="60" rx="10"/><rect x="760" y="450" width="110" height="60" rx="10"/></g>
   <g class="idu"><rect x="560" y="80" width="110" height="60" rx="10"/><rect x="560" y="270" width="110" height="60" rx="10"/><rect x="560" y="450" width="110" height="60" rx="10"/></g>
-  <circle cx="330" cy="300" r="12" class="ref"/><text x="330" y="270" class="sl">%s</text>
+  <circle cx="330" cy="300" r="12" class="ref"/><text x="346" y="284" class="sl" style="text-anchor:start">%s</text>
   <text x="715" y="40" class="sl">%s</text>
  </svg>
 </div>''' % (tag('Основи', 'Basics'), h2('Як працює VRF', 'How VRF works'),
