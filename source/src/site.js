@@ -54,16 +54,26 @@ var SITE = (function(c){
   SITE.esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
   SITE.t = function(uk, en){ return '<span class="l-uk">'+uk+'</span><span class="l-en">'+en+'</span>'; };
 
-  /* Надсилання результатів у Google Таблицю; невідправлені зберігаються і відправляються пізніше */
+  /* Надсилання результатів у Google Таблицю. Невідправлені лишаються в черзі і йдуть при наступному відкритті сторінки.
+     Кожен запис прибираємо з черги окремо і лише після його власної відправки: нічого не губиться
+     і те, що вже в дорозі, не відправляється вдруге. */
+  var sending = {}; // запис (JSON) -> Promise відправки, що триває
+  function queue(){ try{ return JSON.parse(localStorage.getItem(SITE.KP+'mideaQueue')) || []; }catch(e){ return []; } }
+  function saveQueue(q){ localStorage.setItem(SITE.KP+'mideaQueue', JSON.stringify(q)); }
+  function sendOne(p){
+    var id = JSON.stringify(p);
+    if(!sending[id]) sending[id] = fetch(SITE.ENDPOINT, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:id})
+      .then(function(){ saveQueue(queue().filter(function(x){ return JSON.stringify(x) !== id; })); return true; })
+      .catch(function(){ return false; })
+      .then(function(ok){ delete sending[id]; return ok; });
+    return sending[id];
+  }
   SITE.send = function(payload){
-    var q; try{ q = JSON.parse(localStorage.getItem(SITE.KP+'mideaQueue')) || []; }catch(e){ q = []; }
-    if(payload) q.push(payload);
-    localStorage.setItem(SITE.KP+'mideaQueue', JSON.stringify(q));
-    if(!SITE.ENDPOINT || !q.length) return Promise.resolve(false);
-    return Promise.all(q.map(function(p){
-      return fetch(SITE.ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(p)});
-    })).then(function(){ localStorage.setItem(SITE.KP+'mideaQueue','[]'); return true; })
-      .catch(function(){ return false; });
+    if(payload) saveQueue(queue().concat([payload]));
+    if(!SITE.ENDPOINT) return Promise.resolve(false);
+    var last = Promise.resolve(false);
+    queue().forEach(function(p){ last = sendOne(p); });
+    return last; // результат останнього запису, тобто payload, якщо він був
   };
 
   /* Шапка */
