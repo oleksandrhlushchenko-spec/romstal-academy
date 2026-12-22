@@ -13,6 +13,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
 from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
+import schemes  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson10-v6r-heat-recovery.html')
 
 
@@ -26,6 +27,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³', ' m³'), (' м²', ' m²'), (' м', ' m'), (' кг/м', ' kg/m'), (' кг', ' kg'),
                  (' л/год', ' L/h'), (' Па', ' Pa'), (' год', ' h'), ('до ', 'to '), ('від ', 'from ')):
@@ -120,74 +123,6 @@ MODES = {  # IDU modes and relative loads; ODU heat exchanger role follows the b
     'mc': ([('c', 1), ('c', 1), ('h', .5)]),
     'mh': ([('h', 1), ('h', 1), ('c', .5)]),
 }
-XS = [640, 1040, 1440]          # MS / IDU centres
-YH, YL, YQ = 170, 240, 310      # HP gas, LP gas, liquid
-X0 = 340                        # ODU outlet
-
-
-def seg(x1, y1, x2, y2, kind, flow):
-    """pipe segment: kind hp/lp/lq; flow +1 along the drawn direction, -1 against, 0 idle"""
-    d = 'M%d %dL%d %d' % (x1, y1, x2, y2)
-    if not flow:
-        return '<path class="pp idle" d="%s"/>' % d
-    return '<path class="pp %s" d="%s"/><path class="fl %s%s" d="%s"/>' % (kind, d, kind, ' rv' if flow < 0 else '', d)
-
-
-def hr_svg(mode):
-    idu = MODES[mode]
-    cool = sum(v for m, v in idu if m == 'c')
-    heat = sum(v for m, v in idu if m == 'h')
-    odu = 'cond' if cool > heat else 'evap'
-    o = []
-    # main pipes, segment by segment
-    xs = [X0] + XS
-    q = cool - heat  # liquid produced by the ODU condenser (>0) or taken by the ODU evaporator (<0)
-    for k in range(3):
-        hp = 1 if any(m == 'h' for m, _ in idu[k:]) else 0
-        lp = -1 if any(m == 'c' for m, _ in idu[k:]) else 0
-        o.append(seg(xs[k], YH, xs[k + 1], YH, 'hp', hp))
-        o.append(seg(xs[k], YL, xs[k + 1], YL, 'lp', lp))
-        o.append(seg(xs[k], YQ, xs[k + 1], YQ, 'lq', 1 if q > 1e-9 else (-1 if q < -1e-9 else 0)))
-        m, v = idu[k]
-        q += (-v if m == 'c' else v)
-    # pipe names
-    o.append('<text class="pn hp" x="%d" y="%d">%s</text>' % (X0 + 14, YH - 14, TS('Газ високого тиску', 'High pressure gas')))
-    o.append('<text class="pn lp" x="%d" y="%d">%s</text>' % (X0 + 14, YL - 14, TS('Газ низького тиску', 'Low pressure gas')))
-    o.append('<text class="pn lq" x="%d" y="%d">%s</text>' % (X0 + 14, YQ - 14, TS('Рідина', 'Liquid')))
-    for k, (m, v) in enumerate(idu):
-        c = XS[k]
-        h = m == 'h'
-        # stubs from the mains down to the MS box (halo first so crossings read as bridges)
-        for x, y, kind, act, fl in ((c - 50, YH, 'hp', h, 1), (c, YL, 'lp', not h, -1), (c + 50, YQ, 'lq', True, 1 if not h else -1)):
-            o.append('<path class="halo" d="M%d %dL%d 400"/>' % (x, y + 10, x))
-            o.append(seg(x, y, x, 400, kind, fl if act else 0))
-            if not act:
-                o.append('<g class="vx" transform="translate(%d 382)"><path d="M-9 -9L9 9M9 -9L-9 9"/></g>' % x)
-            o.append('<circle class="tee %s" cx="%d" cy="%d" r="7"/>' % (kind if act else 'idle', x, y))
-        o.append('<rect class="msb" x="%d" y="400" width="200" height="72" rx="10"/><text class="msl" x="%d" y="446">MS</text>' % (c - 100, c))
-        # MS -> IDU: gas line (hot or cold) and liquid line
-        o.append(seg(c - 30, 472, c - 30, 560, 'hp' if h else 'lp', 1 if h else -1))
-        o.append(seg(c + 30, 472, c + 30, 560, 'lq', -1 if h else 1))
-        o.append('<rect class="iu %s" x="%d" y="560" width="240" height="70" rx="12"/>' % (m, c - 120))
-        o.append('<text class="iul" x="%d" y="603">%s %d</text>' % (c, TS('ВБ', 'IDU'), k + 1))
-        o.append('<text class="ium %s" x="%d" y="676">%s</text>' % (m, c, TS('Обігрів', 'Heating') if h else TS('Охолодження', 'Cooling')))
-        o.append('<g class="wv %s" transform="translate(%d 560)">%s</g>' % (m, c + 150, ''.join(
-            '<path d="M%d 0c-8 -12 8 -24 0 -36s8 -24 0 -36"/>' % dx for dx in (0, 18, 36))))
-    # outdoor unit
-    o.append('<rect class="odu" x="30" y="90" width="%d" height="470" rx="18"/>' % (X0 - 30))
-    o.append('<text class="odl" x="%d" y="132">%s</text>' % ((X0 + 30) // 2, TS('Зовнішній блок', 'Outdoor unit')))
-    o.append('<circle class="cmp" cx="185" cy="455" r="66"/><text class="cml" x="185" y="463">%s</text>' % TS('Компресор', 'Compressor'))
-    o.append('<rect class="hx %s" x="70" y="170" width="230" height="190" rx="12"/>' % odu)
-    for i in range(9):
-        o.append('<path class="fin" d="M%d 182V348"/>' % (88 + i * 25))
-    o.append('<text class="hxl" x="185" y="258">%s</text><text class="hxs %s" x="185" y="292">%s</text>' % (
-        TS('Теплообмінник', 'Heat exchanger'), odu, TS('конденсатор', 'condenser') if odu == 'cond' else TS('випарник', 'evaporator')))
-    arr = ''.join('<path d="M%d 160l0 -46" /><path d="M%d 114l-9 14M%d 114l9 14"/>' % (x, x, x) for x in (120, 185, 250)) if odu == 'cond' else \
-        ''.join('<path d="M%d 66l0 46"/><path d="M%d 112l-9 -14M%d 112l9 -14"/>' % (x, x, x) for x in (120, 185, 250))
-    o.append('<g class="air %s" transform="translate(0 %d)">%s</g>' % (odu, -50 if odu == 'cond' else -60, arr))
-    return '<svg class="hr3" viewBox="0 0 1720 700">%s</svg>' % ''.join(o)
-
-
 MODE_TXT = {
     'cool': (('Лише охолодження', 'Cooling only'),
              ('Усі ВБ охолоджують. ТО зовнішнього блока — конденсатор: тепло з будівлі йде назовні. Лінія газу високого тиску не працює.',
@@ -207,7 +142,7 @@ MODE_TXT = {
 def mode_slide(mode, n):
     (tu, te), (cu, ce) = MODE_TXT[mode]
     S('%s<h2 class="a cmp2">%s</h2><div class="hrw a">%s</div><p class="cap a">%s</p>' % (
-        st('how', ('режим %d з 4' % n, 'mode %d of 4' % n)), T(tu, te), hr_svg(mode), T(cu, ce)), 'fill anim')
+        st('how', ('режим %d з 4' % n, 'mode %d of 4' % n)), T(tu, te), schemes.v6r(MODES[mode]), T(cu, ce)), 'fill anim')
 
 
 # ================================================================ 1 Title
@@ -279,7 +214,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.5fr 1.5fr;gap:36px;ali
 <div class="odus a"><img src="%s"><img src="%s"></div>
 <div>%s%s</div></div>''' % (
     st('line', ('модулі', 'modules')), h2('Модулі 8–18 HP: 22,4–50 кВт', '8–18 HP modules: 22.4–50 kW'), IMG['odu1'], IMG['odu2'],
-    table(['HP', ('Модель', 'Model'), ('Холод, кВт', 'Cool, kW'), ('Тепло ном. / макс., кВт', 'Heat rated / max, kW'), 'EER / COP', 'SEER / SCOP', 'дБ(А)',
+    table(['HP', ('Модель', 'Model'), ('Холод, кВт', 'Cool, kW'), ('Тепло ном. / макс., кВт', 'Heat rated / max, kW'), 'EER / COP', 'SEER / SCOP', ('дБ(А)', 'dB(A)'),
            ('Ш×В×Г, мм', 'W×H×D, mm'), ('кг', 'kg')], mrows, 'gl c sm nw'),
     note('Техдані V6R, табл. 2-1.1, 2-1.2. 380–415 В, 3 ф. Один DC-інверторний компресор; 8–12 HP — один вентилятор, 14–18 HP — два. Напір вентилятора 0 / 20 / 40 / 60 / 80 Па на вибір. Заводська заправка 8 кг (8–12 HP) і 10 кг (14–18 HP).',
          'V6R tech data, tables 2-1.1, 2-1.2. 380–415 V, 3 ph. One DC inverter compressor; 8–12 HP — one fan, 14–18 HP — two. Fan static pressure selectable 0 / 20 / 40 / 60 / 80 Pa. Factory charge 8 kg (8–12 HP) and 10 kg (14–18 HP).')), 'fill')
@@ -377,7 +312,7 @@ msrows = [[n, str(g), str(u), str(t), P(c), P(s), str(db), d, P(w)] for n, g, u,
 S('''%s%s<div class="msimgs a"><div><img src="%s"><b>MS01</b></div><div><img src="%s"><b>MS04 / MS06</b></div><div><img src="%s"><b>MS08 / MS10 / MS12</b></div></div>%s%s''' % (
     st('ms'), h2('MS-блоки: від одного порту до дванадцяти', 'MS boxes: from one port to twelve'), IMG['ms01'], IMG['ms04'], IMG['ms12'],
     table([('Модель', 'Model'), ('Портів', 'Ports'), ('ВБ на порт', 'IDUs per port'), ('ВБ разом', 'IDUs total'), ('кВт на порт', 'kW per port'), ('кВт разом', 'kW total'),
-           'дБ(А)', ('Ш×В×Г, мм', 'W×H×D, mm'), ('кг', 'kg')], msrows, 'gl c sm nw a'),
+           ('дБ(А)', 'dB(A)'), ('Ш×В×Г, мм', 'W×H×D, mm'), ('кг', 'kg')], msrows, 'gl c sm nw a'),
     note('Техдані V6R, табл. 3-4.12, 2-1.9, 2-1.10. Живлення 220–240 В, 1 ф. Рівень звуку — 1 м під блоком у момент перемикання режиму.',
          'V6R tech data, tables 3-4.12, 2-1.9, 2-1.10. Supply 220–240 V, 1 ph. Sound level — 1 m below the box while it switches mode.')), 'fill')
 
@@ -453,12 +388,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px;align-
 <div class="dfw a">%s<p class="cap">%s</p></div>
 <div class="grid a" style="gap:22px">%s%s</div></div>''' % (
     st('hw', ('технології', 'technologies')), h2('Безперервне опалення під час відтайки', 'Continuous heating during defrost'),
-    '''<svg class="df10" viewBox="0 0 760 420">
-<g class="m1"><rect x="40" y="60" width="300" height="260" rx="18"/><text x="190" y="120">%s 1</text><text class="sa" x="190" y="200">%s</text><text class="sb" x="190" y="200">%s</text></g>
-<g class="m2"><rect x="420" y="60" width="300" height="260" rx="18"/><text x="570" y="120">%s 2</text><text class="sa" x="570" y="200">%s</text><text class="sb" x="570" y="200">%s</text></g>
-<path class="hl10" d="M40 370H720"/><text class="ft" x="380" y="408">%s</text></svg>''' % (
-        TS('Модуль', 'Module'), TS('відтайка', 'defrost'), TS('обігрів', 'heating'), TS('Модуль', 'Module'), TS('обігрів', 'heating'), TS('відтайка', 'defrost'),
-        TS('Подача тепла у ВБ не переривається', 'Heat supply to the IDUs never stops')),
+    schemes.v6r_defrost(),
     T('Модулі комбінованої системи відтають по черзі: поки один у відтайці, інші гріють.', 'The modules of a combined system defrost in turn: while one defrosts, the others heat.'),
     card('Безперервне опалення', 'Continuous heating', [
         ('Лише в системі з двох або трьох модулів: модулі відтають по черзі, до 5 хв кожен, тепло у ВБ подається без перерви.', 'Only in a system of two or three modules: the modules defrost in turn, up to 5 min each, and heat keeps flowing to the IDUs.'),
@@ -574,6 +504,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 6. Midea V6R: VRF з рекуперацією теплоти',
             foot=('Урок 6 · Midea V6R: VRF з рекуперацією теплоти', 'Lesson 6 · Midea V6R: heat recovery VRF'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson10.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson10.css'),
+            n=6,
+            pics=['v6r', 'v6r', 'v8cas v8wall', 'v8ref', 'atom-hm', 'v8ref', 'v8wdc'],
+            line=[('v6r', 290), ('v8cas', 120), ('v8duct', 70), ('v8wall', 80), ('v8wdc', 120)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))

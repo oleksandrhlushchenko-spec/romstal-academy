@@ -4,32 +4,21 @@
 кодів, обв'язки й типової схеми; уточнення з українських техданих Midea: Arctic Split MHA-V4-16W (траса 2–30 м, перепад 20 м,
 заправка R32, буфер ≥25/40 л, LWT приладів, конфігурації, T5stop) і R290 Arctic HT Mono (заправка R290, насос 9 м, бак 8 л, діапазони).
 Стиль і навігація як в уроках 0–4 (deck.css + deck.js + lesson0.css + lesson3.css), додатки в lesson5.css.
-Анімації Romstal Clima (assets/anim-uk.js / anim-en.js): m3, lqi, wt65, rp, wt75, hr, aqls.
+Анімації — TECH(...) зі спільного tech.py.
 Фото: img/split.webp і img/mono.webp (рендери Romstal EcoHeat 500); якщо їх немає, ставиться SVG-ілюстрація."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, read, S, slides, T, tag, TS  # noqa: E402
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS  # noqa: E402
+import schemes  # noqa: E402
+import tech  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson5-ecoheat-16.html')
 
 
-ANIM_UK = read(HERE, 'anim-uk.js')
-ANIM_EN = read(HERE, 'anim-en.js')
-
-
-# m3 animation (Romstal Clima): draw the return pipes (Alex 2026-12-14). Floor line moved down to make room for a common return.
-M3 = [("{d:'M222,420 V120 L560,64 L900,120 V420'", "{d:'M222,440 V120 L560,64 L900,120 V440'"),
-      ("{d:'M20,420 H940'", "{d:'M20,440 H940'"),
-      ("var wD=pth('M420,300 V384 H638');", "var wD=pth('M420,300 V352 H640');var rH=pth('M860,250 H884 V426 H606'),rD=pth('M640,400 H606 V426'),rC=pth('M606,426 H330 V380');"),
-      ("run(wD,toDhw,wcol,110,dt);", "run(wD,toDhw,wcol,110,dt);var rcol=cool?tc(.3):tc(.35);run(rH,!toDhw,rcol,110,dt);run(rD,toDhw,rcol,110,dt);run(rC,true,rcol,110,dt);")]
-for a, b in M3:
-    assert ANIM_UK.count(a) == 1 and ANIM_EN.count(a) == 1, a
-    ANIM_UK = ANIM_UK.replace(a, b)
-    ANIM_EN = ANIM_EN.replace(a, b)
-
-
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м²', ' m²'), (' м', ' m'), (' кг', ' kg'),
                  (' л', ' L'), (' бар', ' bar'), (' дБА', ' dBA'), (' В', ' V'), (' Гц', ' Hz'), ('до ', 'to '), (' ф', ' ph')):
@@ -103,10 +92,6 @@ def st(k, extra=None):
     return tag(u, e)
 
 
-def anim(sec, extra, k, u, e):
-    S('%s%s<div class="ascheme a" data-anim-inline="%s"></div>' % (st(sec, extra), h2(u, e), k), 'tech')
-
-
 # ================================================================ 1 Title
 S('''
 <div class="title-grid">
@@ -134,28 +119,9 @@ S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:26px
     T('Запитання та тест', 'Q&A and test')))
 
 # ================================================================ 3 How an air-to-water heat pump works
-HP = '''<svg class="hpc" viewBox="0 0 1500 560">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c9d7e6"/></marker></defs>
-<rect x="30" y="40" width="300" height="470" rx="22" class="zone out"/><text x="180" y="86" class="zt">%s</text>
-<rect x="1170" y="40" width="300" height="470" rx="22" class="zone in"/><text x="1320" y="86" class="zt">%s</text>
-<g class="air"><path d="M60 200 h150"/><path d="M60 270 h150" style="animation-delay:.3s"/><path d="M60 340 h150" style="animation-delay:.6s"/></g>
-<text x="135" y="400" class="lb">%s</text><text x="135" y="432" class="lb sm">−25…+43 °C</text>
-<rect x="230" y="150" width="70" height="250" rx="10" class="hx cold"/><text x="265" y="440" class="lb sm">%s</text>
-<path class="loop c" d="M300 190 H560 V140 H700"/><path class="loop h" d="M800 140 H940 V190 H1060"/>
-<path class="loop h2" d="M1060 360 H940 V420 H800"/><path class="loop c2" d="M700 420 H560 V360 H300"/>
-<circle cx="750" cy="140" r="50" class="cmp"/><path d="M728 140 h44 M750 118 v44" stroke="#31aee8" stroke-width="5"/><text x="750" y="222" class="lb sm">%s</text>
-<rect x="705" y="392" width="90" height="56" rx="10" class="eev"/><text x="750" y="428" class="ct sm">%s</text>
-<rect x="1060" y="150" width="70" height="250" rx="10" class="hx hot"/><text x="1095" y="440" class="lb sm">%s</text>
-<g class="water"><path d="M1130 240 H1200"/><path class="ret" d="M1200 310 H1130"/></g>
-<rect x="1200" y="210" width="240" height="130" rx="16" class="rad"/><text x="1320" y="268" class="lb" style="font-size:21px">%s</text><text x="1320" y="300" class="lb sm">35…75 °C</text>
-<text x="750" y="290" class="lb">%s</text><text x="750" y="326" class="lb sm">R32 · R290</text>
-<g class="pw"><rect x="610" y="30" width="80" height="44" rx="10"/><text x="650" y="60">⚡</text></g>
-</svg>''' % (TS('Надворі', 'Outdoors'), TS('У будинку', 'Indoors'), TS('тепло повітря', 'heat of the air'), TS('випарник', 'evaporator'),
-             TS('компресор', 'compressor'), TS('ЕРВ', 'EEV'), TS('конденсатор', 'condenser'), TS('опалення · ГВП', 'heating · DHW'),
-             TS('холодоагент', 'refrigerant'))
-S('''%s%s<div class="a card" style="padding:18px 22px">%s</div>
+S('''%s%s<div class="a">%s</div>
 <div class="grid g3 a" style="gap:22px;margin-top:24px">%s%s%s</div>''' % (
-    st('base'), h2('Як працює тепловий насос повітря–вода', 'How an air-to-water heat pump works'), HP,
+    st('base'), h2('Як працює тепловий насос повітря–вода', 'How an air-to-water heat pump works'), schemes.hp_cycle(),
     kpi('1 → 3–5', 'кВт електрики дають 3–5 кВт тепла: решту насос бере з повітря', 'kW of electricity give 3–5 kW of heat: the rest comes from the air'),
     kpi('COP', 'миттєва ефективність у конкретній точці, наприклад A7W35', 'instant efficiency at a given point, e.g. A7W35'),
     kpi('SCOP', 'сезонна ефективність за весь опалювальний сезон, з неї клас A+++', 'seasonal efficiency over the whole heating season, gives the A+++ class')), 'sch')
@@ -210,7 +176,7 @@ S('%s%s%s%s' % (st('line'), h2('Спліт чи моноблок: що обра�
          'Both types work with underfloor heating, radiators, fan coils and a DHW tank. The decision comes down to system temperature, who installs it and whether long power cuts are likely.')), 'fill')
 
 # ================================================================ 7 R290 vs R32
-anim('line', ('холодоагент', 'refrigerant'), 'rp', 'R32 і R290: вплив на клімат', 'R32 and R290: climate impact')
+TECH('gwp', (SEC['line'][0] + ' · холодоагент', SEC['line'][1] + ' · refrigerant'), ('R32 і R290: вплив на клімат', 'R32 and R290: climate impact'))
 
 # ================================================================ 8 Arctic Split: overview
 S('''%s%s<div class="split" style="grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center">
@@ -262,9 +228,9 @@ S('''%s%s<div class="split" style="grid-template-columns:1.2fr .8fr;gap:44px;ali
                                               ('Коли гарячої води треба більше 240 л, беріть настінний модуль і окремий бойлер Vision.', 'If more than 240 L of hot water is needed, use the wall module and a separate Vision tank.')], 'sm2')), 'fill')
 
 # ================================================================ 11–13 Split animations
-anim('sp', ('три режими', 'three modes'), 'm3', 'Три режими: опалення, гаряча вода, охолодження', 'Three modes: heating, hot water, cooling')
-anim('sp', ('компресор', 'compressor'), 'lqi', 'Рідинне впорскування: потужність у мороз', 'Liquid injection: capacity in frost')
-anim('sp', ('до +65 °C', 'up to +65 °C'), 'wt65', 'Температура подачі до +65 °C', 'Supply temperature up to +65 °C')
+TECH('modes3', (SEC['sp'][0] + ' · три режими', SEC['sp'][1] + ' · three modes'), ('Три режими: опалення, гаряча вода, охолодження', 'Three modes: heating, hot water, cooling'))
+TECH('lqi', (SEC['sp'][0] + ' · компресор', SEC['sp'][1] + ' · compressor'), ('Рідинне впорскування: потужність у мороз', 'Liquid injection: capacity in frost'))
+TECH('water', (SEC['sp'][0] + ' · до +65 °C', SEC['sp'][1] + ' · up to +65 °C'), ('Температура подачі до +65 °C', 'Supply temperature up to +65 °C'), mx=65, odu='mono')
 
 # ================================================================ 14 Split installation
 S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px;align-items:start">
@@ -314,8 +280,13 @@ S('%s%s%s%s' % (st('mo'), h2('Arctic Mono R290: технічні характе�
          'EcoHeat 2026 catalogue data. Max water +75 °C. R290 charge per tech data: about 1.1 kg (8 kW) and 1.25 kg (12–16 kW), the whole circuit is inside the outdoor unit.')), 'fill')
 
 # ================================================================ 17–18 Mono animations
-anim('mo', ('до +75 °C', 'up to +75 °C'), 'wt75', 'Температура подачі до +75 °C: заміна котла', 'Supply temperature up to +75 °C: boiler replacement')
-anim('mo', ('робочий діапазон', 'operating range'), 'hr', 'Робочий діапазон −25…+46 °C', 'Operating range −25…+46 °C')
+TECH('water', (SEC['mo'][0] + ' · до +75 °C', SEC['mo'][1] + ' · up to +75 °C'), ('Температура подачі до +75 °C: заміна котла', 'Supply temperature up to +75 °C: boiler replacement'), mx=75, odu='mono', note=('при −10 °C надворі', 'at −10 °C outdoors'))
+TECH('rng', (SEC['mo'][0] + ' · робочий діапазон', SEC['mo'][1] + ' · operating range'), ('Робочий діапазон −25…+46 °C', 'Operating range −25…+46 °C'),
+     modes=[(tech.OPAL, -25, 43), (tech.DHW, -25, 46), (tech.COOL, -5, 46)], both=(-5, 43, ('усі три режими', 'all three modes')), ticks=(-25, -5, 43),
+     cards=[(('Мороз', 'Frost'), ('Опалення до −25 °C', 'Heating down to −25 °C'), '−25 °C', tech.B, ('мінімум в опаленні та ГВП', 'minimum in heating and DHW')),
+            (('Міжсезоння', 'Mid-season'), ('Усі три режими', 'All three modes'), '−5…+43 °C', tech.O, ''),
+            (('Спека', 'Heat'), ('Охолодження до +46 °C', 'Cooling up to +46 °C'), '+46 °C', tech.R, ('максимум в охолодженні та ГВП', 'maximum in cooling and DHW'))],
+     src=('Дані каталогу EcoHeat 2026', 'EcoHeat 2026 catalogue data'), odu='mono', name=('тепловий насос', 'heat pump'))
 
 # ================================================================ 19 Mono installation
 S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px;align-items:start">
@@ -397,7 +368,7 @@ BIV = '''<svg class="biv" viewBox="0 0 900 540">%s
              xp(1), yp(6.6), TS('тепловтрати будинку', 'house heat loss'), xp(-6), yp(9.9), TS('Mono 12 кВт, вода 55 °C (макс.)', 'Mono 12 kW, 55 °C water (max)'),
              xp(-24.5), yp(12.4), TS('догрів', 'backup'), (X0 + X1) // 2 - 80, TS('температура надворі, °C', 'outdoor temperature, °C'), TS('кВт', 'kW'))
 S('''%s%s<div class="split" style="grid-template-columns:1.15fr .85fr;gap:40px;align-items:start">
-<div class="a card" style="padding:18px 22px">%s</div>
+<div class="a">%s</div>
 <div class="grid a" style="gap:20px">%s%s</div></div>%s''' % (
     st('des', ('приклад', 'example')), h2('Точка бівалентності: коли потрібен догрів', 'Bivalent point: when backup heat is needed'), BIV,
     card('Приклад', 'Example', [('Будинок з тепловтратами 11,5 кВт при −22 °C, радіатори 55 °C.', 'A house with 11.5 kW heat loss at −22 °C, 55 °C radiators.'),
@@ -461,38 +432,15 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:40px;align-
                                            ('Монтаж за кілька годин: обв’язка вже зібрана.', 'Installed in a few hours: the hydronics come pre-assembled.')]),
     card('Сумісність', 'Compatibility', [('Тільки з Arctic Mono R290 8 / 12 / 16 кВт. Керування з пульта теплового насоса, DIP S2-1 на зовнішньому блоці в положення MH-KIT.', 'Only with Arctic Mono R290 8 / 12 / 16 kW. Controlled from the heat pump controller, DIP S2-1 on the outdoor unit set to MH-KIT.')], 'sm2')), 'fill')
 
-anim('hyd', ('AquaLink HB-CP50', 'AquaLink HB-CP50'), 'aqls', 'AquaLink: як працює гідравліка', 'AquaLink: how the hydronics work')
+TECH('aql', (SEC['hyd'][0] + ' · AquaLink HB-CP50', SEC['hyd'][1] + ' · AquaLink HB-CP50'), ('AquaLink: як працює гідравліка', 'AquaLink: how the hydronics work'))
 
 # ================================================================ 26 Typical layout (Romstal technical department)
-def bx(x, y, w, h, uk, en_, cls='', sub=None):
-    s = '<rect x="%d" y="%d" width="%d" height="%d" rx="12" class="b %s"/><text x="%d" y="%d" class="bt">%s</text>' % (x, y, w, h, cls, x + w // 2, y + h // 2 + (0 if sub else 9), TS(uk, en_))
-    if sub:
-        s += '<text x="%d" y="%d" class="bs">%s</text>' % (x + w // 2, y + h // 2 + 30, TS(*sub) if isinstance(sub, tuple) else sub)
-    return s
-
-
-SCH = '<svg class="tsch" viewBox="0 0 1740 640">'
-SCH += '<path d="M300 20 V620" class="wall"/><text x="165" y="40" class="zl">%s</text><text x="520" y="40" class="zl">%s</text>' % (TS('надворі', 'outdoors'), TS('у будинку', 'indoors'))
-SCH += bx(30, 230, 230, 170, 'Arctic Mono R290', 'Arctic Mono R290', 'hp', ('8 кВт · 73TG5186', '8 kW · 73TG5186'))
-SCH += bx(420, 240, 220, 150, 'Теплообмінник', 'Heat exchanger', 'hx', '73B 2002')
-SCH += bx(720, 240, 180, 150, 'SV1', 'SV1', 'v', ('ГВП / опалення', 'DHW / heating'))
-SCH += bx(990, 80, 220, 140, 'Бойлер Vision D1', 'Vision D1 tank', 'tk', ('200 л', '200 L'))
-SCH += bx(990, 260, 220, 140, 'Буфер BCE 60', 'BCE 60 buffer', 'tk', '81BE1260')
-SCH += bx(990, 460, 220, 120, 'Котел (резерв)', 'Boiler (backup)', 'bo', 'AHS')
-SCH += bx(1300, 260, 170, 140, 'SV2', 'SV2', 'v', ('тепло / холод', 'heat / cool'))
-SCH += bx(1550, 140, 180, 130, 'Тепла підлога', 'Underfloor', 'em', 'M.25/130')
-SCH += bx(1550, 390, 180, 130, 'Фанкойли', 'Fan coils', 'em', 'D.25/130')
 PAIRS = [('M260 290 H420', 'M420 340 H260'), ('M640 290 H720', 'M720 340 H640'),
          ('M900 250 H930 V120 H990', 'M990 185 H955 V280 H900'), ('M900 310 H990', 'M990 360 H900'),
          ('M1085 460 V400', 'M1115 400 V460'), ('M1210 305 H1300', 'M1300 355 H1210'),
          ('M1470 280 H1500 V180 H1550', 'M1550 235 H1525 V305 H1470'), ('M1470 380 H1500 V480 H1550', 'M1550 425 H1525 V355 H1470')]
-for sup, ret in PAIRS:
-    SCH += '<path d="%s" class="pp"/><path d="%s" class="pf"/><path d="%s" class="pp"/><path d="%s" class="pf r"/>' % (sup, sup, ret, ret)
-SCH += '<g class="lgd"><path d="M1040 620 h40" class="pf"/><text x="1090" y="626" class="pl">%s</text><path d="M1240 620 h40" class="pf r"/><text x="1290" y="626" class="pl">%s</text></g>' % (TS('подача', 'supply'), TS('зворотна', 'return'))
-SCH += '<text x="360" y="274" class="pl c">%s</text><text x="360" y="370" class="pl c">%s</text>' % (TS('антифриз', 'antifreeze'), TS('L < 5 м', 'L < 5 m'))
-SCH += '</svg>'
-S('''%s%s<div class="a card" style="padding:18px 22px">%s</div>%s''' % (
-    st('hyd', ('типова схема', 'typical layout')), h2('Типове рішення техвідділу Ромстал: моноблок 8 кВт', 'Romstal technical department layout: 8 kW monoblock'), SCH,
+S('''%s%s<div class="a">%s</div>%s''' % (
+    st('hyd', ('типова схема', 'typical layout')), h2('Типове рішення техвідділу Ромстал: моноблок 8 кВт', 'Romstal technical department layout: 8 kW monoblock'), schemes.mono_house(),
     note('Опалення, охолодження і ГВП. Теплообмінник відділяє антифриз моноблока від системи будинку, котел — резервне джерело. Спрощено за схемою з каталогу EcoHeat 2026.',
          'Heating, cooling and DHW. The heat exchanger separates the monoblock antifreeze from the house system, the boiler is the backup. Simplified from the EcoHeat 2026 catalogue drawing.')), 'sch')
 
@@ -519,6 +467,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 html = page(HERE, title='Урок 9. Romstal EcoHeat 500: теплові насоси повітря–вода до 16 кВт',
             foot=('Урок 9 · Romstal EcoHeat 500 до 16 кВт', 'Lesson 9 · Romstal EcoHeat 500 up to 16 kW'),
             css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css'),
-            anim=(ANIM_UK, ANIM_EN))
+            n=9,
+            pics=['mono', 'hp', 'hp', 'mono', 'acc-vision-d1', 'aqualink', 'mono'],
+            line=[('hp', 230), ('mono', 210), ('hpaio', 240), ('acc-aqualink', 230), ('acc-vision-d1', 240)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'bivalent', bt)

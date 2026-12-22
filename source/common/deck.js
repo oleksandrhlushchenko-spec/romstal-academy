@@ -2,7 +2,7 @@
 var q=new URLSearchParams(location.search).get('lang');if(q==='uk'||q==='en')localStorage.setItem('deckLang',q);
 if(/static/.test(location.search))document.documentElement.classList.add('static');
 var lang=localStorage.getItem('deckLang')||'uk';document.documentElement.lang=lang;
-var s=document.getElementById('anim-'+(lang==='en'?'en':'uk'));var sc=document.createElement('script');sc.text=s.textContent;document.body.appendChild(sc);
+
 var slides=[].slice.call(document.querySelectorAll('.slide')),n=slides.length,cur=0;
 var FOOT='<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>';
 slides.forEach(function(sl,i){if(sl.classList.contains('title')||i===n-1)return;var f=document.createElement('div');f.className='foot';f.innerHTML=FOOT;sl.appendChild(f);});

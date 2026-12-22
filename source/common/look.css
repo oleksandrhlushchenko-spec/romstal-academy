@@ -1,0 +1,83 @@
+/* ===== Вигляд «як в уроці 1» (look.py) ===== */
+.d{display:block;width:100%;height:auto;overflow:visible;font-family:Montserrat}
+.d text{fill:#a9c7e6;font-size:20px;font-weight:600}
+.d .nm{fill:#fff;font-size:25px;font-weight:800}.d .big{fill:#fff;font-size:38px;font-weight:800}
+.d .im,.pi{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.pi{display:block;overflow:visible}
+.d .room{fill:rgba(255,255,255,.05);stroke:rgba(169,199,230,.22)}
+.d .tb{fill:none;stroke-width:12;stroke-linejoin:round;stroke-linecap:round;stroke:#2f5f8a}
+.d .tb.liq{stroke:#6b5a4c;stroke-width:9}.d .tb.hot{stroke:#7a3f38}.d .tb.warm{stroke:#6b5a4c}.d .tb.mid{stroke:#5d4a78}.d .tb.gly{stroke:#2c6b62}.d .tb.off{stroke:#33475f}
+.d .fl{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:.1 26;stroke:#5cc8ff}
+.d .fl.liq,.d .fl.warm{stroke:#f2a04e}.d .fl.hot{stroke:#ff6f59}.d .fl.mid{stroke:#c79bea}.d .fl.gly{stroke:#5fe0c4}.d .fl.off{stroke:none}
+.slide.active .d .fl{animation:fl 1.3s linear infinite}.slide.active .d .fl.rv{animation-direction:reverse}
+@keyframes fl{to{stroke-dashoffset:-26.1}}
+.d .thin .tb{stroke-width:5}.d .thin .fl{stroke-width:4;stroke-dasharray:.1 13.05}
+.d .dim{fill:none;stroke:#7fd0f5;stroke-width:2.5}
+.d .air circle{fill:#7fd0f5}.d .air.w circle{fill:#f2a04e}
+.slide.active .d .air circle{animation:air 2.4s linear infinite}.slide.active .d .air.up circle{animation-name:airu}
+@keyframes air{0%{transform:none;opacity:0}20%{opacity:.9}100%{transform:translateY(46px);opacity:0}}
+@keyframes airu{0%{transform:none;opacity:0}20%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}
+html.static .d .fl,html.static .d .air circle{animation:none!important}
+@media (prefers-reduced-motion:reduce){.d .fl,.d .air circle{animation:none!important}}
+/* таблиці без суцільної шапки, картки, показники */
+.nv h2{margin:20px 0 34px}
+.nv table{background:none;border-radius:0;overflow:visible}
+.nv th{background:none;color:#fff;font-weight:800;border-bottom:3px solid #31aee8;vertical-align:bottom}
+.nv tr:nth-child(odd) td{background:none}
+.nv td{color:#fff;font-weight:600;border-top:1px solid rgba(169,199,230,.18)}.nv td:first-child{color:#a9c7e6}
+.nv tr:nth-child(2) td{border-top:0}
+.nv td.hl,.nv tr:nth-child(odd) td.hl{background:rgba(237,29,36,.26);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,111,89,.55)}
+.nv td.okc,.nv tr:nth-child(odd) td.okc{background:rgba(47,191,113,.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(95,214,164,.4)}
+.nv table.vs td:last-child,.nv table.vs th:last-child{background:rgba(49,174,232,.15)!important}
+.nv .k b,.nv .fx .res b{background:none;-webkit-text-fill-color:#5cc8ff;color:#5cc8ff}
+.nv .k:nth-child(even) b{-webkit-text-fill-color:#f2a04e;color:#f2a04e}.nv .k b span{-webkit-text-fill-color:inherit}
+.nv .k{border:1px solid rgba(169,199,230,.22);border-left:6px solid #31aee8}.nv .k:nth-child(even){border-left-color:#f2a04e}
+.nv .ti,.nv .ag{border-top:1px solid rgba(169,199,230,.16);border-right:1px solid rgba(169,199,230,.16);border-bottom:1px solid rgba(169,199,230,.16)}
+.nv .ti:last-child{border-left-color:#31aee8}.nv .ti:last-child em{background:linear-gradient(135deg,#31aee8,#1d6fb0)}
+.nv .ti.bad{border-left-color:#ff6f59!important}.nv .ti.bad em{background:#ed1d24!important}
+.nv .card li::before{top:.62em}
+/* креслення з документації світлими лініями на темному */
+.nv .docimg,.nv .fig{background:rgba(255,255,255,.97)}
+.nv .docimg.line{background:rgba(169,199,230,.07);border:1px solid rgba(169,199,230,.22)}
+.nv .docimg.line img,.nv .fig.line img{filter:invert(1) hue-rotate(180deg) brightness(1.15);mix-blend-mode:screen}
+.nv .docimg.line span{color:#a9c7e6}
+.nv .fig.line{background:rgba(169,199,230,.07)}.nv .fig.line:not(.ok):not(.bad){border-color:rgba(169,199,230,.22);border-width:1px}
+/* план уроку */
+.tbar{display:flex;gap:6px;height:58px;margin-top:4px}.tbar i{font-style:normal;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#45c0f5,#1a7fbf);border-radius:10px;transform-origin:left}
+.tbar i.qa{background:linear-gradient(90deg,#ed1d24,#8e4fb8)}.tbar i.pause{background:rgba(169,199,230,.25)}
+.agt{display:grid;gap:22px;margin-top:26px}
+.tile{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(169,199,230,.22);border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile .pic{flex:1;min-height:0;margin:0 0 10px 74px;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.tile .pi{height:100%;flex:0 1 auto;min-width:0;max-width:210px}
+.tile em{position:absolute;left:20px;top:16px;font-style:normal;font-weight:800;font-size:46px;color:#31aee8;line-height:1}.tile em small{font-size:30px}
+.tile.qa em{color:#ff6a70}.tile.pause{opacity:.75}
+.tile b{font-size:24px;line-height:1.22;font-weight:700;min-height:58px;display:flex;align-items:center}
+/* останні слайди */
+.lnx .center{height:auto;padding-top:120px}.lineup{position:absolute;left:110px;right:110px;bottom:140px;display:flex;gap:54px;align-items:flex-end;justify-content:center}
+/* технології: схема і картки етапів, якими керує TK (tk.js) */
+.tkx{padding-top:66px}.tkx h2{margin:14px 0 20px}.tkx .d{height:570px}
+.tkx .src{margin-top:10px;font-size:18px;color:#7f9cc0;font-weight:500}
+.tks{display:grid;gap:18px;margin-top:20px}
+.tkb{font-family:Montserrat;text-align:left;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(169,199,230,.22);border-radius:18px;padding:15px 22px 12px;position:relative;overflow:hidden;cursor:pointer;min-height:92px}
+.tkb i{position:absolute;left:0;top:0;height:5px;width:0;background:#31aee8}.tkb b{display:block;font-size:24px;line-height:1.2}.tkb b em{font-style:normal;color:#a9c7e6;font-weight:600}
+.tkb u{text-decoration:none;font-size:21px;font-weight:700}.tkb small{font-size:16px;color:#a9c7e6;font-weight:600;margin-left:12px}
+.s5 .tkb{padding:14px 18px 10px}.s5 .tkb b{font-size:21px}.s5 .tkb u{font-size:19px;display:block}.s5 .tkb small{margin:0;font-size:15px}
+.tkb.on{background:rgba(49,174,232,.16);border-color:#31aee8}
+.tkx [data-f] .fl{animation:none!important}
+.d .ch{fill:none;stroke:#5cc8ff;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.d .ch.off{stroke:#a9c7e6;stroke-width:2.5;stroke-dasharray:7 7;opacity:.8}
+.kp .sh{fill:#14294a;stroke:#a9c7e6;stroke-width:3}.kp.on .sh{stroke:#31aee8;stroke-width:6;fill:#17436b}.kp .bd{fill:#54708f}.kp.on .bd{fill:#31aee8}.d .bt{fill:#fff!important;font-size:22px!important;font-weight:800!important}
+.d .sn{fill:#fff}.slide.active .d .sn{animation:sn 6s linear infinite}@keyframes sn{to{transform:translate(30px,600px)}}html.static .d .sn{animation-play-state:paused!important}
+.sn1 circle{fill:#12385c;stroke:#31aee8;stroke-width:4}.sn1.bad circle{fill:#5a1d1d;stroke:#ff6f59}.sn1.vr circle{fill:#3b2b57;stroke:#c79bea;stroke-dasharray:8 6}.ml{fill:rgba(169,199,230,.1)}.ml.on{fill:#3b2b57;stroke:#c79bea;stroke-width:2}
+.tkx .tp0{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.d .sn{animation-play-state:paused!important}}
+.cool .d .fl.warm{stroke:#5cc8ff}.cool .d .tb.warm{stroke:#2f5f8a}
+.lg .tkb b{font-size:23px}.lg .tkb small{display:block;margin:6px 0 0;font-size:17px;line-height:1.35;color:#c4d8ee}
+.tkx:has(.lg) .d{height:530px}
+.d .lkp{animation:lkp 1.8s ease-out infinite}@keyframes lkp{from{opacity:.9;transform:none}to{opacity:0;transform:translate(10px,-46px)}}html.static .d .lkp{animation:none;opacity:.7}
+.d.mini .room{stroke:none}.d.mini .room.cool,.d.mini .room.sw{fill:rgba(29,143,208,.45)}.d.mini .room.heat{fill:rgba(213,73,47,.5)}
+.iuimg .pi,.card.nx .pi{display:block;margin:0 auto}
+.iuimg:has(.pi){background:rgba(20,41,74,.7);border:2px solid rgba(92,200,255,.25)}.card.nx.v .pi{height:180px;max-width:100%;margin:4px auto 12px}
+.cutp .cap{text-align:center;margin-top:10px}.pim .pi{width:auto}
+.hr7{display:flex;flex-direction:column;align-items:center;gap:40px}.hr7>div{display:flex;gap:44px;align-items:center}
+/* PDF: поява елементів одразу завершена */
+html.static .nv *{animation-delay:-30s!important}

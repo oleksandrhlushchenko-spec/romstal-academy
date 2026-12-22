@@ -530,6 +530,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 html = page(HERE, title='Урок 3. Midea ATOM T: монтаж і пусконалагодження',
             foot=('Урок 3 · ATOM T: монтаж і пусконалагодження', 'Lesson 3 · ATOM T: installation and commissioning'),
             css=('deck.css', 'lesson0.css', 'lesson3.css'),
-            anim=None)
+            n=3,
+            pics=['atom', 'atom-cas atom-hm', 'atom', 'v8ref', 'atom-wall', 'v8ref', 'v8wdc', 'atom', 'atom-hm'],
+            line=[('atom', 220), ('atom-hm', 230), ('atom-cas', 140), ('atom-duct', 50), ('atom-wall', 90)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))

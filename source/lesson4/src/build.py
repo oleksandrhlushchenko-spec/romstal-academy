@@ -3,12 +3,14 @@
 Джерела: pptx "UA Quantum" (Drive 17OeX46MhiyrNKIFj2x6yEk3vDuX5KqYg, картинки з нього в img/) і українські техдані
 з Drive (Quantum/Інструкції/Переклад): брошура R32+R410A, ЗБ MOUG-68…120 і 140…192 (техдані + сервісні), MHG-28…192.
 Стиль і навігація як в уроках 0–3 (deck.css + deck.js + lesson0.css + lesson3.css), додатки в lesson4.css.
-Анімації технологій: Romstal Clima (assets/anim-uk.js / anim-en.js), ключі inv, evi, rng, vs, espef, qp, qf."""
+Анімації технологій — TECH(...) зі спільного tech.py."""
 import math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, read, S, slides, T, tag, TS  # noqa: E402
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS  # noqa: E402
+import schemes  # noqa: E402
+import tech  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson4-quantum.html')
 
 
@@ -22,27 +24,12 @@ def img(n):
 
 
 PH = {k: b64(os.path.join(HERE, 'photos', k + '.jpg'), 'image/jpeg') for k in ('q1', 'q2', 'q3', 'q4')}
-ANIM_UK = read(HERE, 'anim-uk.js')
-ANIM_EN = read(HERE, 'anim-en.js')
-# Romstal Clima animations are written for V8: relabel the ones used here for Quantum
-for a, b in (("textContent='ЗБ V8'", "textContent='ЗБ Quantum'"), ("textContent='ЗБ EasyFit'", "textContent='ЗБ Quantum'"),
-             ('Дані сервісної інструкції V8 PRO і каталогу 2026', 'Дані техданих Quantum 40–56 кВт'),
-             ('Умовна ілюстрація, дані каталогу V8 EasyFit', 'Умовна ілюстрація, дані техданих Quantum'),
-             ('До 19 датчиків у ЗБ і 4 у кожному ВБ', 'Датчики в ЗБ і по 4 в кожному ВБ'),
-             ('>до 19 датчиків</span><span class=\\"cap\\">у кожному ЗБ<', '>усі датчики</span><span class=\\"cap\\">ЗБ і ВБ<')):
-    assert a in ANIM_UK, a
-    ANIM_UK = ANIM_UK.replace(a, b)
-for a, b in (("textContent='V8 ODU'", "textContent='Quantum ODU'"), ("textContent='ODU EasyFit'", "textContent='ODU Quantum'"),
-             ('Data from the V8 PRO service manual and the 2026 catalogue', 'Quantum 40–56 kW technical data'),
-             ('Illustrative, V8 EasyFit catalogue data', 'Illustrative, Quantum technical data'),
-             ('Up to 19 sensors in the ODU and 4 in each IDU', 'Sensors in the ODU and 4 in each IDU'),
-             ('>up to 19 sensors</span><span class=\\"cap\\">in each ODU<', '>all sensors</span><span class=\\"cap\\">ODU and IDU<')):
-    assert a in ANIM_EN, a
-    ANIM_EN = ANIM_EN.replace(a, b)
 
 
 def en(x):
     """auto EN for numbers with units: decimal comma, units"""
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м', ' m'), (' кг', ' kg'),
                  (' Па', ' Pa'), (' дБА', ' dBA'), (' В', ' V'), (' Гц', ' Hz'), (' год', ' h'), ('до ', 'to ')):
@@ -75,7 +62,7 @@ def badge(num, uk, en_):
 
 
 def kpi(val, uk, en_, cls=''):
-    return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, U(val), T(uk, en_))
+    return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, T(*val) if isinstance(val, tuple) else U(val), T(uk, en_))
 
 
 SEC = {
@@ -125,54 +112,24 @@ S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:26px
 
 
 # ================================================================ 3 Lineup map
-def pos(kw):
-    return 100 * math.log(kw / 5) / math.log(300 / 5)
-
-
-bars = [('ATOM T', 7.2, 15.5, '7,2–15,5', '#0aa5c9', 'Mini VRF, 230 В, R32', 'Mini VRF, 230 V, R32', ''),
-        ('EasyFit V8', 25.2, 61.5, '25,2–61,5', '#3d7fd8', 'VRF, до 36 внутрішніх блоків', 'VRF, up to 36 indoor units', ''),
-        ('Quantum', 28, 56, '28–56', 'linear-gradient(90deg,#ed1d24,#8e4fb8)', 'До 4 внутрішніх блоків, R410A', 'Up to 4 indoor units, R410A', ' hl'),
-        ('V8 PRO', 45, 270, '45–270', '#31aee8', 'VRF, каскад до 3 модулів', 'VRF, cascade of up to 3 modules', '')]
-bh = ''
-for i, (n, a, b, lab, col, u, e, hl) in enumerate(bars):
-    bh += '<div class="row%s"><div class="rl"><b>%s</b><small>%s</small></div><div class="track"><div class="rng" style="left:%.1f%%;--w:%.1f%%;background:%s;animation-delay:%.1fs"><span>%s %s</span></div></div></div>' % (
-        hl, n, T(u, e), pos(a), pos(b) - pos(a), col, 0.4 + i * 0.25, lab, T('кВт', 'kW'))
-ticks = ''.join('<span style="left:%.1f%%">%s</span>' % (pos(k), k) for k in [5, 10, 20, 50, 100, 200, 300])
-S('%s%s<div class="map a">%s<div class="row"><div class="rl"></div><div class="ticks">%s</div></div></div>%s' % (
-    st('in'), h2('Місце Quantum у лінійці Ромстал', 'Where Quantum fits in the Romstal lineup'), bh, ticks,
+LINE = [('atom', 'ATOM T', 7.2, 15.5, '7,2–15,5', '#4fd0ea', ('Mini VRF, 230 В, R32', 'Mini VRF, 230 V, R32')),
+        ('v8easy', 'EasyFit V8', 25.2, 61.5, '25,2–61,5', '#7fb2f5', ('VRF, до 36 внутрішніх блоків', 'VRF, up to 36 indoor units')),
+        ('qnt-out', 'Quantum', 28, 56, '28–56', '#f2a04e', ('До 4 внутрішніх блоків, R410A', 'Up to 4 indoor units, R410A')),
+        ('v8pro', 'V8 PRO', 45, 270, '45–270', '#5cc8ff', ('VRF, каскад до 3 модулів', 'VRF, cascade of up to 3 modules'))]
+S('%s%s%s%s' % (
+    st('in'), h2('Місце Quantum у лінійці Ромстал', 'Where Quantum fits in the Romstal lineup'), schemes.quantum_lineup(LINE, [5, 10, 20, 50, 100, 200, 300]),
     note('Логарифмічна шкала, холодопродуктивність зовнішнього блока. Quantum закриває той самий діапазон, що й EasyFit, але для іншої задачі: одне велике приміщення, кілька потужних канальних блоків, довгі повітропроводи.',
          'Logarithmic scale, outdoor unit cooling capacity. Quantum covers the same range as EasyFit but for a different task: one large space, a few powerful ducted units, long duct runs.')))
 
 # ================================================================ 4 What is Quantum (concept scheme)
-GR = [215, 290, 365, 645, 720, 795]
-CONCEPT = '''<svg class="qsys" viewBox="0 0 900 600">
-<rect x="20" y="40" width="860" height="250" rx="18" class="hall"/>
-<text x="44" y="78" class="hl">%s</text>
-<path d="M440 96 V280" class="zone"/>
-<g class="duct"><rect x="160" y="120" width="250" height="34" rx="6"/><rect x="590" y="120" width="250" height="34" rx="6"/></g>
-<g class="grills">%s</g>
-<g class="flow">%s</g>
-<g class="idu"><rect x="40" y="100" width="130" height="74" rx="10"/><rect x="470" y="100" width="130" height="74" rx="10"/>
-<text x="105" y="145">MHG</text><text x="535" y="145">MHG</text></g>
-<text x="190" y="265" class="lb sm">%s</text><text x="620" y="265" class="lb sm">%s</text>
-<path class="pipe" d="M105 174 V420 H320 V470 M535 174 V420 H320"/>
-<circle cx="320" cy="420" r="9" class="brn"/>
-<g class="odu"><rect x="265" y="470" width="110" height="120" rx="10"/><circle cx="320" cy="505" r="24"/><circle cx="320" cy="560" r="24"/></g>
-<text x="400" y="540" class="lb">%s</text><text x="400" y="572" class="lb sm">MOUG · 380 В</text>
-<text x="335" y="410" class="lb sm">FQZHN</text>
-</svg>''' % (TS('Цех · склад · торговий зал', 'Hall · warehouse · sales floor'),
-             ''.join('<rect x="%d" y="154" width="44" height="14" rx="3"/>' % (x - 22) for x in GR),
-             ''.join('<path d="M%d 172 v60" style="animation-delay:%.2fs"/>' % (x, i * 0.15) for i, x in enumerate(GR)),
-             TS('зона 1: своя мережа', 'zone 1: own duct network'), TS('зона 2: своя мережа', 'zone 2: own duct network'),
-             TS('Зовнішній блок', 'Outdoor unit'))
 S('''%s%s<div class="split" style="grid-template-columns:1.05fr .95fr;gap:50px;align-items:center">
-<div class="a card" style="padding:18px">%s</div>
+<div class="a">%s</div>
 <div class="kp a">%s%s%s%s</div></div>%s''' % (
-    st('what'), h2('Quantum: один зовнішній блок на велике приміщення', 'Quantum: one outdoor unit for a large space'), CONCEPT,
+    st('what'), h2('Quantum: один зовнішній блок на велике приміщення', 'Quantum: one outdoor unit for a large space'), schemes.quantum_hall(),
     kpi('до 4', 'внутрішніх блоків на один зовнішній: 1–2 канальні MHG або до 4 касет', 'indoor units per outdoor unit: 1–2 MHG ducted or up to 4 cassettes'),
     kpi('400 Па', 'вільний тиск канального блока: повітря доходить до дальніх решіток', 'ducted unit external static pressure: air reaches the farthest grilles'),
     kpi('R410A', 'зовнішній блок на 380 В, 3 фази, Full DC Inverter', 'outdoor unit 380 V, 3 phase, Full DC Inverter'),
-    kpi('1 ЗБ', 'зовнішні блоки Quantum між собою не комбінуються', 'Quantum outdoor units are not combined with each other'),
+    kpi(('1 ЗБ', '1 ODU'), 'зовнішні блоки Quantum між собою не комбінуються', 'Quantum outdoor units are not combined with each other'),
     note('Це не класичний спліт 1:1 і не повноцінний VRF на десятки блоків. Це компактна система для одного великого об’єму, де потрібні потужність, тиск і простий монтаж.',
          'It is neither a classic 1:1 split nor a full VRF for dozens of units. It is a compact system for one large volume that needs capacity, pressure and simple installation.')))
 
@@ -226,15 +183,22 @@ S('''%s%s%s<div class="grid g3 a" style="gap:24px;margin-top:30px">%s%s%s</div>'
     card('Касети', 'Cassettes', [('До 4 касет через розгалужувачі FQZHN. Труби до блоків розподіляйте рівномірно.', 'Up to 4 cassettes via FQZHN branch joints. Distribute the pipes to the units evenly.')])))
 
 # ================================================================ 8–12 Tech animations
-TECH = [
-    ('inv', ('Quantum · Full DC Inverter', 'Quantum · Full DC Inverter'), 'DC Inverter: потужність під навантаження', 'DC Inverter: capacity follows the load'),
-    ('evi', ('Quantum 40–56 кВт', 'Quantum 40–56 kW'), 'Впорскування пари (EVI): тепло в мороз', 'Vapour injection (EVI): heat in frost'),
-    ('rng', ('Quantum 40–56 кВт · 28–33,5 кВт: обігрів до −20 °C', 'Quantum 40–56 kW · 28–33.5 kW: heating down to −20 °C'), 'Робочий діапазон: обігрів до −30 °C', 'Operating range: heating down to −30 °C'),
-    ('vs', ('Quantum 40–56 кВт', 'Quantum 40–56 kW'), 'Резервна робота датчиків: без зупинки', 'Sensor backup operation: no shutdown'),
-    ('espef', ('Quantum 40–56 кВт · на замовлення', 'Quantum 40–56 kW · to order'), 'До 80 Па: зовнішній блок за фасадом', 'Up to 80 Pa: outdoor unit behind the facade'),
-]
-for k, (tu, te), u, e in TECH:
-    S('%s%s<div class="ascheme a" data-anim-inline="%s"></div>' % (st('tech', (tu, te)), h2(u, e), k), 'tech')
+def tt(uk, en_, sec='tech'):
+    return SEC[sec][0] + ' · ' + uk, SEC[sec][1] + ' · ' + en_
+
+
+TECH('inv', tt('Quantum · Full DC Inverter', 'Quantum · Full DC Inverter'), ('DC Inverter: потужність під навантаження', 'DC Inverter: capacity follows the load'), odu='qnt-out')
+TECH('evi', tt('Quantum 40–56 кВт', 'Quantum 40–56 kW'), ('Впорскування пари (EVI): тепло в мороз', 'Vapour injection (EVI): heat in frost'), odu='qnt-out', name=('ЗБ Quantum', 'Quantum ODU'))
+TECH('rng', tt('Quantum 40–56 кВт · 28–33,5 кВт: обігрів до −20 °C', 'Quantum 40–56 kW · 28–33.5 kW: heating down to −20 °C'),
+     ('Робочий діапазон: обігрів до −30 °C', 'Operating range: heating down to −30 °C'),
+     modes=[(tech.HEAT, -30, 30.5), (tech.COOL, -16, 55)], both=(-16, 30, ('обидва режими', 'both modes')), ticks=(-30, -16, 0, 30, 55),
+     cards=[(('Мороз', 'Frost'), ('Обігрів до −30 °C', 'Heating down to −30 °C'), '−30 °C', tech.B, ('мінімум в обігріві', 'minimum in heating')),
+            (('Міжсезоння', 'Mid-season'), ('Обидва режими', 'Both modes'), '−16…+30 °C', tech.O, ''),
+            (('Спека', 'Heat'), ('Охолодження до +55 °C', 'Cooling up to +55 °C'), '+55 °C', tech.R, ('максимум в охолодженні', 'maximum in cooling'))],
+     src=('Дані техданих Quantum 40–56 кВт', 'Quantum 40–56 kW technical data'), odu='qnt-out', name=('ЗБ Quantum', 'Quantum ODU'))
+TECH('vs', tt('Quantum 40–56 кВт', 'Quantum 40–56 kW'), ('Резервна робота датчиків: без зупинки', 'Sensor backup operation: no shutdown'), odu='qnt-out',
+     n1=('усі датчики', 'all sensors'), n1s=('ЗБ і ВБ', 'ODU and IDU'), src=('Датчики в ЗБ і по 4 в кожному ВБ', 'Sensors in the ODU and 4 in each IDU'))
+TECH('esp', tt('Quantum 40–56 кВт · на замовлення', 'Quantum 40–56 kW · to order'), ('До 80 Па: зовнішній блок за фасадом', 'Up to 80 Pa: outdoor unit behind the facade'))
 
 # ================================================================ 13 Compact / balcony / lift
 S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:40px">
@@ -245,11 +209,11 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:40px">
     fig('lift', 'Блок 28–33,5 кВт заходить у ліфт', 'The 28–33.5 kW unit fits in a lift', h=330),
     kpi('528 мм', 'глибина блока 28–33,5 кВт (580 мм для 40–56 кВт)', 'depth of the 28–33.5 kW unit (580 mm for 40–56 kW)'),
     kpi('144–234 кг', 'маса нетто: без крана в багатьох випадках', 'net weight: often no crane needed'),
-    kpi('4 сторони', 'вивід труб праворуч, вперед, назад або вниз', 'piping can exit to the right, front, back or bottom'),
+    kpi(('4 сторони', '4 sides'), 'вивід труб праворуч, вперед, назад або вниз', 'piping can exit to the right, front, back or bottom'),
     kpi('80 Па', 'повітровід на викиді, якщо блок стоїть у ніші чи за жалюзі (40–56 кВт)', 'discharge duct when the unit stands in a niche or behind louvres (40–56 kW)')))
 
 # ================================================================ 14 qp animation
-S('%s%s<div class="ascheme a" data-anim-inline="qp"></div>' % (st('mhg', ('до 400 Па', 'up to 400 Pa')), h2('До 400 Па: довгі повітропроводи', 'Up to 400 Pa: long duct runs')), 'tech')
+TECH('qp', tt('до 400 Па', 'up to 400 Pa', 'mhg'), ('До 400 Па: довгі повітропроводи', 'Up to 400 Pa: long duct runs'))
 
 # ================================================================ 15 ESP levels
 lv = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 170, 200, 240, 280, 300, 360, 400]
@@ -270,7 +234,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1.35fr .65fr;gap:44px;a
                                                      ('Постійна витрата: блок сам тримає витрату повітря (N30).', 'Constant airflow: the unit keeps the airflow itself (N30).')], 'sm2')))
 
 # ================================================================ 16 qf animation
-S('%s%s<div class="ascheme a" data-anim-inline="qf"></div>' % (st('mhg', ('постійна витрата', 'constant airflow')), h2('Постійна витрата повітря', 'Constant airflow')), 'tech')
+TECH('qf', tt('постійна витрата', 'constant airflow', 'mhg'), ('Постійна витрата повітря', 'Constant airflow'))
 
 # ================================================================ 17 Drain / pump
 S('''%s%s<div class="split" style="grid-template-columns:.7fr 1.3fr;gap:44px;align-items:start">
@@ -318,20 +282,10 @@ S('''%s%s<div class="grid g2 a" style="gap:40px">
                                                                           ('Фільтр додає опір: закладайте його в розрахунок тиску.', 'The filter adds resistance: include it in the ESP calculation.')], 'sm2')), 'fill')
 
 # ================================================================ 20 Piping limits
-PIPE = '''<svg class="pbld" viewBox="0 0 520 560">
-<rect x="70" y="40" width="250" height="480" class="bl"/>
-%s
-<g class="odu"><rect x="350" y="20" width="70" height="80" rx="8"/><circle cx="385" cy="45" r="14"/><circle cx="385" cy="78" r="14"/></g>
-<rect x="110" y="440" width="120" height="34" rx="6" class="iu"/>
-<path class="pipe" d="M385 100 V120 H460 V500 H170 V474"/>
-<g class="dim"><path d="M40 60 V460"/><path d="M30 60 h20 M30 460 h20"/><text x="24" y="270" transform="rotate(-90 24 270)">%s</text></g>
-<g class="dim l"><text x="470" y="320" transform="rotate(90 470 320)">%s</text></g>
-</svg>''' % (''.join('<path d="M70 %d H320" class="fl"/>' % y for y in range(120, 520, 80)),
-             TS('перепад ≤ 30 м', 'height ≤ 30 m'), TS('траса ≤ 60 м', 'piping ≤ 60 m'))
 S('''%s%s<div class="split" style="grid-template-columns:.75fr 1.25fr;gap:44px;align-items:start">
-<div class="a card" style="padding:16px">%s</div>
+<div class="a">%s</div>
 <div>%s<div class="grid g2 a" style="gap:22px;margin-top:26px">%s%s</div></div></div>''' % (
-    st('des'), h2('Довжини трас і перепади висот', 'Piping lengths and height differences'), PIPE,
+    st('des'), h2('Довжини трас і перепади висот', 'Piping lengths and height differences'), schemes.quantum_trace(),
     table([('Допустимо, м', 'Allowed, m'), '28–33,5 кВт', '40–56 кВт'],
           [[('Загальна довжина траси (фактична)', 'Total piping length (actual)'), '50', '60'],
            [('Перепад ВБ–ЗБ, зовнішній блок вище', 'IDU–ODU height, outdoor unit above'), '25', '30'],
@@ -450,6 +404,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 html = page(HERE, title='Урок 4. Midea Quantum: великі приміщення і промислові об’єкти',
             foot=('Урок 4 · Midea Quantum', 'Lesson 4 · Midea Quantum'),
             css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson4.css'),
-            anim=(ANIM_UK, ANIM_EN))
+            n=4,
+            pics=['qnt-out', 'qnt-out qnt-duct', 'qnt-out', 'qnt-out', 'qnt-duct', 'qnt-duct', 'office', 'v8wdc'],
+            line=[('qnt-out', 280), ('qnt-duct', 210), ('v8cas', 130)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))

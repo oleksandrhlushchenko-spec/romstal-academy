@@ -5,12 +5,12 @@
     python3 source/check.py --write    # записати перезібрані колоди в lessons/
 
 Папки джерел названі за старою нумерацією уроків, тому відповідність задана таблицею DECKS.
-Уроки 0, 1 і 8 тут не збираються: їхніх повних джерел у репозиторії немає, джерело = сам deck.html.
+Уроки 0 і 8 — deck0 і deck8. Урок 1 тут не збирається: його джерело — сам deck.html.
 """
 import concurrent.futures, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DECKS = {2: 'lesson7', 3: 'lesson3/src', 4: 'lesson4/src', 5: 'lesson12', 6: 'lesson10', 7: 'lesson11',
+DECKS = {0: 'deck0', 2: 'lesson7', 3: 'lesson3/src', 4: 'lesson4/src', 5: 'lesson12', 6: 'lesson10', 7: 'lesson11', 8: 'deck8',
          9: 'lesson5', 10: 'lesson6', 11: 'lesson9', 12: 'lesson13', 13: 'lesson14', 14: 'lesson8'}
 
 

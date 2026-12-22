@@ -15,7 +15,8 @@ import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS, warn  # noqa: E402
+import look, schemes  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson11-midea-ventilation.html')
 
 
@@ -28,6 +29,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м³', ' m³'), (' м', ' m'), (' кг', ' kg'),
                  (' Па', ' Pa'), (' Вт', ' W'), (' год', ' h'), ('до ', 'to '), ('від ', 'from '), (' В', ' V'), (' А', ' A'), (' см³', ' cm³')):
@@ -146,72 +149,6 @@ def tf0(v):
     return TS(fmt(v, 0) + ' °C', fmt(v, 0) + ' °C') if v == int(v) else TS(fmt(v) + ' °C', fmt(v).replace(',', '.') + ' °C')
 
 
-def fanc(cx, cy):
-    return ('<circle cx="%d" cy="%d" r="34" class="hfan"/><g class="hbl" style="transform-origin:%dpx %dpx">'
-            '<path d="M%d %d l0 -26 M%d %d l22 13 M%d %d l-22 13" class="hbld"/></g><circle cx="%d" cy="%d" r="7" class="hhub"/>') % (
-        cx, cy, cx, cy, cx, cy, cx, cy, cx, cy, cx, cy)
-
-
-def hrv_svg(mode):
-    """mode 'hx': winter recovery -7 / 22 °C; 'bp': summer night bypass 18 / 25 °C"""
-    if mode == 'hx':
-        oa, sa, ra, ea = TOUT, TSUP, TIN, TEXH
-    else:
-        oa, sa, ra, ea = 18.0, 18.0, 25.0, 25.0
-    o = []
-    o.append('<text x="150" y="50" class="zn">%s</text><text x="1450" y="50" class="zn">%s</text>' % (TS('НАДВОРІ', 'OUTDOORS'), TS('ПРИМІЩЕННЯ', 'ROOM')))
-    # unit casing
-    o.append('<rect x="330" y="70" width="940" height="440" rx="22" class="hcase"/>')
-    o.append('<text x="800" y="545" class="ut tsm2">%s</text>' % TS('Midea HRV-D(C)', 'Midea HRV-D(C)'))
-    # core (cross-flow, enthalpy)
-    o.append('<g class="core"><rect x="700" y="130" width="200" height="320" rx="10"/>' +
-             ''.join('<path d="M%d 140 V440"/>' % x for x in range(715, 900, 15)) + '</g>')
-    o.append('<text x="800" y="480" class="hlb2">%s</text>' % TS('ентальпійний теплообмінник', 'enthalpy core'))
-    # filters
-    o.append('<rect x="430" y="160" width="20" height="60" class="filt"/><rect x="1150" y="360" width="20" height="60" class="filt"/>')
-    o.append('<text x="440" y="250" class="tsm">G4</text><text x="1160" y="350" class="tsm">G4</text>')
-    # streams: fresh (top, left->right) and extract (bottom, right->left)
-    y1, y2 = 190, 390
-    if mode == 'hx':
-        oa_p = 'M40 %d H700' % y1
-        sa_p = 'M900 %d H1560' % y1
-        thr1 = '<path d="M700 %d H900" class="pq %s thin"/><path d="M700 %d H900" class="flw"/>' % (y1, air_cls((oa + sa) / 2), y1)
-    else:
-        oa_p = 'M40 %d H600 V100 H1000 V%d H1560' % (y1, y1)
-        sa_p = ''
-        thr1 = '<rect x="600" y="86" width="400" height="28" rx="14" class="bpc"/><text x="800" y="77" class="hlb2 bp">%s</text>' % TS('байпас: свіже повітря в обхід теплообмінника', 'bypass: fresh air goes around the core')
-    ra_p = 'M1560 %d H900' % y2
-    ea_p = 'M700 %d H40' % y2
-    thr2 = '<path d="M900 %d H700" class="pq %s thin"/><path d="M900 %d H700" class="flw"/>' % (y2, air_cls((ra + ea) / 2), y2)
-    if mode == 'hx':
-        o.append('<path d="%s" class="pq %s"/><path d="%s" class="pq %s"/>' % (oa_p, air_cls(oa), sa_p, air_cls(sa)))
-    else:
-        o.append('<path d="%s" class="pq %s"/>' % (oa_p, air_cls(oa)))
-    o.append(thr1)
-    o.append('<path d="%s" class="pq %s"/><path d="%s" class="pq %s"/>%s' % (ra_p, air_cls(ra), ea_p, air_cls(ea), thr2))
-    for p in [x for x in (oa_p, sa_p, ra_p, ea_p) if x]:
-        o.append('<path d="%s" class="flw"/>' % p)
-    # damper
-    o.append('<g class="dmp %s"><circle cx="600" cy="%d" r="9"/><path d="M600 %d l%s"/></g>' % (mode, y1, y1, '0 -34' if mode == 'bp' else '34 0'))
-    # heat arrow inside core
-    if mode == 'hx':
-        o.append('<path d="M800 %d V%d" class="harr"/><path d="M786 %d L800 %d L814 %d Z" class="harrh"/>' % (y2 - 30, y1 + 46, y1 + 48, y1 + 24, y1 + 48))
-        o.append('<text x="800" y="%d" class="tkl">%s</text>' % ((y1 + y2) // 2 + 8, TS('тепло + волога', 'heat + moisture')))
-    # fans
-    o.append(fanc(1060, y1) + fanc(540, y2))
-    o.append('<text x="1060" y="%d" class="tsm">%s</text><text x="540" y="%d" class="tsm">%s</text>' % (y1 - 48, TS('приплив', 'supply fan'), y2 + 62, TS('витяжка', 'exhaust fan')))
-    # labels
-    lab = [(110, y1 - 40, TS('свіже OA', 'fresh air OA')), (1490, y1 - 40, TS('приплив SA', 'supply SA')),
-           (1490, y2 + 66, TS('витяжне RA', 'return RA')), (110, y2 + 66, TS('викид EA', 'exhaust EA'))]
-    o += ['<text x="%d" y="%d" class="slb">%s</text>' % l for l in lab]
-    o.append(pill(200, y1 + 6, tf(oa), air_cls(oa)) + pill(1400, y1 + 6, tf(sa), air_cls(sa)))
-    o.append(pill(1400, y2 + 6, tf(ra), air_cls(ra)) + pill(200, y2 + 6, tf(ea), air_cls(ea)))
-    # sensors T4 (fresh intake) and T1 (return)
-    o.append('<circle cx="380" cy="%d" r="17" class="sens"/><text x="380" y="%d" class="sst">T4</text>' % (y1, y1 + 6))
-    o.append('<circle cx="1220" cy="%d" r="17" class="sens"/><text x="1220" y="%d" class="sst">T1</text>' % (y2, y2 + 6))
-    return '<svg class="hrvs" viewBox="0 20 1600 545">%s</svg>' % ''.join(o)
-
-
 # ================================================================ SVG: anti-cold / anti-hot ladder (SM 3.2.3)
 def ladder_svg():
     # x axis: T4 from -12 to 50 °C
@@ -240,14 +177,14 @@ S('''
   <p class="lead a" style="margin-top:28px">%s</p>
   <div class="bdgs a" style="margin-top:38px">%s%s%s%s</div>
  </div>
- <div class="hero a" style="background:#fff;border-radius:26px;padding:24px"><img src="%s"><img src="%s" style="margin-top:18px;max-height:170px"></div>
+ <div class="hero a hr7">%s<div>%s%s</div></div>
 </div>''' % (tag('Урок 7 · Для проєктувальників', 'Lesson 7 · For design engineers', 'grad'),
              T('Вентиляція з <span class="c">Midea VRF</span>', 'Ventilation with <span class="c">Midea VRF</span>'),
              T('Рекуператори Midea HRV DC: принцип, лінійка, режими, автоматика і підбір. AHU Kit: як підключити припливну DX-установку до зовнішнього блока VRF',
                'Midea HRV DC recuperators: principle, range, modes, controls and selection. AHU Kit: how to connect a DX air handling unit to a VRF outdoor unit'),
              badge('200–2000', 'м³/год, 8 моделей HRV', 'm³/h, 8 HRV models'), badge('до 83 %', 'температурний ККД (H)', 'temperature efficiency (H)'),
              badge('1,8–168', 'кВт на один AHU Kit', 'kW per AHU Kit'), badge('0–10 В', 'керування від DDC', 'DDC control'),
-             IMG['doc_hrv'], IMG['doc_chain']), 'title')
+             look.P('hrv-dl', 'width:560px'), look.P('ahu-kit', 'height:190px'), look.P('ahu', 'height:210px')), 'title')
 
 # ================================================================ 2 Agenda
 agenda = [('5', 'Навіщо рекуператор у проєкті з VRF', 'Why a recuperator in a VRF project'), ('12', 'Midea HRV: принцип, лінійка, конструкція, фільтри', 'Midea HRV: principle, range, design, filters'),
@@ -274,8 +211,8 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:36px;align-
          'Calculation: Q = 0.335 · L · Δt, W (L in m³/h). The example uses −7 °C because below that the anti-cold protection acts (later in this lesson).')), 'fill')
 
 # ================================================================ 4 Principle (animated)
-S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:18px">%s%s%s</div>' % (
-    st('hrv', ('принцип', 'principle')), h2('Принцип: два потоки через один теплообмінник', 'Principle: two airflows through one core'), hrv_svg('hx'),
+S('%s%s<div class="a">%s</div><div class="grid g3 a" style="gap:22px;margin-top:18px">%s%s%s</div>' % (
+    st('hrv', ('принцип', 'principle')), h2('Принцип: два потоки через один теплообмінник', 'Principle: two airflows through one core'), schemes.hrv(TOUT, TSUP, TIN, TEXH),
     card('Потоки не змішуються', 'Airflows do not mix', [('Свіже і витяжне повітря проходять сусідніми каналами пластин; тепло і волога переходять крізь стінку.', 'Fresh and extract air pass through adjacent plate channels; heat and moisture cross the wall.')], 'sm2'),
     card('Що на схемі', 'What the scheme shows', [('−7 °C надворі, 22 °C у приміщенні, D1000 на H: приплив %s °C, викид %s °C.' % (fmt(TSUP), fmt(TEXH)),
                                                   '−7 °C outdoors, 22 °C indoors, D1000 at H: supply %s °C, exhaust %s °C.' % (fmt(TSUP).replace(',', '.'), fmt(TEXH).replace(',', '.')))], 'sm2'),
@@ -326,12 +263,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
         ('Забруднення фільтрів контролює реле перепаду тиску (порт CN5) — опція.', 'Filter clogging is monitored by a differential pressure switch (port CN5), optional.')], 'sm2')), 'fill')
 
 # ================================================================ 9 Modes (bypass scheme)
-S('%s%s<div class="a card svgc">%s</div><div class="grid g4 a" style="gap:18px;margin-top:16px">%s%s%s%s</div>' % (
-    st('ctl', ('режими', 'modes')), h2('Режими: рекуперація, байпас, Auto, Free cooling', 'Modes: heat exchange, bypass, Auto, free cooling'), hrv_svg('bp'),
-    card('Рекуперація', 'Heat exchange', [('Обидва потоки через теплообмінник. Єдиний режим для блоків без заслінки байпасу.', 'Both flows through the core. The only mode for units without a bypass damper.')], 'sm2'),
-    card('Байпас', 'Bypass', [('Свіже повітря йде в обхід теплообмінника — без нагріву і охолодження.', 'Fresh air goes around the core: no heating or cooling.')], 'sm2'),
-    card('Auto', 'Auto', [('|T1 − T4| > 5 K — рекуперація; менше 5 K — байпас: рекуперувати нічого.', '|T1 − T4| > 5 K: heat exchange; under 5 K: bypass, nothing to recover.')], 'sm2'),
-    card('Free cooling', 'Free cooling', [('T1 > T4 — байпас: прохолодне зовнішнє повітря охолоджує приміщення. T1 ≤ T4 — рекуперація холоду.', 'T1 > T4: bypass, cool outdoor air cools the room. T1 ≤ T4: cooling recovery.')], 'sm2')), 'fill md9')
+TECH('hrvm', ('HRV · керування · режими', 'HRV · controls · modes'), ('Режими: рекуперація, байпас, Auto, Free cooling', 'Modes: heat exchange, bypass, Auto, free cooling'), lg=True)
 
 # ================================================================ 10 Fan speed and air quality
 S('''%s%s<div class="split" style="grid-template-columns:1.15fr .85fr;gap:34px;align-items:start"><div>%s%s</div><div>%s%s</div></div>''' % (
@@ -426,11 +358,11 @@ S('''%s%s<div class="split" style="grid-template-columns:.7fr 1.3fr;gap:34px;ali
            ['d61 · d51', ('статус: дистанційне вимкнення / визначення тиску', 'status: remote off / static pressure detection'), ('не помилка: вхід CN55 / іде автоналаштування', 'not a fault: CN55 input / auto-adjust running')]], 'gl sm')), 'fill')
 
 # ================================================================ 17 Divider AHU Kit
-S('<div class="center">%s<h1 class="a" style="margin-top:46px">%s</h1><p class="lead a" style="margin-top:28px">%s</p><div class="a" style="margin-top:44px;background:#fff;border-radius:22px;padding:22px;display:inline-block"><img src="%s" style="max-height:230px"></div></div>' % (
+S('<div class="center">%s<h1 class="a" style="margin-top:46px">%s</h1><p class="lead a" style="margin-top:28px">%s</p><div class="a hr7" style="margin-top:60px"><div>%s%s%s</div></div></div>' % (
     tag('Частина 2', 'Part 2', 'grad'), T('AHU Kit: <span class="c">DX-установка</span> на VRF', 'AHU Kit: a <span class="c">DX air handler</span> on VRF'),
     T('Коли потрібно більше 2000 м³/год, підготовка свіжого повітря з охолодженням і нагрівом або точне підтримання температури — центральна установка з фреоновим теплообмінником, підключена до зовнішнього блока Midea через AHU Kit.',
       'When you need more than 2000 m³/h, fresh air treated with cooling and heating, or tight temperature control: a central air handler with a DX coil connected to a Midea outdoor unit through an AHU Kit.'),
-    IMG['doc_chain']), 'divider')
+    look.P('v8pro', 'height:230px'), look.P('ahu-kit', 'height:190px'), look.P('ahu', 'height:210px')), 'divider')
 
 # ================================================================ 18 What is an AHU Kit
 S('''%s%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:28px;margin-top:18px;align-items:start">%s%s</div>''' % (
@@ -569,6 +501,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 7. Вентиляція з Midea VRF: рекуператори HRV і AHU Kit',
             foot=('Урок 7 · Вентиляція з Midea VRF', 'Lesson 7 · Ventilation with Midea VRF'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css'),
+            n=7,
+            pics=['hrv-d', 'hrv-d hrv-dl', 'v8wdc', 'hrv-dl', 'v8pro ahu-kit', 'ahu', 'v8wdc'],
+            line=[('v8pro', 250), ('hrv-dl', 190), ('ahu-kit', 120), ('v8cas', 120), ('v8wdc', 120)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'Tsup', round(TSUP, 2), 'Texh', round(TEXH, 2), 'Qrec', round(QREC, 2), 'Qfull', round(QFULL, 2), 'COPr', round(COPR, 1), 'Qpre', round(QPRE, 2))

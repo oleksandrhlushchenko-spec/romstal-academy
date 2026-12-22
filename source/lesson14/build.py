@@ -8,7 +8,8 @@ UA ТП: касетні MKA/MKD (TP_MKA-MKD_UA.pdf), підлогово-стел
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS, warn  # noqa: E402
+import look, schemes  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson14-midea-fancoils.html')
 
 
@@ -21,6 +22,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м³', ' m³'), (' м', ' m'), (' кг', ' kg'),
                  (' Па', ' Pa'), (' Вт', ' W'), (' год', ' h'), ('до ', 'to '), ('від ', 'from '), (' В', ' V'), (' А', ' A'), (' см³', ' cm³')):
@@ -78,7 +81,12 @@ def st(k, extra=None):
     return tag(u, e)
 
 
+CUT = {'casc': 'fc-casc', 'cas4': 'fc-cas', 'duct': 'fc-duct', 'wall': 'fc-wall', 'mkh2': 'fc-floor'}  # фото без фону
+
+
 def img(k, h, extra=''):
+    if k in CUT:
+        return look.P(CUT[k], 'height:%dpx;max-width:100%%;display:block;margin:0 auto' % h)
     return '<img src="%s" style="max-height:%dpx;max-width:100%%;object-fit:contain;display:block;margin:0 auto" %s>' % (IMG[k], h, extra)
 
 
@@ -97,7 +105,7 @@ def pill(x, y, t, cls, w=220):
 def wimg(k, h, cap=None):
     """product picture on a white plate"""
     c = '<p class="cap">%s</p>' % T(*cap) if cap else ''
-    return '<div class="a card wbg2 pim">%s%s</div>' % (img(k, h), c)
+    return '<div class="a card %s pim">%s%s</div>' % ('cutp' if k in CUT else 'wbg2', img(k, h), c)
 
 
 # ================================================================ data (UA ТП / UA catalogue 2026), high fan speed
@@ -143,81 +151,7 @@ GW = A750M[0] * 3600 / (4.187 * 5 * 1000)
 
 
 # ================================================================ SVG: system chiller / HP -> fan coils
-def sys_svg():
-    o = ['<svg class="hxs fsys" viewBox="0 0 1700 470" xmlns="http://www.w3.org/2000/svg">']
-    SUP, RET = 'M330 120 H1640', 'M1640 400 H330'
-    o.append('<path d="%s" class="pq t-cold"/><path d="%s" class="flw"/>' % (SUP, SUP))
-    o.append('<path d="%s" class="pq t-mid"/><path d="%s" class="flw"/>' % (RET, RET))
-    o.append('<rect x="20" y="70" width="300" height="380" rx="22" class="srcb"/>')
-    o.append('<image href="%s" x="40" y="80" width="260" height="270" preserveAspectRatio="xMidYMid meet"/>' % IMG['chiller'])
-    o.append('<text x="170" y="390" class="tt">%s</text><text x="170" y="424" class="tsm">%s</text>' % (TS('Чилер / тепловий насос', 'Chiller / heat pump'), TS('вода, а не фреон', 'water, not refrigerant')))
-    o.append('<circle cx="420" cy="120" r="26" class="pmp"/><path d="M408 108 L436 120 L408 132 Z" class="pmpa"/>')
-    names = [('касетний', 'cassette'), ('канальний', 'ducted'), ('підлоговий', 'floor'), ('настінний', 'wall')]
-    for i, x in enumerate((620, 880, 1140, 1400)):
-        o.append('<path d="M%d 120 V200" class="pq sm t-cold"/><path d="M%d 200 V120" class="flw fsm"/>' % (x - 40, x - 40))
-        o.append('<path d="M%d 350 V400" class="pq sm t-mid"/><path d="M%d 350 V400" class="flw fsm"/>' % (x + 40, x + 40))
-        o.append('<rect x="%d" y="200" width="200" height="150" rx="16" class="term"/>' % (x - 100))
-        o.append('<path d="M%d 222 l20 16 l-20 16 l20 16 l-20 16 l20 16" class="coilb"/>' % (x - 72))
-        o.append('<g class="fan" style="transform-origin:%dpx 262px"><circle cx="%d" cy="262" r="30" class="fanc"/><path d="M%d 262 l0 -26 M%d 262 l22 13 M%d 262 l-22 13" class="fanb"/></g>' % (x + 40, x + 40, x + 40, x + 40, x + 40))
-        o.append('<text x="%d" y="334" class="tsm">%s</text>' % (x, TS(*names[i])))
-        o.append('<path d="M%d 186 v-26 M%d 186 l-8 -12 M%d 186 l8 -12" class="airb"/>' % (x + 40, x + 40, x + 40))
-    o.append(pill(1000, 72, TS('подача: 7 °C влітку · 35–50 °C взимку', 'supply: 7 °C in summer · 35–50 °C in winter'), 't-cold', 640))
-    o.append(pill(1000, 448, TS('зворотна: 12 °C влітку', 'return: 12 °C in summer'), 't-mid', 380))
-    o.append('</svg>')
-    return ''.join(o)
-
-
 # ================================================================ SVG: 2-pipe vs 4-pipe (3 modes, 12 s)
-def fc_box(x, y, coils):
-    o = ['<rect x="%d" y="%d" width="190" height="130" rx="16" class="term"/>' % (x - 95, y)]
-    for i, c in enumerate(coils):
-        cx = x - 70 + i * 34
-        o.append('<path d="M%d %d l18 15 l-18 15 l18 15 l-18 15 l18 15" class="coilb %s"/>' % (cx, y + 28, c))
-    o.append('<circle cx="%d" cy="%d" r="28" class="fanc"/><path d="M%d %d l0 -24 M%d %d l20 12 M%d %d l-20 12" class="fanb"/>' % (x + 46, y + 64, x + 46, y + 64, x + 46, y + 64, x + 46, y + 64))
-    return ''.join(o)
-
-
-def pipes_svg():
-    o = ['<svg class="hxs hps p24" viewBox="0 20 1700 550" xmlns="http://www.w3.org/2000/svg">']
-    # ---- 2-pipe (left)
-    S2, R2 = 'M250 170 H800', 'M800 240 H250'
-    b2 = []
-    for x in (450, 690):
-        b2 += ['M%d 170 V330' % (x - 30), 'M%d 330 V240' % (x + 30)]
-    # ---- 4-pipe (right)
-    CS, CR, HS, HR = 'M1080 140 H1650', 'M1650 185 H1080', 'M1080 245 H1650', 'M1650 290 H1080'
-    c1 = ['M%d 140 V360' % 1255, 'M%d 360 V185' % 1290]   # room A: cooling coil
-    h2_ = ['M%d 245 V360' % 1525, 'M%d 360 V290' % 1560]   # room B: heating coil
-    for d in [S2, R2, CS, CR, HS, HR] + b2 + c1 + h2_ + ['M1495 245 V360', 'M1325 140 V360']:
-        o.append('<path d="%s" class="pq sm t-off"/>' % d)
-    o.append('<path d="M850 60 V560" class="sepl"/>')
-    o.append('<text x="420" y="58" class="hdl">%s</text><text x="1300" y="58" class="hdl">%s</text>' % (TS('2-трубна система', '2-pipe system'), TS('4-трубна система', '4-pipe system')))
-    o.append('<rect x="40" y="130" width="210" height="150" rx="18" class="srcb"/><text x="145" y="198" class="tt">%s</text><text x="145" y="230" class="tsm">%s</text>' % (TS('джерело', 'source'), TS('чилер або ТН', 'chiller or HP')))
-    o.append('<rect x="880" y="112" width="200" height="96" rx="16" class="srcb c"/><text x="980" y="168" class="tt">%s</text>' % TS('чилер', 'chiller'))
-    o.append('<rect x="880" y="222" width="200" height="96" rx="16" class="srcb h"/><text x="980" y="270" class="tt">%s</text><text x="980" y="298" class="tsm">%s</text>' % (TS('тепло', 'heat'), TS('ТН / котел', 'HP / boiler')))
-    for x in (450, 690):
-        o.append(fc_box(x, 330, ['']))
-    o.append(fc_box(1290, 360, ['c', 'h']))
-    o.append(fc_box(1530, 360, ['c', 'h']))
-    o.append('<text x="1290" y="530" class="tsm">%s</text><text x="1530" y="530" class="tsm">%s</text>' % (TS('кімната A: холод', 'room A: cooling'), TS('кімната B: тепло', 'room B: heating')))
-    o.append('<text x="570" y="500" class="tsm">%s</text>' % TS('усі кімнати в одному режимі', 'all rooms in one mode'))
-
-    def grp(cls, segs, pl, lab):
-        g = ['<g class="mm %s">' % cls]
-        for d, c in segs:
-            g.append('<path d="%s" class="pq sm %s"/><path d="%s" class="flw fsm"/>' % (d, c, d))
-        g.append(pl + lab + '</g>')
-        return ''.join(g)
-    m1 = [(S2, 't-cold'), (R2, 't-mid')] + [(d, 't-cold' if i % 2 == 0 else 't-mid') for i, d in enumerate(b2)]
-    m2 = [(S2, 't-hot'), (R2, 't-mid')] + [(d, 't-hot' if i % 2 == 0 else 't-mid') for i, d in enumerate(b2)]
-    m3 = [(CS, 't-cold'), (CR, 't-mid'), (HS, 't-hot'), (HR, 't-mid'), (c1[0], 't-cold'), (c1[1], 't-mid'), (h2_[0], 't-hot'), (h2_[1], 't-mid')]
-    o.append(grp('m1', m1, pill(525, 120, TS('літо: 7 / 12 °C', 'summer: 7 / 12 °C'), 't-cold', 300), ''))
-    o.append(grp('m2', m2, pill(525, 120, TS('зима: 45 / 40 °C', 'winter: 45 / 40 °C'), 't-hot', 300), ''))
-    o.append(grp('m3', m3, pill(1365, 110, TS('холод і тепло одночасно', 'cooling and heating at once'), 't-warn', 440), ''))
-    o.append('</svg>')
-    return ''.join(o)
-
-
 # ================================================================ 1 Title
 S('''
 <div class="title-grid">
@@ -248,8 +182,8 @@ S('%s%s<div class="agenda a">%s</div><div class="ag qa a" style="margin-top:22px
          'Figures come from the UA “Midea fan coils 2026” catalogue and translated Midea technical manuals (MKA/MKD cassettes, MKH floor-ceiling, MKG wall) and the MKT4 duct TM. Models are the current Romstal range.')))
 
 # ================================================================ 3 What is a fan coil
-S('''%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:20px;margin-top:18px">%s%s%s</div>''' % (
-    st('ty', ('принцип', 'principle')), h2('Фанкойл = теплообмінник + вентилятор на воді', 'A fan coil = a coil + a fan on water'), sys_svg(),
+S('''%s%s<div class="a">%s</div><div class="grid g3 a" style="gap:20px;margin-top:18px">%s%s%s</div>''' % (
+    st('ty', ('принцип', 'principle')), h2('Фанкойл = теплообмінник + вентилятор на воді', 'A fan coil = a coil + a fan on water'), schemes.fancoils(),
     card('Що це', 'What it is', [('Кінцевий прилад водяної системи: вода від чилера чи теплового насоса йде через теплообмінник, вентилятор продуває крізь нього повітря кімнати.', 'The terminal unit of a water system: water from a chiller or heat pump flows through the coil, the fan blows room air across it.')], 'sm2'),
     card('Чим відрізняється від VRF', 'How it differs from VRF', [('У будівлі лише вода: немає фреону в кімнатах і обмежень за довжиною фреонових трас. Зате потрібні насоси, балансування і буфер.', 'Only water inside the building: no refrigerant in rooms and no refrigerant piping limits. But pumps, balancing and a buffer are needed.')], 'sm2'),
     card('Де застосовують', 'Where it is used', [('Офіси, готелі, ТРЦ, лікарні, житлові комплекси з центральним чилером або тепловими насосами повітря–вода.', 'Offices, hotels, malls, hospitals, residential complexes with a central chiller or air-to-water heat pumps.')], 'sm2')), 'fill md9')
@@ -267,12 +201,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.62fr 1.38fr;gap:30px;a
     card('Плата і пульт', 'Board and controller', [('ІЧ або дротовий пульт, порт XYE на центральний контролер, Modbus — опція.', 'IR or wired controller, XYE port to a central controller, Modbus as an option.')], 'sm2')), 'fill')
 
 # ================================================================ 5 2-pipe vs 4-pipe animation
-steps5 = [('2 труби · літо', '2-pipe · summer', 'холодна вода 7 / 12 °C у всі фанкойли', 'chilled water 7 / 12 °C to every fan coil', 'cold'),
-          ('2 труби · зима', '2-pipe · winter', 'та сама мережа, гаряча вода (перемикання сезону)', 'same network, hot water (seasonal changeover)', 'hot'),
-          ('4 труби', '4-pipe', 'два ТО у фанкойлі: кожна кімната обирає холод чи тепло', 'two coils per unit: each room chooses cooling or heating', 'hot')]
-S('%s%s<div class="a card svgc">%s</div><div class="st13 a">%s</div>' % (
-    st('ty', ('системи', 'systems')), h2('2-трубна і 4-трубна система', '2-pipe and 4-pipe systems'), pipes_svg(),
-    ''.join('<div class="s%d"><em>%d</em><h3>%s</h3><span class="%s">%s</span></div>' % (i + 1, i + 1, T(a, b), c, T(u, e)) for i, (a, b, u, e, c) in enumerate(steps5))), 'tech tech4')
+TECH('fc24', ('Фанкойл · системи', 'Fan coil · systems'), ('2-трубна і 4-трубна система', '2-pipe and 4-pipe systems'))
 
 # ================================================================ 6 AC vs DC
 S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-items:start"><div>%s</div><div class="kp a">%s%s%s</div></div>''' % (
@@ -280,8 +209,8 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
     table(['', 'MKA-600RA · AC', 'MKA-V600F-CA · DC'], [
         [('Повітря, висока шв.', 'Air, high speed'), '1000 м³/год', '1020 м³/год'],
         [('Споживання двигуна', 'Motor power'), '125 Вт', '!40 Вт'],
-        [('Швидкостей', 'Speeds'), '4 (одна резервна)', ('!7 + 0–10 В (опція)', '!7 + 0–10 V (option)')],
-        [('Шум, висока шв.', 'Noise, high speed'), '45 дБ(А)', '!34,2 дБ(А)'],
+        [('Швидкостей', 'Speeds'), ('4 (одна резервна)', '4 (one spare)'), ('!7 + 0–10 В (опція)', '!7 + 0–10 V (option)')],
+        [('Шум, висока шв.', 'Noise, high speed'), ('45 дБ(А)', '45 dB(A)'), ('!34,2 дБ(А)', '!34.2 dB(A)')],
         [('Система', 'System'), ('2 труби, 2 ряди', '2-pipe, 2 rows'), ('4 труби, 3 ряди', '4-pipe, 3 rows')],
         [('Керування', 'Control'), ('ІЧ-пульт, XYE', 'IR controller, XYE'), ('пульти V8, XYE, Modbus', 'V8 controllers, XYE, Modbus')]], 'gl sm'),
     kpi(('у ~3 рази', '~3 times'), 'менше електрики на вентилятор при тій самій витраті повітря', 'less fan electricity at the same air flow'),
@@ -298,7 +227,7 @@ S('<div class="center">%s<h1 class="a" style="margin-top:46px">%s</h1><p class="
 
 # ================================================================ 8 Range overview
 def rc(k, h, name, kw, txt):
-    return '<div class="card lc"><div class="lci wbg">%s</div><h3>%s</h3><b class="lkw">%s</b><p>%s</p></div>' % (img(k, h), name, U(kw), T(*txt))
+    return '<div class="card lc"><div class="lci">%s</div><h3>%s</h3><b class="lkw">%s</b><p>%s</p></div>' % (img(k, h), name, U(kw), T(*txt))
 
 
 S('%s%s<div class="grid g3 a rgrid">%s%s%s%s%s%s</div>' % (
@@ -542,6 +471,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 13. Фанкойли Midea',
             foot=('Урок 13 · Фанкойли Midea', 'Lesson 13 · Midea fan coils'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson13.css', 'lesson14.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson13.css', 'lesson14.css'),
+            n=13,
+            pics=['fc-cas', 'fc-duct fc-wall', 'fc-floor', 'acc-valve', 'fc-cas'],
+            line=[('fc-cas', 170), ('fc-duct', 100), ('fc-floor', 190), ('fc-wall', 90)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'A750M', A750M, 'A600M', A600M, 'H750_45', H750_45, 'GW', round(GW, 3))

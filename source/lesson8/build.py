@@ -373,6 +373,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 14. Romstal Selector: підбір обладнання онлайн',
             foot=('Урок 14 · Romstal Selector', 'Lesson 14 · Romstal Selector'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson8.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson8.css'),
+            n=14,
+            pics=['v8wdc', 'hp', 'acc-foma', 'v8cas ac-split', 'vn-ecovent', '', '', 'v8wdc'],
+            line=[('hp', 190), ('v8easy', 220), ('v8cas', 120), ('vn-ecovent', 140), ('acc-vision-d1', 220)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))
