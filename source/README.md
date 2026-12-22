@@ -4,9 +4,18 @@
 Вхід: ім’я, компанія, email перед тестом (без пароля). Результати йдуть у Google Таблицю.
 
 ## Структура
-- `site/` — готовий сайт (його і викладаємо). `site.zip` — те саме архівом.
-- `src/` — джерела. `python3 src/build.py` перезбирає `site/`.
-- `apps-script/Code.gs` — скрипт для Google Таблиці.
+- Корінь репозиторію — готовий сайт (його публікує GitHub Pages і забирає спільна збірка romstal-web).
+- `source/src/` — джерела сторінок сайту (`index.html`, `lesson.html`, `test.html`, `cert.html`, `site.css`, `site.js`, `config.js`) і `lessons.json`. Правки вносимо і тут, і в корені.
+- `source/lessonN/` — джерела колод: `build.py` (слайди), власний `lessonN.css`, `img/`. Номери папок старі, відповідність урокам у `source/check.py`.
+- `source/common/` — спільне для всіх колод: `deck_lib.py` (розмітка, картки, сторінка), `deck.css`, `deck.js`, `lesson*.css`, шрифт, анімації Romstal Clima. Файл з такою ж назвою в папці уроку має перевагу.
+- `source/apps-script/Code.gs` — скрипт для Google Таблиці.
+
+### Зміна колоди
+1. Правимо `source/lessonN/build.py` (або стиль у `source/common/`).
+2. `python3 source/check.py --write` перезбирає колоди в `lessons/`, `python3 source/check.py` перевіряє, що все збігається.
+3. PDF уроку перезнімаємо `make_pdf.py`, якщо змінився вигляд слайдів.
+
+Уроки 0, 1 і 8 правимо прямо в `lessons/lessonN/deck.html`: повних джерел у репозиторії немає.
 
 ## 1. Google Таблиця для результатів (5 хв, один раз)
 1. Відкрийте https://sheets.new, назвіть таблицю «Академія Ромстал · результати».

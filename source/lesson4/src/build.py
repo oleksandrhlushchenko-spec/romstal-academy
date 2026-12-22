@@ -4,15 +4,12 @@
 з Drive (Quantum/Інструкції/Переклад): брошура R32+R410A, ЗБ MOUG-68…120 і 140…192 (техдані + сервісні), MHG-28…192.
 Стиль і навігація як в уроках 0–3 (deck.css + deck.js + lesson0.css + lesson3.css), додатки в lesson4.css.
 Анімації технологій: Romstal Clima (assets/anim-uk.js / anim-en.js), ключі inv, evi, rng, vs, espef, qp, qf."""
-import base64, math, os, re, sys
+import math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-A = os.path.join(HERE, 'assets')
+sys.path.insert(0, os.path.join(HERE, '../../common'))
+from deck_lib import b64, card, h2, LOGO, note, page, read, S, slides, T, tag, TS  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson4-quantum.html')
-
-
-def b64(path, mime):
-    return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
 
 
 _IMG = {}
@@ -25,10 +22,8 @@ def img(n):
 
 
 PH = {k: b64(os.path.join(HERE, 'photos', k + '.jpg'), 'image/jpeg') for k in ('q1', 'q2', 'q3', 'q4')}
-LOGO = b64('/mnt/project-files/brand/romstal-logo.png', 'image/png')
-FONT = open(os.path.join(A, 'font.css')).read()
-ANIM_UK = open(os.path.join(A, 'anim-uk.js')).read()
-ANIM_EN = open(os.path.join(A, 'anim-en.js')).read()
+ANIM_UK = read(HERE, 'anim-uk.js')
+ANIM_EN = read(HERE, 'anim-en.js')
 # Romstal Clima animations are written for V8: relabel the ones used here for Quantum
 for a, b in (("textContent='ЗБ V8'", "textContent='ЗБ Quantum'"), ("textContent='ЗБ EasyFit'", "textContent='ЗБ Quantum'"),
              ('Дані сервісної інструкції V8 PRO і каталогу 2026', 'Дані техданих Quantum 40–56 кВт'),
@@ -46,26 +41,6 @@ for a, b in (("textContent='V8 ODU'", "textContent='Quantum ODU'"), ("textConten
     ANIM_EN = ANIM_EN.replace(a, b)
 
 
-def T(uk, en):
-    return '<span class="l-uk">%s</span><span class="l-en">%s</span>' % (uk, en)
-
-
-def TS(uk, en):
-    return '<tspan class="l-uk">%s</tspan><tspan class="l-en">%s</tspan>' % (uk, en)
-
-
-def tag(uk, en, cls=''):
-    return '<div class="a"><span class="tag %s">%s</span></div>' % (cls, T(uk, en))
-
-
-def h2(uk, en):
-    return '<h2 class="a">%s</h2>' % T(uk, en)
-
-
-def note(uk, en):
-    return '<p class="note a">%s</p>' % T(uk, en)
-
-
 def en(x):
     """auto EN for numbers with units: decimal comma, units"""
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
@@ -81,11 +56,6 @@ def U(x):
 
 def cell(c):
     return T(*c) if isinstance(c, tuple) else U(c)
-
-
-def card(h_uk, h_en, items, cls=''):
-    li = ''.join('<li>%s</li>' % T(a, b) for a, b in items)
-    return '<div class="card %s"><h3>%s</h3><ul>%s</ul></div>' % (cls, T(h_uk, h_en), li)
 
 
 def table(head, rows, cls=''):
@@ -106,13 +76,6 @@ def badge(num, uk, en_):
 
 def kpi(val, uk, en_, cls=''):
     return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, U(val), T(uk, en_))
-
-
-slides = []
-
-
-def S(html, cls=''):
-    slides.append('<section class="slide %s">%s</section>' % (cls, html))
 
 
 SEC = {
@@ -484,22 +447,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
     T('Дякуємо!', 'Thank you!'), T('Техдані Quantum, таблиці комбінацій, CAD-моделі і підбір обладнання — у вашого менеджера Ромстал.',
                                   'Quantum technical data, combination tables, CAD models and equipment selection are available from your Romstal manager.'), LOGO), 'divider')
 
-CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson4.css'))
-JS = open(os.path.join(HERE, 'deck.js')).read().replace(
-    '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 4 · Midea Quantum</span><span class="l-en">Lesson 4 · Midea Quantum</span>')
-assert 'Урок 4' in JS and 'anim-' in JS
-html = '''<!DOCTYPE html>
-<html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 4. Midea Quantum: великі приміщення і промислові об’єкти</title>
-<style>%s</style><style>%s</style></head><body>
-<div id="stage">%s</div>
-<div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>
-<div id="nav"><button id="prev" type="button" aria-label="Back">&#9664;</button><input id="seek" type="range" min="1" value="1" aria-label="Slide"><span id="pg"></span><button id="next" type="button" aria-label="Next">&#9654;</button></div><div id="progress"></div><div id="counter"></div>
-<script>var LOGO="%s";</script>
-<script type="text/plain" id="anim-uk">%s</script>
-<script type="text/plain" id="anim-en">%s</script>
-<script>%s</script>
-</body></html>''' % (FONT, CSS, '\n'.join(slides), LOGO, ANIM_UK, ANIM_EN, JS)
+html = page(HERE, title='Урок 4. Midea Quantum: великі приміщення і промислові об’єкти',
+            foot=('Урок 4 · Midea Quantum', 'Lesson 4 · Midea Quantum'),
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson4.css'),
+            anim=(ANIM_UK, ANIM_EN))
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))

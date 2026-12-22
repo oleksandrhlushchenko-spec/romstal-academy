@@ -16,14 +16,30 @@ function sheet_() {
   return sh;
 }
 
+/** Текст для клітинки. Дані вводить учасник, тому рядок, схожий на формулу (= + - @), записуємо як текст. */
+function text_(v, n) {
+  var t = String(v == null ? '' : v).slice(0, n || 200);
+  return /^[=+\-@\t\r]/.test(t) ? "'" + t : t;
+}
+
+/** Той самий результат уже записано? Сайт надсилає повторно, якщо сторінку закрили до відповіді. */
+function seen_(sh, when, email, lesson) {
+  var last = sh.getLastRow(), n = Math.min(last - 1, 300);
+  if (n < 1) return false;
+  return sh.getRange(last - n + 1, 1, n, 5).getValues().some(function (r) {
+    return r[0] instanceof Date && Math.abs(r[0].getTime() - when.getTime()) < 1000 && String(r[3]) === email && String(r[4]) === String(lesson);
+  });
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var d = JSON.parse(e.postData.contents);
-    var s = function (v, n) { return String(v == null ? '' : v).slice(0, n || 200); };
-    sheet_().appendRow([
-      new Date(d.ts || Date.now()), s(d.name), s(d.company), s(d.email), Number(d.lesson) || '', s(d.lessonTitle),
+    var s = text_, sh = sheet_(), when = new Date(d.ts || Date.now());
+    if (seen_(sh, when, s(d.email), Number(d.lesson) || '')) return ContentService.createTextOutput('ok');
+    sh.appendRow([
+      when, s(d.name), s(d.company), s(d.email), Number(d.lesson) || '', s(d.lessonTitle),
       Number(d.score) || 0, Number(d.total) || 0, Number(d.percent) || 0, d.passed ? 'так' : 'ні',
       Number(d.attempt) || 1, Number(d.minutes) || '', "'" + s(d.answers, 100), s(d.lang, 5)
     ]);

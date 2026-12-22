@@ -36,7 +36,7 @@
 <script>
 (function(){
  var l=SITE.lesson(SITE.param('l')||1);if(!l||l.status!=='open'){location.href='index.html';return}
- document.title=l.title.uk+' · Академія Ромстал';
+ function title(){document.title=SITE.lang()==='en'?l.title.en+' · Romstal Academy':l.title.uk+' · Академія Ромстал'}title();
  document.getElementById('tag').innerHTML=SITE.t('Урок '+l.id+' · '+l.duration.uk,'Lesson '+l.id+' · '+l.duration.en);
  document.getElementById('ttl').innerHTML=SITE.t(l.title.uk,l.title.en);
  document.getElementById('topics').innerHTML=l.topics.map(function(t){return '<li>'+SITE.t(t.uk,t.en)+'</li>'}).join('');
@@ -53,12 +53,14 @@
  function sync(){var c=cur();seek.max=n;seek.value=c;cnt.textContent=c+' / '+n;pv.disabled=c<=1;nx.disabled=c>=n;localStorage.setItem(SITE.KP+'slidePos'+l.id,c)}
  function go(i){i=Math.max(1,Math.min(n,i));fr.contentWindow.location.hash='#'+i;setTimeout(sync,30)}
  fr.addEventListener('load',function(){
-  try{n=fr.contentDocument.querySelectorAll('.slide').length||n;fr.contentWindow.addEventListener('hashchange',sync)}catch(e){}
+  try{n=fr.contentDocument.querySelectorAll('.slide').length||n;var w=fr.contentWindow;w.addEventListener('hashchange',sync);
+   // клік, клавіші й повзунок усередині колоди міняють адресу без hashchange
+   ['click','keydown','input'].forEach(function(ev){w.addEventListener(ev,function(){setTimeout(sync,30)})})}catch(e){}
   sync()});
  pv.onclick=function(){go(cur()-1)};nx.onclick=function(){go(cur()+1)};
  seek.oninput=function(){cnt.textContent=seek.value+' / '+n};seek.onchange=function(){go(+seek.value)};
  addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
  document.getElementById('fs').onclick=function(){var p=fr.parentNode;(p.requestFullscreen||p.webkitRequestFullscreen).call(p);fr.focus()};
- document.addEventListener('langchange',function(){fr.contentWindow.location.reload()});
+ document.addEventListener('langchange',function(){title();fr.contentWindow.location.reload()});
 })();
 </script></body></html>

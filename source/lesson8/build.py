@@ -6,50 +6,26 @@
   • Репозиторій oleksandrhlushchenko-spec/hp-selector-app: README, docs/TZ.md, docs/ALGORITHMS.md (принципи, розділи, методики).
   • Відеоінструкції Romstal Selector на Google Диску (папка 1YKuHspvJl7MXuEPwhoxJpS1DINC6E0jg): кадри входу і звіту PDF.
 Alex: уся програма приблизно порівну, лише справжні скриншоти. Генератор і стиль з уроку 2, додатки в lesson8.css."""
-import base64, os, re, sys
+import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '../common'))
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag  # noqa: E402
 sys.path.insert(0, HERE)
 from prep import CROPS  # noqa: E402
+from PIL import Image  # noqa: E402
 
-A = os.path.join(HERE, 'assets')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson8-romstal-selector.html')
 URL = 'romstal-selector.pages.dev'
 
 
-def b64(path, mime):
-    return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
-
-
-LOGO = b64('/mnt/project-files/brand/romstal-logo.png', 'image/png')
-FONT = open(os.path.join(A, 'font.css')).read()
 IMG, SIZE = {}, {}
 for k, (f, box, hide) in CROPS.items():
     p = os.path.join(HERE, 'img', k + '.webp')
+    if not os.path.exists(p):  # 'search' і 'reg' у колоді не використовуються, файлів у репозиторії немає
+        continue
     IMG[k] = b64(p, 'image/webp')
-    from PIL import Image
     SIZE[k] = Image.open(p).size
-
-
-def T(uk, en):
-    return '<span class="l-uk">%s</span><span class="l-en">%s</span>' % (uk, en)
-
-
-def tag(uk, en, cls=''):
-    return '<div class="a"><span class="tag %s">%s</span></div>' % (cls, T(uk, en))
-
-
-def h2(uk, en):
-    return '<h2 class="a">%s</h2>' % T(uk, en)
-
-
-def note(uk, en):
-    return '<p class="note a">%s</p>' % T(uk, en)
-
-
-def card(h_uk, h_en, items, cls=''):
-    li = ''.join('<li>%s</li>' % T(a, b) for a, b in items)
-    return '<div class="card %s"><h3>%s</h3><ul>%s</ul></div>' % (cls, T(h_uk, h_en), li)
 
 
 def badge(num, uk, en_):
@@ -81,13 +57,6 @@ def pts(items, cls='', start=0.35):
     for i, (n, u, e) in enumerate(items):
         out += '<div class="pt %s" style="animation-delay:%.2fs"><em>%s</em><p>%s</p></div>' % ('' if n else 'n', start + i * 0.12, n or '•', T(u, e))
     return '<div class="pts %s">%s</div>' % (cls, out)
-
-
-slides = []
-
-
-def S(html, cls=''):
-    slides.append('<section class="slide %s">%s</section>' % (cls, html))
 
 
 SEC = {'in': ('Знайомство', 'Getting started'), 'hp': ('Тепловий насос', 'Heat pump'), 'ht': ('Системи опалення', 'Heating systems'),
@@ -402,22 +371,8 @@ S('<div class="center">%s<h1 class="a" style="margin-top:50px">%s</h1><p class="
 S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:30px">%s</p><div class="a" style="margin-top:34px"><span class="url">%s</span></div><div class="a" style="margin-top:50px"><span class="logo big"><img src="%s"></span></div></div>' % (
     T('Дякуємо!', 'Thank you!'), T('Доступ до Romstal Selector і допомога з підбором — у вашого менеджера Ромстал.', 'Access to Romstal Selector and selection support are available from your Romstal manager.'), URL, LOGO), 'divider')
 
-CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson8.css'))
-JS = open(os.path.join(HERE, 'deck.js')).read().replace(
-    '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 14 · Romstal Selector</span><span class="l-en">Lesson 14 · Romstal Selector</span>')
-assert 'Урок 14' in JS
-html = '''<!DOCTYPE html>
-<html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 14. Romstal Selector: підбір обладнання онлайн</title>
-<style>%s</style><style>%s</style></head><body>
-<div id="stage">%s</div>
-<div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>
-<div id="nav"><button id="prev" type="button" aria-label="Back">&#9664;</button><input id="seek" type="range" min="1" value="1" aria-label="Slide"><span id="pg"></span><button id="next" type="button" aria-label="Next">&#9654;</button></div><div id="progress"></div><div id="counter"></div>
-<script>var LOGO="%s";</script>
-<script type="text/plain" id="anim-uk"></script>
-<script type="text/plain" id="anim-en"></script>
-<script>%s</script>
-</body></html>''' % (FONT, CSS, '\n'.join(slides), LOGO, JS)
+html = page(HERE, title='Урок 14. Romstal Selector: підбір обладнання онлайн',
+            foot=('Урок 14 · Romstal Selector', 'Lesson 14 · Romstal Selector'),
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson8.css'))
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))

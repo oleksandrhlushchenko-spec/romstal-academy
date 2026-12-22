@@ -2,15 +2,13 @@
 """Урок 3 · Midea ATOM T: монтаж і пусконалагодження. Запуск: python3 build.py [out.html]
 Джерело: "UA Atom-T монтаж та пусконаладка.pptx" (Drive 1qN6aufjn5fqM7RSfCHnh3dmRFySHxrv3), картинки з нього в img/.
 Стиль і навігація — як в уроках 0–2 (deck.css + deck.js + lesson0.css), додатки — lesson3.css."""
-import base64, os, re, sys
+import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '../../common'))
+from deck_lib import b64, h2, LOGO, note, page, S, slides, T, tag, TS  # noqa: E402
 A = os.path.join(HERE, 'assets')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson3-atom-t-install.html')
-
-
-def b64(path, mime):
-    return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
 
 
 _IMG = {}
@@ -23,28 +21,6 @@ def img(n):
 
 
 ATOM = b64(os.path.join(A, 'atom.webp'), 'image/webp')
-LOGO = b64('/mnt/project-files/brand/romstal-logo.png', 'image/png')
-FONT = open(os.path.join(A, 'font.css')).read()
-
-
-def T(uk, en):
-    return '<span class="l-uk">%s</span><span class="l-en">%s</span>' % (uk, en)
-
-
-def TS(uk, en):
-    return '<tspan class="l-uk">%s</tspan><tspan class="l-en">%s</tspan>' % (uk, en)
-
-
-def tag(uk, en, cls=''):
-    return '<div class="a"><span class="tag %s">%s</span></div>' % (cls, T(uk, en))
-
-
-def h2(uk, en):
-    return '<h2 class="a">%s</h2>' % T(uk, en)
-
-
-def note(uk, en):
-    return '<p class="note a">%s</p>' % T(uk, en)
 
 
 def en(x):
@@ -61,11 +37,6 @@ def U(x):
 
 def cell(c):
     return T(*c) if isinstance(c, tuple) else U(c)
-
-
-def card(h_uk, h_en, items, cls=''):
-    li = ''.join('<li>%s</li>' % T(a, b) for a, b in items)
-    return '<div class="card %s"><h3>%s</h3><ul>%s</ul></div>' % (cls, T(h_uk, h_en), li)
 
 
 def ul(items, cls=''):
@@ -95,13 +66,6 @@ REFNET = '''<svg class="refnet" viewBox="0 0 520 300">
 <path d="M190 230 C240 230 255 262 330 262 H490" stroke="url(#cu)" stroke-width="16"/>
 </g>
 <g class="lb"><text x="30" y="80">%s</text><text x="30" y="290">%s</text></g></svg>''' % (TS('газ', 'gas'), TS('рідина', 'liquid'))
-
-
-slides = []
-
-
-def S(html, cls=''):
-    slides.append('<section class="slide %s">%s</section>' % (cls, html))
 
 
 SEC = {  # section tags
@@ -563,21 +527,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
     T('Дякуємо!', 'Thank you!'), T('Інструкції з монтажу, звіт про введення в експлуатацію і розрахунок у Selecta — у вашого менеджера Ромстал.',
                                   'Installation manuals, the commissioning report and Selecta calculations are available from your Romstal manager.'), LOGO), 'divider')
 
-CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css'))
-JS = open(os.path.join(HERE, 'deck.js')).read().replace(
-    '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 3 · ATOM T: монтаж і пусконалагодження</span><span class="l-en">Lesson 3 · ATOM T: installation and commissioning</span>')
-JS = JS.replace("var s=document.getElementById('anim-'+(lang==='en'?'en':'uk'));var sc=document.createElement('script');sc.text=s.textContent;document.body.appendChild(sc);", '')
-assert 'Урок 3' in JS and 'anim-' not in JS
-html = '''<!DOCTYPE html>
-<html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 3. Midea ATOM T: монтаж і пусконалагодження</title>
-<style>%s</style><style>%s</style></head><body>
-<div id="stage">%s</div>
-<div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>
-<div id="nav"><button id="prev" type="button" aria-label="Back">&#9664;</button><input id="seek" type="range" min="1" value="1" aria-label="Slide"><span id="pg"></span><button id="next" type="button" aria-label="Next">&#9654;</button></div><div id="progress"></div><div id="counter"></div>
-<script>var LOGO="%s";</script>
-<script>%s</script>
-</body></html>''' % (FONT, CSS, '\n'.join(slides), LOGO, JS)
+html = page(HERE, title='Урок 3. Midea ATOM T: монтаж і пусконалагодження',
+            foot=('Урок 3 · ATOM T: монтаж і пусконалагодження', 'Lesson 3 · ATOM T: installation and commissioning'),
+            css=('deck.css', 'lesson0.css', 'lesson3.css'),
+            anim=None)
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))

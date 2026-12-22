@@ -8,29 +8,16 @@
   • Product Brochure Midea VRF V9 R32, 2026-09 V3 (Drive 1BSU9VDmSi6brLDe9WzvM71cYxNSaWaGB): рисунки конструкції, лінійка, пульти.
   • Каталог Romstal VRF V8 2026 (/mnt/project-files/…print (1).pdf): дані V8 PRO для порівняння.
 Рисунки: crop_figures.py -> img/doc_*.webp, img/odu.webp. Генератор і стиль з уроку 11, додатки в lesson12.css."""
-import base64, os, re, sys
+import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-A = os.path.join(HERE, 'assets')
+sys.path.insert(0, os.path.join(HERE, '../common'))
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson12-midea-v9.html')
 
 
-def b64(path, mime):
-    return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
-
-
-LOGO = b64('/mnt/project-files/brand/romstal-logo.png', 'image/png')
-FONT = open(os.path.join(A, 'font.css')).read()
 PH = {k: b64(os.path.join(HERE, 'photos', k + '.jpg'), 'image/jpeg') for k in ('p1', 'p2', 'q3')}
 IMG = {os.path.splitext(f)[0]: b64(os.path.join(HERE, 'img', f), 'image/webp') for f in os.listdir(os.path.join(HERE, 'img')) if f.endswith('.webp')}
-
-
-def T(uk, en):
-    return '<span class="l-uk">%s</span><span class="l-en">%s</span>' % (uk, en)
-
-
-def TS(uk, en):
-    return '<tspan class="l-uk">%s</tspan><tspan class="l-en">%s</tspan>' % (uk, en)
 
 
 def DOC(k, uk, en_, mh=600, extra=''):
@@ -40,18 +27,6 @@ def DOC(k, uk, en_, mh=600, extra=''):
         im = '<img class="l-uk" src="%s" %s><img class="l-en" src="%s" %s>' % (IMG['uk_' + k], st, IMG[k], st)
     else: im = '<img src="%s" %s>' % (IMG[k], st)
     return '<div class="docimg a" %s>%s<span>%s</span></div>' % (extra, im, T(uk, en_))
-
-
-def tag(uk, en, cls=''):
-    return '<div class="a"><span class="tag %s">%s</span></div>' % (cls, T(uk, en))
-
-
-def h2(uk, en):
-    return '<h2 class="a">%s</h2>' % T(uk, en)
-
-
-def note(uk, en):
-    return '<p class="note a">%s</p>' % T(uk, en)
 
 
 def en(x):
@@ -84,11 +59,6 @@ def table(head, rows, cls=''):
     return '<table class="a %s"><tr>%s</tr>%s</table>' % (cls, h, body)
 
 
-def card(h_uk, h_en, items, cls=''):
-    li = ''.join('<li>%s</li>' % T(a, b) for a, b in items)
-    return '<div class="card %s"><h3>%s</h3><ul>%s</ul></div>' % (cls, T(h_uk, h_en), li)
-
-
 def badge(num, uk, en_):
     return '<div class="bdg"><b>%s</b><small>%s</small></div>' % (U(num), T(uk, en_))
 
@@ -97,21 +67,8 @@ def kpi(val, uk, en_, cls=''):
     return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, T(*val) if isinstance(val, tuple) else U(val), T(uk, en_))
 
 
-def warn(uk, en_):
-    return '<div class="warn a"><b>!</b><p>%s</p></div>' % T(uk, en_)
-
-
 def fmt(v, d=1):
     return ('%.*f' % (d, v)).replace('.', ',')
-
-
-slides = []
-
-
-def S(html, cls=''):
-    slides.append('<section class="slide %s">%s</section>' % (cls, html))
-
-
 
 
 SEC = {
@@ -605,22 +562,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
     T('Дякуємо!', 'Thank you!'), T('Technical Manual і Service Manual V9, BIM і CAD-моделі — у техвідділі і у вашого менеджера Ромстал.',
                                   'V9 Technical and Service Manuals, BIM and CAD models are available from the technical department and your Romstal manager.'), LOGO), 'divider')
 
-CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson12.css'))
-JS = open(os.path.join(HERE, 'deck.js')).read().replace(
-    '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 5 · Midea V9 VRF</span><span class="l-en">Lesson 5 · Midea V9 VRF</span>')
-assert 'Урок 5' in JS
-html = '''<!DOCTYPE html>
-<html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 5. Midea V9 VRF на R32</title>
-<style>%s</style><style>%s</style></head><body>
-<div id="stage">%s</div>
-<div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>
-<div id="nav"><button id="prev" type="button" aria-label="Back">&#9664;</button><input id="seek" type="range" min="1" value="1" aria-label="Slide"><span id="pg"></span><button id="next" type="button" aria-label="Next">&#9654;</button></div><div id="progress"></div><div id="counter"></div>
-<script>var LOGO="%s";</script>
-<script type="text/plain" id="anim-uk"></script>
-<script type="text/plain" id="anim-en"></script>
-<script>%s</script>
-</body></html>''' % (FONT, CSS, '\n'.join(slides), LOGO, JS)
+html = page(HERE, title='Урок 5. Midea V9 VRF на R32',
+            foot=('Урок 5 · Midea V9 VRF', 'Lesson 5 · Midea V9 VRF'),
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson12.css'))
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'R1', round(R1, 2), 'Radd', round(RADD, 2), 'Rt', round(RT, 2), 'Mmax15', round(MM15, 2), 'Afull', round(AFULL, 1), 'gain', [round(g) for g in GAIN])

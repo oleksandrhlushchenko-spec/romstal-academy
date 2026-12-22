@@ -8,46 +8,21 @@
   • Каталог Midea VRF EU, розділ 04 (UA, Drive 1aftGO7CyIwSPgAXdKUlUW1a6fSHEbzvQ, с. 175–180): EER до 7,8 при одночасній роботі (8 HP),
     гаряча вода 25–80 °C, безперервне опалення під час відтайки, незалежне керування ТО і компресором, MS01: кульовий клапан 3200 кроків, сухий контакт витоку.
 Схеми режимів 3-трубної системи — власні анімовані SVG (у мануалі їх немає). Генератор і стиль з уроку 2."""
-import base64, os, re, sys
+import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-A = os.path.join(HERE, 'assets')
+sys.path.insert(0, os.path.join(HERE, '../common'))
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson10-v6r-heat-recovery.html')
 
 
-def b64(path, mime):
-    return 'data:%s;base64,%s' % (mime, base64.b64encode(open(path, 'rb').read()).decode())
-
-
-LOGO = b64('/mnt/project-files/brand/romstal-logo.png', 'image/png')
-FONT = open(os.path.join(A, 'font.css')).read()
 IMG = {k: b64(os.path.join(HERE, 'img', k + '.webp'), 'image/webp') for k in
-       ('odu1', 'odu2', 'odu3', 'ht', 'ms01', 'ms04', 'ms12', 'doc_lim', 'doc_ms01', 'doc_ms12', 'doc_merge', 'doc_ex', 'doc_leak', 'doc_oplim')}
+       ('odu1', 'odu2', 'ht', 'ms01', 'ms04', 'ms12', 'doc_lim', 'doc_ms01', 'doc_ms12', 'doc_merge', 'doc_ex', 'doc_leak', 'doc_oplim')}
 
 
 def DOC(k, uk, en_, mh=600, extra=''):
     """a figure cut from the Midea documentation (img/doc_*.webp), with a short source line"""
     return '<div class="docimg a" %s><img src="%s" style="max-height:%dpx"><span>%s</span></div>' % (extra, IMG[k], mh, T(uk, en_))
-
-
-def T(uk, en):
-    return '<span class="l-uk">%s</span><span class="l-en">%s</span>' % (uk, en)
-
-
-def TS(uk, en):
-    return '<tspan class="l-uk">%s</tspan><tspan class="l-en">%s</tspan>' % (uk, en)
-
-
-def tag(uk, en, cls=''):
-    return '<div class="a"><span class="tag %s">%s</span></div>' % (cls, T(uk, en))
-
-
-def h2(uk, en):
-    return '<h2 class="a">%s</h2>' % T(uk, en)
-
-
-def note(uk, en):
-    return '<p class="note a">%s</p>' % T(uk, en)
 
 
 def en(x):
@@ -80,11 +55,6 @@ def table(head, rows, cls=''):
     return '<table class="a %s"><tr>%s</tr>%s</table>' % (cls, h, body)
 
 
-def card(h_uk, h_en, items, cls=''):
-    li = ''.join('<li>%s</li>' % T(a, b) for a, b in items)
-    return '<div class="card %s"><h3>%s</h3><ul>%s</ul></div>' % (cls, T(h_uk, h_en), li)
-
-
 def badge(num, uk, en_):
     return '<div class="bdg"><b>%s</b><small>%s</small></div>' % (U(num), T(uk, en_))
 
@@ -93,19 +63,8 @@ def kpi(val, uk, en_, cls=''):
     return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, U(val), T(uk, en_))
 
 
-def warn(uk, en_):
-    return '<div class="warn a"><b>!</b><p>%s</p></div>' % T(uk, en_)
-
-
 def fmt(v, d=2):
     return ('%.*f' % (d, v)).replace('.', ',')
-
-
-slides = []
-
-
-def S(html, cls=''):
-    slides.append('<section class="slide %s">%s</section>' % (cls, html))
 
 
 def st(k, extra=None):
@@ -113,7 +72,6 @@ def st(k, extra=None):
     if extra:
         u, e = u + ' · ' + extra[0], e + ' · ' + extra[1]
     return tag(u, e)
-
 
 
 SEC = {
@@ -614,22 +572,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
     T('Дякуємо!', 'Thank you!'), T('Техдані Midea V6R і допомога з підбором — у вашого менеджера Ромстал.',
                                   'Midea V6R tech data and selection support are available from your Romstal manager.'), LOGO), 'divider')
 
-CSS = ''.join(open(os.path.join(HERE, f)).read() for f in ('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson10.css'))
-JS = open(os.path.join(HERE, 'deck.js')).read().replace(
-    '<span class="l-uk">Урок 0 · Що таке VRF-система</span><span class="l-en">Lesson 0 · What is a VRF system</span>',
-    '<span class="l-uk">Урок 6 · Midea V6R: VRF з рекуперацією теплоти</span><span class="l-en">Lesson 6 · Midea V6R: heat recovery VRF</span>')
-assert 'Урок 6' in JS
-html = '''<!DOCTYPE html>
-<html lang="uk" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Урок 6. Midea V6R: VRF з рекуперацією теплоти</title>
-<style>%s</style><style>%s</style></head><body>
-<div id="stage">%s</div>
-<div id="ui"><button id="lang" type="button" title="UA / EN"><span class="l-uk">UA · <b>EN</b></span><span class="l-en"><b>UA</b> · EN</span></button></div>
-<div id="nav"><button id="prev" type="button" aria-label="Back">&#9664;</button><input id="seek" type="range" min="1" value="1" aria-label="Slide"><span id="pg"></span><button id="next" type="button" aria-label="Next">&#9654;</button></div><div id="progress"></div><div id="counter"></div>
-<script>var LOGO="%s";</script>
-<script type="text/plain" id="anim-uk"></script>
-<script type="text/plain" id="anim-en"></script>
-<script>%s</script>
-</body></html>''' % (FONT, CSS, '\n'.join(slides), LOGO, JS)
+html = page(HERE, title='Урок 6. Midea V6R: VRF з рекуперацією теплоти',
+            foot=('Урок 6 · Midea V6R: VRF з рекуперацією теплоти', 'Lesson 6 · Midea V6R: heat recovery VRF'),
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson10.css'))
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html))
