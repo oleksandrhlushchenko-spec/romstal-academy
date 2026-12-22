@@ -12,7 +12,7 @@ import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS, warn  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson12-midea-v9.html')
 
 
@@ -30,6 +30,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м³', ' m³'), (' м', ' m'), (' кг', ' kg'),
                  (' МПа', ' MPa'), (' Па', ' Pa'), (' м²', ' m²'), (' Вт', ' W'), (' год', ' h'), ('до ', 'to '), ('від ', 'from '), (' В', ' V'), (' А', ' A'), (' см³', ' cm³')):
@@ -145,37 +147,6 @@ assert abs(MM15 - 6.22) < 0.01 and abs(AFULL - 92.5) < 0.5
 
 
 # ================================================================ SVG: SV box leak cut-off (animated)
-def sv_svg():
-    o = []
-    # outdoor unit
-    o.append('<rect x="40" y="150" width="190" height="250" rx="16" class="odu9"/>' + ''.join('<path d="M62 %d H208" class="odul"/>' % y for y in range(190, 380, 26)))
-    o.append('<text x="135" y="438" class="ut">%s</text>' % TS('Зовнішній блок V9', 'V9 outdoor unit'))
-    # main pipes to SV box
-    o.append('<path d="M230 250 H600" class="pq t-hot"/><path d="M230 300 H600" class="pq t-cold"/>')
-    o.append('<path d="M230 250 H600" class="flw"/><path d="M600 300 H230" class="flw"/>')
-    o.append('<text x="415" y="225" class="tsm">%s</text><text x="415" y="345" class="tsm">%s</text>' % (TS('газ', 'gas'), TS('рідина', 'liquid')))
-    # SV box
-    o.append('<rect x="600" y="140" width="230" height="270" rx="14" class="svb"/>')
-    o.append('<text x="715" y="125" class="ut">SV box N8SV-04A</text>')
-    ys = [175, 245, 315, 385]
-    for i, y in enumerate(ys):
-        lk = ' lkp' if i == 2 else ''
-        o.append('<g class="port%s"><path d="M830 %d H1250" class="pq t-mid thin2"/><path d="M830 %d H1250" class="flw fsm"/>'
-                 '<g class="vlv"><path d="M790 %d l-22 -16 v32 z M790 %d l22 -16 v32 z"/></g></g>' % (lk, y, y, y, y))
-        o.append('<text x="700" y="%d" class="tsm pl">%s %d</text>' % (y + 7, TS('порт', 'port'), i + 1))
-    # indoor units
-    for i, y in enumerate(ys):
-        o.append('<rect x="1250" y="%d" width="140" height="46" rx="10" class="idu9"/>' % (y - 23))
-        o.append('<text x="1320" y="%d" class="tsm dk">%s</text>' % (y + 7, TS('ВБ %d' % (i + 1), 'IDU %d' % (i + 1))))
-    # leak at IDU 3 + sensor (to the right of IDU 3, clear of IDU 4)
-    y = ys[2]
-    o.append('<g class="lk"><circle cx="1428" cy="%d" r="18" class="puff"/><circle cx="1458" cy="%d" r="12" class="puff p2"/><text x="1530" y="%d" class="lkt">%s</text></g>' % (y - 30, y - 50, y - 36, TS('витік!', 'leak!')))
-    o.append('<g class="sns"><rect x="1410" y="%d" width="66" height="36" rx="8"/><text x="1443" y="%d">%s</text></g>' % (y + 2, y + 26, TS('датчик', 'sensor')))
-    o.append('<path d="M1500 %d C1560 %d 1560 470 1250 470 H800 V%d" class="sig"/>' % (y + 20, y + 20, ys[3] + 30))
-    o.append('<g class="lk"><text x="1040" y="500" class="lkt2">%s</text></g>' % TS('сигнал → клапани порту 3 закриваються', 'signal → port 3 valves close'))
-    return '<svg class="svs" viewBox="20 90 1580 430">%s</svg>' % ''.join(o)
-
-
 # ================================================================ SVG: SEER bars V9 vs V8 PRO at equal capacity
 def seer_svg():
     o = []
@@ -362,11 +333,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.85fr 1.15fr;gap:40px;a
          'TM, “About the Refrigerant”. Section 2.2.2 gives 78.92 kg, the charge table and flowchart give 79.82 kg; keep a margin from both in the design.')), 'fill')
 
 # ================================================================ 14 Protection chain (animated)
-S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:16px">%s%s%s</div>' % (
-    st('r32', ('відсічення', 'cut-off')), h2('Як спрацьовує захист від витоку', 'How the leak protection works'), sv_svg(),
-    card('1. Датчик', '1. Sensor', [('Датчик R32 у внутрішньому блоці або в приміщенні, на висоті 1,5 м від підлоги. Внутрішні блоки не нижче 1,8 м.', 'An R32 sensor in the indoor unit or room, 1.5 m above the floor. Indoor units no lower than 1.8 m.')], 'sm2'),
-    card('2. Сигнал', '2. Signal', [('ВБ або SV box передає сигнал витоку на ЗБ: код A11, вентилятор ВБ працює, щоб розвіяти фреон.', 'The IDU or SV box reports the leak to the ODU: code A11, the IDU fan runs to disperse refrigerant.')], 'sm2'),
-    card('3. Відсічення', '3. Cut-off', [('Закриваються клапани SV box. За замовчуванням — усі порти і зупинка системи; варіант «один до одного» — лише порт аварійного ВБ (меню N33).', 'SV box valves close. By default all ports and the system stops; the one-to-one option closes only the faulty IDU port (menu N33).')], 'sm2')), 'fill md9')
+TECH('sv', ('R32 і безпека · відсічення', 'R32 and safety · cut-off'), ('Як спрацьовує захист від витоку', 'How the leak protection works'), lg=True)
 
 # ================================================================ 15 SV box range
 rows = [[m, str(p), str(ip), str(ib), c1, cb, d, fmt(kg)] for m, p, ip, ib, c1, cb, d, kg in SVB]
@@ -471,7 +438,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
 rows = [[('Ø' + d, 'Ø' + d.replace(',', '.')), ('%.3f' % k).replace('.', ','), str(l), ('+' + f2(k * l), '+%.2f' % (k * l))] for d, k, l in EXL]
 S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:36px;align-items:start"><div>%s%s</div><div class="kp a">%s%s%s%s</div></div>''' % (
     st('des', ('дозаправка', 'additional charge')), h2('Дозаправка R32: труби, SV box, контроль ліміту', 'R32 additional charge: pipes, SV boxes, limit check'),
-    '<div class="formula a sm">R = R1 (труби) + R2 (ЗБ = 0) + R3 (0,5 кг × SV box)</div>',
+    '<div class="formula a sm">%s</div>' % T('R = R1 (труби) + R2 (ЗБ = 0) + R3 (0,5 кг × SV box)', 'R = R1 (pipes) + R2 (ODU = 0) + R3 (0.5 kg × SV box)'),
     table([('Рідина', 'Liquid'), ('кг/м', 'kg/m'), ('м (приклад)', 'm (example)'), ('кг', 'kg')], rows + [[('Разом R1', 'Total R1'), '', '', ('+' + f2(R1), '+%.2f' % R1)]], 'gl c'),
     kpi('%s кг' % f2(R3), '%d SV box × 0,5 кг' % NSV, '%d SV boxes × 0.5 kg' % NSV),
     kpi('%s кг' % f2(RADD), 'дозаправка; максимум для 32 HP — 62,82 кг', 'additional charge; the 32 HP maximum is 62.82 kg'),
@@ -564,6 +531,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 5. Midea V9 VRF на R32',
             foot=('Урок 5 · Midea V9 VRF', 'Lesson 5 · Midea V9 VRF'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson12.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson12.css'),
+            n=5,
+            pics=['v9', 'v9 v8pro', 'v9', 'v9', 'v8ref', 'v8wdc', 'v9'],
+            line=[('v9', 290), ('v8cas', 120), ('v8duct', 70), ('v8wall', 80), ('v8wdc', 120)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'R1', round(R1, 2), 'Radd', round(RADD, 2), 'Rt', round(RT, 2), 'Mmax15', round(MM15, 2), 'Afull', round(AFULL, 1), 'gain', [round(g) for g in GAIN])

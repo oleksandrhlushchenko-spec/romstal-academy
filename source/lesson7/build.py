@@ -28,6 +28,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³', ' m³'), (' м²', ' m²'), (' м', ' m'), (' кг/м', ' kg/m'), (' кг', ' kg'),
                  (' л/год', ' L/h'), (' Па', ' Pa'), (' год', ' h'), ('до ', 'to '), ('від ', 'from ')):
@@ -553,6 +555,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 2. Підбір і проєктування VRF Midea V8 (EasyFit і V8 PRO)',
             foot=('Урок 2 · Підбір і проєктування VRF Midea V8', 'Lesson 2 · Selecting and designing Midea V8 VRF'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css'),
+            n=2,
+            pics=['v8pro', 'v8cas v8duct', 'v8easy', 'v8ref', 'v8pro', 'v8easy', 'v8wdc'],
+            line=[('v8easy', 230), ('v8pro', 260), ('v8cas', 110), ('v8duct', 70), ('v8wall', 80)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'B', round(B, 2), 'C', round(C, 2), 'R', round(RTOT, 2), 'Vmin', round(VMIN, 1))

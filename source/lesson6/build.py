@@ -8,21 +8,22 @@
   • EVI у Mars 35 підтвердив Alex (2026-12-14).
 Графіки: таблиці теплопродуктивності EN 14511 з техданих (Mars 35: стовпець «Максимум»; Mars Large: «навантаження 100 %»), див. curves в коді.
 Генератор і стиль з уроку 9 (deck.css + deck.js + lesson0.css + lesson3.css + lesson5.css), додатки в lesson6.css.
-Анімації Romstal Clima (assets/anim-*.js): evihp, rp, wt85, hr43.
+Анімації — TECH(...) зі спільного tech.py.
 Фото: img/large.webp (Mars 50/70, з уроку 8) і img/m35.webp (Mars 35, якщо є; інакше SVG-ілюстрація)."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, read, S, slides, T, tag, TS  # noqa: E402
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS  # noqa: E402
+import look, tech  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson6-ecoheat-mars.html')
 
 
-ANIM_UK = read(HERE, 'anim-uk.js')
-ANIM_EN = read(HERE, 'anim-en.js')
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м²', ' m²'), (' м', ' m'), (' кг', ' kg'),
                  (' л', ' L'), (' бар', ' bar'), (' дБА', ' dBA'), (' В', ' V'), (' Гц', ' Hz'), ('до ', 'to '), (' ф', ' ph')):
@@ -49,7 +50,7 @@ def badge(num, uk, en_):
 
 
 def kpi(val, uk, en_, cls=''):
-    return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, U(val), T(uk, en_))
+    return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, T(*val) if isinstance(val, tuple) else U(val), T(uk, en_))
 
 
 # ---------------------------------------------------------------- product pictures
@@ -86,10 +87,6 @@ def st(k, extra=None):
     if extra:
         u, e = u + ' · ' + extra[0], e + ' · ' + extra[1]
     return tag(u, e)
-
-
-def anim(sec, extra, k, u, e):
-    S('%s%s<div class="ascheme a" data-anim-inline="%s"></div>' % (st(sec, extra), h2(u, e), k), 'tech')
 
 
 # ---------------------------------------------------------------- heating capacity from the tech data tables (EN 14511)
@@ -204,7 +201,8 @@ S('%s%s<div class="split" style="grid-template-columns:1.15fr .85fr;gap:36px;ali
          'Source: Midea R290 Mars MHC-V26…40WD2RN7 tech data (UA), EN 14511. From A7W35 to A7W65 the unit holds 35 kW, only the COP changes.')), 'fill')
 
 # ================================================================ 7 EVI animation
-anim('m35', ('EVI', 'EVI'), 'evihp', 'Впорскування пари: потужність у мороз', 'Vapour injection: capacity in frost')
+TECH('evi', (SEC['m35'][0] + ' · EVI', SEC['m35'][1] + ' · EVI'), ('Впорскування пари: потужність у мороз', 'Vapour injection: capacity in frost'), odu='mars35', name=('Mars 35 кВт', 'Mars 35 kW'), heat=('тепло у воду опалення', 'heat into heating water'), into=('для опалення', 'for heating'),
+     low=('до −25 °C', 'down to −25 °C'), out=('опалення надворі', 'heating, outdoors'))
 
 # ================================================================ 8 Mars Large overview
 S('''%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:44px;align-items:center">
@@ -213,7 +211,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:44px;a
     st('ml'), h2('Mars Large 50 / 70 кВт: два контури в одному блоці', 'Mars Large 50 / 70 kW: two circuits in one unit'),
     prod('large', 560, 'Mars Large 50 / 70 кВт', 'Mars Large 50 / 70 kW'),
     kpi('2 × 2', 'два спіральні компресори і два контури R290 по 2,8 кг: резерв потужності', 'two scroll compressors and two R290 circuits of 2.8 kg: capacity backup'),
-    kpi('14–130 об/с', 'інверторні компресори; два DC-вентилятори, 28 670 м³/год', 'inverter compressors; two DC fans, 28,670 m³/h'),
+    kpi(('14–130 об/с', '14–130 rps'), 'інверторні компресори; два DC-вентилятори, 28 670 м³/год', 'inverter compressors; two DC fans, 28,670 m³/h'),
     kpi('+85 °C', 'опалення 25–85 °C, бак ГВП 20–80 °C, холод −5…+25 °C', 'heating 25–85 °C, DHW tank 20–80 °C, cooling −5…+25 °C'),
     kpi('A+++', 'SCOP 4,70 (50) і 4,50 (70) при 35 °C; 3,90 / 3,76 при 55 °C', 'SCOP 4.70 (50) and 4.50 (70) at 35 °C; 3.90 / 3.76 at 55 °C'),
     note('2000 × 960 × 1880 мм (Ш × Г × В), 560 кг, площа 1,92 м². Чотири бічні панелі знімаються для сервісу, ПЗ оновлюється через USB.',
@@ -248,9 +246,14 @@ S('''%s%s<div class="grid g2 a" style="gap:24px">%s%s%s%s</div>''' % (
                                                                     ('Заправка 3,2 × 2 кг, маса 630 кг. Наявність уточнюйте у менеджера Ромстал.', 'Charge 3.2 × 2 kg, weight 630 kg. Check availability with your Romstal manager.')], 'sm2')), 'fill')
 
 # ================================================================ 11–13 animations
-anim('ml', ('холодоагент', 'refrigerant'), 'rp', 'R290: природний холодоагент', 'R290: a natural refrigerant')
-anim('ml', ('до +85 °C', 'up to +85 °C'), 'wt85', 'Вода до +85 °C: модернізація котелень', 'Water up to +85 °C: boiler-room retrofit')
-anim('ml', ('робочий діапазон', 'operating range'), 'hr43', 'Робочий діапазон −25…+43 °C', 'Operating range −25…+43 °C')
+TECH('gwp', (SEC['ml'][0] + ' · холодоагент', SEC['ml'][1] + ' · refrigerant'), ('R290: природний холодоагент', 'R290: a natural refrigerant'))
+TECH('water', (SEC['ml'][0] + ' · до +85 °C', SEC['ml'][1] + ' · up to +85 °C'), ('Вода до +85 °C: модернізація котелень', 'Water up to +85 °C: boiler-room retrofit'), mx=85, odu='mars70')
+TECH('rng', (SEC['ml'][0] + ' · робочий діапазон', SEC['ml'][1] + ' · operating range'), ('Робочий діапазон −25…+43 °C', 'Operating range −25…+43 °C'),
+     modes=[(tech.OPAL, -25, 43), (tech.DHW, -25, 43)], both=(-25, 43, ('опалення і гаряча вода', 'heating and hot water')), ticks=(-25, 0, 43),
+     cards=[(('Мороз', 'Frost'), ('Опалення до −25 °C', 'Heating down to −25 °C'), '−25 °C', tech.B, ('мінімум в опаленні та ГВП', 'minimum in heating and DHW')),
+            (('Міжсезоння', 'Mid-season'), ('Опалення і гаряча вода', 'Heating and hot water'), '−25…+43 °C', tech.O, ''),
+            (('Спека', 'Heat'), ('Гаряча вода до +43 °C', 'Hot water up to +43 °C'), '+43 °C', tech.R, ('максимум в опаленні та ГВП', 'maximum for heating and DHW'))],
+     src=('Дані каталогу EcoHeat 2026, R290 Mars Large 50 і 70 кВт', 'EcoHeat 2026 catalogue data, R290 Mars Large 50 and 70 kW'), im='house2', odu='mars70', name=('Mars Large', 'Mars Large'))
 
 # ================================================================ 14 Capacity in frost (chart, tech data)
 X0, X1, Y0, Y1 = 90, 860, 470, 40
@@ -446,7 +449,7 @@ S('%s%s%s<div class="grid g2 a" style="gap:22px;margin-top:24px">%s%s</div>' % (
                                               ('Фільтр на вході, зворотний клапан на вході води в бак ГВП.', 'A strainer on the inlet, a check valve on the DHW tank water inlet.')], 'sm2')), 'fill hy')
 
 # ================================================================ 21 Cascade of Mars Large
-units = ''.join('<div class="cu%s" style="animation-delay:%.2fs"><b>%s</b><span>%s</span></div>' % (' m' if i == 0 else '', 0.2 + i * 0.08, '%d#' % i, '70 ' + T('кВт', 'kW')) for i in range(8))
+units = ''.join('<div class="cu ph%s" style="animation-delay:%.2fs">%s<b>%d#</b><span>70 %s</span></div>' % (' m' if i == 0 else '', 0.2 + i * 0.08, look.P('mars70', 'height:118px'), i, T('кВт', 'kW')) for i in range(8))
 S('''%s%s<div class="split" style="grid-template-columns:1.1fr .9fr;gap:40px;align-items:start">
 <div><div class="cas a">%s</div><div class="grid g3 a" style="gap:18px;margin-top:26px">%s%s%s</div></div>
 <div class="grid a" style="gap:20px">%s%s</div></div>''' % (
@@ -464,7 +467,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1.1fr .9fr;gap:40px;ali
 <div>%s%s</div>
 <div class="grid a" style="gap:20px">%s%s</div></div>''' % (
     st('el'), h2('Живлення, кабелі і керування', 'Power supply, cables and controls'),
-    table([('Модель', 'Model'), 'MCA, А', 'TOCA, А', 'MFA, А', ('Кабель, мм²', 'Cable, mm²')],
+    table([('Модель', 'Model'), 'MCA, A', 'TOCA, A', 'MFA, A', ('Кабель, мм²', 'Cable, mm²')],
           [['Mars 35', '32', '35', '40', '—'], ['Mars Large 50', '60', '70', '80', '10–25'], ['Mars Large 70', '64', '70', '80', '25–35']], 'gl c'),
     note('Усі моделі 380–415 В / 3N / 50 Гц. MCA визначає переріз кабелю, MFA — автомат. Перекіс фаз не більше 2 %, лінія живлення Mars Large коротша за 20 м, захисний провідник не менше 10 мм².',
          'All models 380–415 V / 3N / 50 Hz. MCA sets the cable size, MFA the breaker. Phase imbalance under 2 %, Mars Large supply line under 20 m, protective conductor at least 10 mm².'),
@@ -508,6 +511,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 html = page(HERE, title='Урок 10. Romstal EcoHeat 500 Mars: комерційні теплові насоси R290 35–70 кВт',
             foot=('Урок 10 · Romstal EcoHeat 500 Mars 35–70 кВт', 'Lesson 10 · Romstal EcoHeat 500 Mars 35–70 kW'),
             css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css'),
-            anim=(ANIM_UK, ANIM_EN))
+            n=10,
+            pics=['mono mars35', 'mars35', 'mars70', 'mars70', 'mars35 mars70', 'acc-valve', 'mars70'],
+            line=[('mars35', 270), ('mars70', 280), ('acc-vision-d1', 240)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'bivalent', ST, 'MH', round(MH), 'MC', round(MC))

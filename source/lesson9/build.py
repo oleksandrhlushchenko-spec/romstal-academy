@@ -16,6 +16,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
 from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TS, warn  # noqa: E402
+import schemes  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson9-hp-piping.html')
 
 
@@ -28,6 +29,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м²', ' m²'), (' м', ' m'), (' кг', ' kg'),
                  (' л', ' L'), (' бар', ' bar'), (' МПа', ' MPa'), (' кПа', ' kPa'), ('до ', 'to '), ('від ', 'from ')):
@@ -59,7 +62,7 @@ def badge(num, uk, en_):
 
 
 def kpi(val, uk, en_, cls=''):
-    return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, U(val), T(uk, en_))
+    return '<div class="k %s"><b>%s</b><span>%s</span></div>' % (cls, T(*val) if isinstance(val, tuple) else U(val), T(uk, en_))
 
 
 def fmt(v, d=1):
@@ -109,169 +112,9 @@ def temp_cls(t):
     return 't-hot' if t >= 30 else ('t-cold' if t <= 15 else 't-mid')
 
 
-def hx_svg(mode):
-    # temperatures: primary supply (unit -> HX, top), primary return (HX -> unit, bottom), secondary supply (HX -> consumer, top), secondary return
-    M = {'heat': (45, 40, 43, 38, 1), 'cool': (5, 10, 7, 12, -1), 'dhw': (58, 53, 55, 50, 1), 'def': (15, 20, 25, 30, -1)}
-    ps, pr, ss, sr, d = M[mode]
-    cons = {'heat': ('Тепла підлога, радіатори', 'Underfloor, radiators'), 'cool': ('Фанкойли', 'Fan coils'),
-            'dhw': ('Бойлер Vision D1', 'Vision D1 DHW tank'), 'def': ('Опалення будинку', 'House heating')}[mode]
-    o = []
-    # zones
-    o.append('<text x="60" y="56" class="zn">%s</text><text x="450" y="56" class="zn">%s</text>' % (TS('НАДВОРІ', 'OUTDOORS'), TS('У БУДИНКУ', 'INDOORS')))
-    o.append('<rect x="380" y="30" width="34" height="470" class="wall"/>')
-    # outdoor unit
-    o.append('<rect x="40" y="130" width="270" height="320" rx="18" class="odu"/><circle cx="150" cy="290" r="88" class="fan"/>'
-             '<path d="M150 290 L230 290 M150 290 L110 220 M150 290 L110 360" class="blade"/><circle cx="150" cy="290" r="14" class="hub"/>')
-    o.append('<text x="175" y="112" class="ut">%s</text>' % TS('Моноблок R290', 'R290 monoblock'))
-    o.append('<circle cx="275" cy="390" r="20" class="pmp"/><path d="M265 380 L289 390 L265 400Z" class="pmpa"/><text x="275" y="482" class="tsm">Pump_I</text>')
-    # pipes (glycol casing + pipe)
-    P1 = 'M310 210 H640'
-    P2 = 'M640 390 H310'
-    S1 = 'M720 210 H990'
-    S2 = 'M990 390 H720'
-    S3 = 'M1090 210 H1230'
-    S4 = 'M1230 390 H1090'
-    for p in (P1, P2):
-        o.append('<path d="%s" class="gc"/>' % p)
-    o.append('<path d="%s" class="pq %s"/><path d="%s" class="pq %s"/>' % (P1, temp_cls(ps), P2, temp_cls(pr)))
-    o.append('<path d="%s" class="pq %s"/><path d="%s" class="pq %s"/>' % (S1, temp_cls(ss), S2, temp_cls(sr)))
-    o.append('<path d="%s" class="pq %s"/><path d="%s" class="pq %s"/>' % (S3, temp_cls(ss), S4, temp_cls(sr)))
-    if mode == 'dhw':
-        S1, S2, S3, S4 = 'M720 210 H1230', 'M1230 390 H720', '', ''
-        o[-2:] = []
-        o.append('<path d="%s" class="pq %s"/><path d="%s" class="pq %s"/>' % (S1, temp_cls(ss), S2, temp_cls(sr)))
-        o.append('<text x="1050" y="306" class="tsm">%s</text>' % TS('SV1 → бойлер, буфер в обхід', 'SV1 → tank, buffer bypassed'))
-    else:
-      o.append('<rect x="990" y="160" width="100" height="280" rx="34" class="tank" fill="url(#hxt%s)"/><text x="1040" y="476" class="ut tsm2">%s</text>' % (mode, TS('буфер BCE (3)', 'BCE buffer (3)')))
-    if mode != 'dhw':
-      o.append('<defs><linearGradient id="hxt%s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>' % (
-        mode, '#ed1d24' if mode in ('heat', 'dhw', 'def') else '#31aee8', '#b07cd8' if mode in ('heat', 'dhw', 'def') else '#7fd0f5'))
-    for p in [x for x in (P1, P2, S1, S2, S3, S4) if x]:
-        o.append('<path d="%s" class="flw"/>' % p)
-    # HX
-    o.append('<rect x="640" y="170" width="80" height="260" rx="10" class="hxb"/>' +
-             ''.join('<path d="M%d 186 V414" class="hxp"/>' % x for x in range(652, 712, 10)))
-    o.append('<text x="680" y="462" class="ut tsm2">%s</text>' % TS('ТО (31)', 'HX (31)'))
-    # heat arrow
-    if d > 0:
-        o.append('<path d="M600 128 H748" class="harr"/><path d="M748 116 L772 128 L748 140Z" class="harrh"/>')
-    else:
-        o.append('<path d="M760 128 H612" class="harr"/><path d="M612 116 L588 128 L612 140Z" class="harrh"/>')
-    o.append('<text x="680" y="104" class="hlb">%s</text>' % TS('тепло', 'heat'))
-    # secondary pump 32 on return
-    o.append('<circle cx="900" cy="390" r="22" class="pmp"/><path d="M911 379 L887 390 L911 401Z" class="pmpa"/><text x="900" y="444" class="tsm">32</text>')
-    # T1 sensor on secondary supply
-    o.append('<circle cx="1200" cy="210" r="15" class="sens"/><text x="1200" y="216" class="sst">T1</text>')
-    # consumer
-    o.append('<rect x="1230" y="150" width="330" height="300" rx="18" class="cons"/>')
-    o.append('<text x="1395" y="290" class="cnt">%s</text>' % TS(*cons))
-    icon = {'heat': ''.join('<path d="M%d 330 q20 -26 40 0 t40 0 t40 0 t40 0" class="ico"/>' % 1315 for _ in [0]) +
-                    '<path d="M1315 360 q20 -26 40 0 t40 0 t40 0 t40 0" class="ico"/>',
-            'cool': '<rect x="1325" y="320" width="140" height="56" rx="10" class="ico2"/><path d="M1340 360 H1450" class="ico"/>',
-            'dhw': '<rect x="1355" y="310" width="80" height="110" rx="30" class="ico2"/><path d="M1370 370 q12 -14 25 0 t25 0" class="ico"/>',
-            'def': '<path d="M1315 330 q20 -26 40 0 t40 0 t40 0 t40 0" class="ico"/><path d="M1315 360 q20 -26 40 0 t40 0 t40 0 t40 0" class="ico"/>'}[mode]
-    o.append(icon)
-    # temperatures
-    o.append(pill(475, 194, '%d °C' % ps, temp_cls(ps)) + pill(475, 374, '%d °C' % pr, temp_cls(pr)))
-    o.append(pill(860, 194, '%d °C' % ss, temp_cls(ss)) + pill(1160, 374, '%d °C' % sr, temp_cls(sr)))
-    # legend
-    o.append('<path d="M60 540 H130" class="gc"/><path d="M60 540 H130" class="pq t-mid"/><text x="146" y="548" class="lgd">%s</text>' % TS('гліколь (первинний контур)', 'glycol (primary loop)'))
-    o.append('<path d="M640 540 H710" class="pq t-mid"/><text x="726" y="548" class="lgd">%s</text>' % TS('вода (вторинний контур)', 'water (secondary loop)'))
-    o.append('<path d="M1110 540 H1180" class="pq t-mid"/><path d="M1110 540 H1180" class="flw"/><text x="1196" y="548" class="lgd">%s</text>' % TS('напрям потоку', 'flow direction'))
-    return '<svg class="hxs" viewBox="20 30 1560 530">%s</svg>' % ''.join(o)
-
-
 # ================================================================ SVG: buffer tank with 4 ports, 3 regimes
-def buf4_svg(reg):
-    R = {'eq': (2.0, 2.0, 45, 40, 45, 40), 'sur': (2.0, 1.2, 45, 40.2, 45, 37), 'rev': (2.0, 3.0, 45, 40, 43.3, 40)}
-    q1, q2, t1s, t1r, t2s, t2r = R[reg]
-    o = []
-    o.append('<rect x="40" y="150" width="250" height="300" rx="18" class="cons"/><text x="165" y="292" class="cnt">%s</text><text x="165" y="330" class="cnt tsm3">%s</text>'
-             % (TS('ТН + ТО', 'HP + HX'), TS('насос 32: Q1', 'pump 32: Q1')))
-    o.append('<rect x="1310" y="150" width="250" height="300" rx="18" class="cons"/><text x="1435" y="292" class="cnt">%s</text><text x="1435" y="330" class="cnt tsm3">%s</text>'
-             % (TS('Споживачі', 'Loads'), TS('насоси груп: Q2', 'group pumps: Q2')))
-    # tank
-    grad = {'eq': 'tkg', 'sur': 'tkg', 'rev': 'tkm'}[reg]
-    o.append('<rect x="690" y="90" width="220" height="420" rx="60" class="tank" fill="url(#%s%s)"/>' % (grad, reg))
-    # pipes
-    pipes = [('M290 190 H690', t1s), ('M690 410 H290', t1r), ('M910 190 H1310', t2s), ('M1310 410 H910', t2r)]
-    for p, t in pipes:
-        o.append('<path d="%s" class="pq %s"/><path d="%s" class="flw"/>' % (p, temp_cls(t), p))
-    # internal flow
-    if reg == 'eq':
-        o.append('<path d="M700 190 H900" class="inf"/><path d="M900 410 H700" class="inf"/>')
-        o.append('<text x="800" y="310" class="tkl">%s</text>' % TS('транзит', 'straight through'))
-    elif reg == 'sur':
-        o.append('<path d="M700 190 H900" class="inf"/><path d="M760 210 V380" class="inf bg2"/><path d="M742 378 L760 404 L778 378Z" class="ahd"/><path d="M900 410 H700" class="inf"/>')
-        o.append('<text x="842" y="290" class="tkl">Q1−Q2</text><text x="842" y="324" class="tkl tsm3">%s</text>' % TS('униз', 'down'))
-    else:
-        o.append('<path d="M700 190 H900" class="inf"/><path d="M840 390 V222" class="inf bg2 rv"/><path d="M822 224 L840 198 L858 224Z" class="ahd"/><path d="M900 410 H700" class="inf"/>')
-        o.append('<text x="762" y="290" class="tkl">Q2−Q1</text><text x="762" y="324" class="tkl tsm3">%s</text>' % TS('угору', 'up'))
-    # pumps
-    o.append('<circle cx="350" cy="410" r="20" class="pmp"/><path d="M360 400 L338 410 L360 420Z" class="pmpa"/>')
-    o.append('<circle cx="1250" cy="190" r="20" class="pmp"/><path d="M1240 180 L1262 190 L1240 200Z" class="pmpa"/>')
-    # labels
-    tf = lambda v: TS(fmt(v) + ' °C', fmt(v).replace(',', '.') + ' °C')
-    o.append('<text x="490" y="140" class="ql">%s</text>' % TS('Q1 = %s м³/год' % fmt(q1), 'Q1 = %s m³/h' % fmt(q1).replace(',', '.')))
-    o.append('<text x="1110" y="140" class="ql">%s</text>' % TS('Q2 = %s м³/год' % fmt(q2), 'Q2 = %s m³/h' % fmt(q2).replace(',', '.')))
-    o.append(pill(520, 254, tf(t1s), temp_cls(t1s), 7) + pill(520, 474, tf(t1r), temp_cls(t1r), 7))
-    o.append(pill(1080, 254, tf(t2s), 't-warn' if reg == 'rev' else temp_cls(t2s), 7) + pill(1080, 474, tf(t2r), temp_cls(t2r), 7))
-    defs = ('<defs><linearGradient id="tkg%s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed1d24"/><stop offset=".55" stop-color="#8e4fb8"/>'
-            '<stop offset="1" stop-color="#31aee8"/></linearGradient><linearGradient id="tkm%s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2405a"/>'
-            '<stop offset="1" stop-color="#5a6fc8"/></linearGradient></defs>') % (reg, reg)
-    return '<svg class="bfs" viewBox="20 80 1560 440">%s%s</svg>' % (defs, ''.join(o))
-
-
 # ================================================================ SVG: 2-, 3-, 4-pipe connection (mini)
-def mini(kind):
-    o = ['<rect x="20" y="60" width="110" height="150" rx="12" class="cons"/><text x="75" y="143" class="cnt tsm3">%s</text>' % TS('ТН', 'HP'),
-         '<rect x="390" y="60" width="110" height="150" rx="12" class="cons"/><text x="445" y="143" class="cnt tsm3">%s</text>' % TS('Спож.', 'Loads')]
-    if kind == 2:
-        o.append('<rect x="215" y="140" width="90" height="150" rx="26" class="tank" fill="url(#mg%d)"/>' % kind)
-        o += ['<path d="M130 90 H390" class="pq t-hot"/>', '<path d="M390 180 H340 V125 H260 V140" class="pq t-cold"/>', '<path d="M260 290 V300 H170 V180 H130" class="pq t-cold"/>']
-        flows = ['M130 90 H390', 'M390 180 H340 V125 H260 V140', 'M260 290 V300 H170 V180 H130']
-    elif kind == 3:
-        o.append('<rect x="215" y="120" width="90" height="170" rx="26" class="tank" fill="url(#mg%d)"/>' % kind)
-        o += ['<path d="M130 90 H390" class="pq t-hot"/>', '<path d="M260 90 V120" class="pq t-hot"/>', '<circle cx="260" cy="90" r="7" class="tee"/>',
-              '<path d="M390 180 H340 V270 H305" class="pq t-cold"/>', '<path d="M215 270 H170 V180 H130" class="pq t-cold"/>']
-        flows = ['M130 90 H390', 'M390 180 H340 V270 H305', 'M215 270 H170 V180 H130']
-    else:
-        o.append('<rect x="215" y="70" width="90" height="220" rx="26" class="tank" fill="url(#mg%d)"/>' % kind)
-        o += ['<path d="M130 100 H215" class="pq t-hot"/>', '<path d="M305 100 H390" class="pq t-hot"/>',
-              '<path d="M390 180 H350 V260 H305" class="pq t-cold"/>', '<path d="M215 260 H170 V180 H130" class="pq t-cold"/>']
-        flows = ['M130 100 H215', 'M305 100 H390', 'M390 180 H350 V260 H305', 'M215 260 H170 V180 H130']
-    o += ['<path d="%s" class="flw fsm"/>' % f for f in flows]
-    defs = ('<defs><linearGradient id="mg%d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed1d24"/><stop offset="1" stop-color="#31aee8"/></linearGradient></defs>' % kind)
-    return '<svg class="mini" viewBox="0 0 520 310">%s%s</svg>' % (defs, ''.join(o))
-
-
 # ================================================================ SVG: 3-pipe behaviour, two panels
-def three_svg():
-    def panel(x0, reg):
-        o = ['<rect x="%d" y="110" width="150" height="220" rx="14" class="cons"/><text x="%d" y="226" class="cnt tsm3">%s</text>' % (x0, x0 + 75, TS('ТН + ТО', 'HP + HX')),
-             '<rect x="%d" y="110" width="150" height="220" rx="14" class="cons"/><text x="%d" y="226" class="cnt tsm3">%s</text>' % (x0 + 560, x0 + 635, TS('Спож.', 'Loads')),
-             '<rect x="%d" y="200" width="130" height="300" rx="40" class="tank" fill="url(#mg3p)"/>' % (x0 + 290)]
-        sup = 'M%d 150 H%d' % (x0 + 150, x0 + 560)
-        o.append('<path d="%s" class="pq t-hot"/><path d="%s" class="flw"/>' % (sup, sup))
-        o.append('<path d="M%d 150 V200" class="pq t-hot"/><circle cx="%d" cy="150" r="9" class="tee"/>' % (x0 + 355, x0 + 355))
-        lr = 'M%d 290 H%d V470 H%d' % (x0 + 560, x0 + 480, x0 + 420)
-        hr = 'M%d 470 H%d V290 H%d' % (x0 + 290, x0 + 230, x0 + 150)
-        o.append('<path d="%s" class="pq t-cold"/><path d="%s" class="flw"/><path d="%s" class="pq t-cold"/><path d="%s" class="flw"/>' % (lr, lr, hr, hr))
-        if reg == 'ch':
-            o.append('<path d="M%d 160 V230" class="inf"/><path d="M%d 250 V430" class="inf bg2"/><path d="M%d 428 L%d 454 L%d 428Z" class="ahd"/>' % (x0 + 355, x0 + 355, x0 + 337, x0 + 355, x0 + 373))
-            cap = TS('Q1 &gt; Q2: надлишок іде в бак згори, холодна вода знизу — до ТН', 'Q1 &gt; Q2: surplus enters the top, cold water from the bottom goes to the HP')
-            hd = TS('Заряд бака', 'Charging')
-        else:
-            o.append('<path d="M%d 230 V160" class="inf"/><path d="M%d 440 V262" class="inf bg2 rv"/><path d="M%d 264 L%d 238 L%d 264Z" class="ahd"/>' % (x0 + 355, x0 + 355, x0 + 337, x0 + 355, x0 + 373))
-            cap = TS('Q1 &lt; Q2 або відтайка: нестача береться з гарячого верху бака', 'Q1 &lt; Q2 or defrost: the shortfall comes from the hot tank top')
-            hd = TS('Розряд бака', 'Discharging')
-        o.append('<text x="%d" y="60" class="phd">%s</text><text x="%d" y="560" class="pcap">%s</text>' % (x0 + 355, hd, x0 + 355, cap))
-        return ''.join(o)
-    defs = ('<defs><linearGradient id="mg3p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ed1d24"/><stop offset=".6" stop-color="#8e4fb8"/>'
-            '<stop offset="1" stop-color="#31aee8"/></linearGradient></defs>')
-    return '<svg class="thr" viewBox="0 0 1600 590">%s%s%s<path d="M800 30 V560" class="sep"/></svg>' % (defs, panel(40, 'ch'), panel(850, 'dis'))
-
-
 # ================================================================ 1 Title
 S('''
 <div class="title-grid">
@@ -334,9 +177,9 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
 <div class="kp a">%s%s%s%s</div><div>%s%s</div></div>''' % (
     st('hx'), h2('Навіщо моноблоку розділювальний ТО', 'Why a monoblock needs a separation HX'),
     kpi('−25 °C', 'блок працює до −25 °C: вода в трасі при зупинці насоса замерзне за години', 'the unit runs down to −25 °C: water in the line freezes within hours if the pump stops'),
-    kpi('гліколь', 'антифриз лише в короткому контурі блок — ТО: менше гліколю, дешевше і безпечніше', 'antifreeze only in the short unit-to-HX loop: less glycol, cheaper and safer'),
-    kpi('вода', 'у будинку вода: менша в’язкість, менші насоси, звичайні радіатори і підлога', 'water in the house: lower viscosity, smaller pumps, standard radiators and underfloor'),
-    kpi('2 контури', 'ТО ділить тиск і об’єм: у кожного контуру свій бак і запобіжний клапан', 'the HX splits pressure and volume: each loop has its own tank and safety valve'),
+    kpi(('гліколь', 'glycol'), 'антифриз лише в короткому контурі блок — ТО: менше гліколю, дешевше і безпечніше', 'antifreeze only in the short unit-to-HX loop: less glycol, cheaper and safer'),
+    kpi(('вода', 'water'), 'у будинку вода: менша в’язкість, менші насоси, звичайні радіатори і підлога', 'water in the house: lower viscosity, smaller pumps, standard radiators and underfloor'),
+    kpi(('2 контури', '2 loops'), 'ТО ділить тиск і об’єм: у кожного контуру свій бак і запобіжний клапан', 'the HX splits pressure and volume: each loop has its own tank and safety valve'),
     table([('Arctic Mono R290', 'Arctic Mono R290'), ('ТО (тепло / холод)', 'HX (heat / cool)'), ('Насос вторинного контуру', 'Secondary pump')],
           [['%d кВт' % k, HXK[k], PUMP2[k]] for k in (8, 12, 16)], 'gl c'),
     note('Каталог EcoHeat 2026: «Теплообмінник відокремлює контур моноблока, заповнений антифризом, від системи опалення будинку». Усі три ТО з ізоляцією 13 мм.',
@@ -344,7 +187,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:34px;align-
 
 # ================================================================ 7 Heating mode (two loops)
 S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:20px">%s%s%s</div>' % (
-    st('md', ('опалення', 'heating')), h2('Опалення: тепло йде з гліколю у воду', 'Heating: heat flows from glycol to water'), hx_svg('heat'),
+    st('md', ('опалення', 'heating')), h2('Опалення: тепло йде з гліколю у воду', 'Heating: heat flows from glycol to water'), schemes.two_loops('heat'),
     card('Два насоси — два контури', 'Two pumps, two loops', [('Pump_I блока крутить гліколь, насос 32 — воду. Витрати підбирають окремо.', 'The unit’s Pump_I moves the glycol, pump 32 the water. Flows are sized separately.')], 'sm2'),
     card('Недогрів (approach)', 'Approach', [('Вода виходить на 2 K холоднішою за гліколь: 45 → 43 °C.', 'Water leaves 2 K colder than the glycol: 45 → 43 °C.')], 'sm2'),
     card('Хто кого «бачить»', 'Who sees what', [('Блок бачить лише гліколь. Будинок отримує воду після ТО — її і треба контролювати датчиком T1.', 'The unit only sees glycol. The house gets water after the HX, so control it with the T1 sensor.')], 'sm2')), 'fill md9')
@@ -385,21 +228,21 @@ S('''%s%s<div class="split" style="grid-template-columns:1.1fr .9fr;gap:40px;ali
 
 # ================================================================ 10 Cooling
 S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:20px">%s%s%s</div>' % (
-    st('md', ('охолодження', 'cooling')), h2('Охолодження: тепловий потік розвертається', 'Cooling: the heat flow reverses'), hx_svg('cool'),
+    st('md', ('охолодження', 'cooling')), h2('Охолодження: тепловий потік розвертається', 'Cooling: the heat flow reverses'), schemes.two_loops('cool'),
     card('Холодніше на виході блока', 'Colder at the unit outlet', [('Щоб фанкойли отримали 7 °C, блок має дати ~5 °C. Нижня межа уставки охолодження — 5 °C.', 'For 7 °C at the fan coils the unit must supply ~5 °C. The lowest cooling setpoint is 5 °C.')], 'sm2'),
     card('Захист від замерзання', 'Freeze protection', [('В охолодженні блок зупиняє компресор, якщо вода на вході / виході / T1 нижче 4 °C (код Pb). Робота біля межі — часті зупинки.', 'In cooling the unit stops the compressor if inlet / outlet / T1 water is below 4 °C (code Pb). Running near the limit means frequent stops.')], 'sm2'),
     card('Конденсат і клапани', 'Condensate and valves', [('ТО і труби холоду — в ізоляції. Перемикальні клапани з режимом охолодження: BVQ або VRB 3 (HRE3 — лише тепло).', 'Insulate the HX and chilled pipes. Changeover valves rated for cooling: BVQ or VRB 3 (HRE3 is heating only).')], 'sm2')), 'fill md9')
 
 # ================================================================ 11 DHW
 S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:20px">%s%s%s</div>' % (
-    st('md', ('ГВП', 'DHW')), h2('ГВП: найвища температура — найдорожчий недогрів', 'DHW: highest temperature, most expensive approach'), hx_svg('dhw'),
+    st('md', ('ГВП', 'DHW')), h2('ГВП: найвища температура — найдорожчий недогрів', 'DHW: highest temperature, most expensive approach'), schemes.two_loops('dhw'),
     card('SV1 перемикає потік', 'SV1 diverts the flow', [('Триходовий клапан SV1 (поз. 11) після ТО направляє воду на змійовик бойлера, датчик T5 — у бойлері.', 'The SV1 3-way valve (pos. 11) after the HX sends water to the tank coil, the T5 sensor is in the tank.')], 'sm2'),
     card('Стеля температури', 'Temperature ceiling', [('Моноблок R290 дає до 75 °C (ГВП-уставка 20–70 °C). Після ТО з недогрівом 3 K на змійовик прийде максимум ~72 °C.', 'The R290 monoblock delivers up to 75 °C (DHW setpoint 20–70 °C). After a 3 K approach the coil gets ~72 °C at most.')], 'sm2'),
     card('Змійовик бойлера', 'Tank coil', [('Vision D1 200 л — змійовик 2,07 м², 300 л — 3,11 м²: велика площа дозволяє гріти ГВП нижчою температурою.', 'Vision D1 200 L has a 2.07 m² coil, 300 L 3.11 m²: the large area allows DHW at a lower water temperature.')], 'sm2')), 'fill md9')
 
 # ================================================================ 12 Defrost
 S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:20px">%s%s%s</div>' % (
-    st('md', ('відтайка', 'defrost')), h2('Відтайка: тепло забирається з будинку через ТО', 'Defrost: heat is taken from the house through the HX'), hx_svg('def'),
+    st('md', ('відтайка', 'defrost')), h2('Відтайка: тепло забирається з будинку через ТО', 'Defrost: heat is taken from the house through the HX'), schemes.two_loops('def'),
     card('Що робить блок', 'What the unit does', [('4-ходовий клапан ON, компресор на швидкості відтайки, вентилятор зупинено, ЕРВ відкритий повністю (сервісна інструкція, 6.2).', '4-way valve ON, compressor at defrost speed, fan off, EEV fully open (service manual, 6.2).')], 'sm2'),
     card('Звідки тепло', 'Where the heat comes from', [('Гліколь холодний, тепло для танення льоду дає вода будинку через ТО. Насос 32 у відтайці має працювати.', 'The glycol is cold, the heat to melt the ice comes from the house water through the HX. Pump 32 must run during defrost.')], 'sm2'),
     card('Роль буфера', 'Buffer role', [('Об’єм гліколевого контуру малий, тому запас тепла — у буфері BCE на вторинному боці. Інакше в підлогу піде холодна вода.', 'The glycol loop volume is small, so the heat reserve is the BCE buffer on the secondary side. Otherwise cold water goes into the floor.')], 'sm2')), 'fill md9')
@@ -433,10 +276,10 @@ S('''%s%s<div class="grid g3 a" style="gap:24px">%s%s%s</div>%s''' % (
 # ================================================================ 15 Buffer: why + range
 S('''%s%s<div class="split" style="grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start"><div class="kp a">%s%s%s%s</div><div>%s%s</div></div>''' % (
     st('buf'), h2('Буфер у схемі ТН: чотири задачі', 'Buffer in a heat pump system: four jobs'),
-    kpi('відтайка', 'запас тепла для розморожування без охолодження будинку', 'heat reserve for defrost without cooling the house'),
-    kpi('пуски', 'довший цикл компресора при малому навантаженні', 'longer compressor cycles at part load'),
-    kpi('розв’язка', 'насос 32 і насоси груп не заважають один одному', 'pump 32 and group pumps do not interfere'),
-    kpi('холод', 'BCE 60 / 120 працюють і в режимі охолодження', 'BCE 60 / 120 also work in cooling mode'),
+    kpi(('відтайка', 'defrost'), 'запас тепла для розморожування без охолодження будинку', 'heat reserve for defrost without cooling the house'),
+    kpi(('пуски', 'starts'), 'довший цикл компресора при малому навантаженні', 'longer compressor cycles at part load'),
+    kpi(('розв’язка', 'decoupling'), 'насос 32 і насоси груп не заважають один одному', 'pump 32 and group pumps do not interfere'),
+    kpi(('холод', 'cooling'), 'BCE 60 / 120 працюють і в режимі охолодження', 'BCE 60 / 120 also work in cooling mode'),
     table([('Romstal Vision BCE', 'Romstal Vision BCE'), '60 л', '120 л', '300 л', '500 л'],
           [[('Код', 'Code'), '81BE1260', '81BE1290', '81BE1262', '81BE1263'],
            [('Охолодження', 'Cooling'), ('так', 'yes'), ('так', 'yes'), '—', '—'],
@@ -447,7 +290,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.9fr 1.1fr;gap:36px;ali
 
 # ================================================================ 16 2/3/4-pipe
 def mcol(k, hu, he, items):
-    return '<div class="mcl a"><h3>%s</h3>%s<ul>%s</ul></div>' % (T(hu, he), mini(k), ''.join('<li>%s</li>' % T(a, b) for a, b in items))
+    return '<div class="mcl a"><h3>%s</h3>%s<ul>%s</ul></div>' % (T(hu, he), schemes.buffer_mini(k), ''.join('<li>%s</li>' % T(a, b) for a, b in items))
 
 
 S('%s%s<div class="grid g3" style="gap:26px">%s%s%s</div>' % (
@@ -479,7 +322,7 @@ REG = [
 ]
 for k, (tu, te), (hu, he), items in REG:
     S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:20px">%s</div>' % (
-        st('rev', (tu, te)), h2(hu, he), buf4_svg(k), ''.join('<div class="card sm2 pt"><p>%s</p></div>' % T(a, b) for a, b in items)), 'fill' + (' revs' if k == 'rev' else ''))
+        st('rev', (tu, te)), h2(hu, he), schemes.buffer4(k), ''.join('<div class="card sm2 pt"><p>%s</p></div>' % T(a, b) for a, b in items)), 'fill' + (' revs' if k == 'rev' else ''))
 
 # ================================================================ 20 Reversal in numbers
 rr = []
@@ -499,7 +342,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1.2fr .8fr;gap:36px;ali
 
 # ================================================================ 21 3-pipe in detail
 S('%s%s<div class="a card svgc">%s</div><div class="grid g3 a" style="gap:22px;margin-top:20px">%s%s%s</div>' % (
-    st('buf', ('3-трубна схема', '3-pipe scheme')), h2('3-трубне під’єднання: розвороту зі зворотки немає', '3-pipe connection: no reversal from the return'), three_svg(),
+    st('buf', ('3-трубна схема', '3-pipe scheme')), h2('3-трубне під’єднання: розвороту зі зворотки немає', '3-pipe connection: no reversal from the return'), schemes.buffer3(),
     card('Як працює', 'How it works', [('Подача ТН через трійник іде до споживачів напряму, бак «висить» на подачі верхнім патрубком.', 'HP supply reaches the loads directly through a tee, the tank hangs on the supply by its top port.'),
                                        ('Зворотка споживачів — у низ бака, ТН забирає воду знизу.', 'Load return enters the bottom, the HP draws from the bottom.')], 'sm2'),
     card('Чим краща за 4-трубну', 'Why better than 4-pipe', [('При Q1 < Q2 споживачі добирають гарячу воду з верху бака, а не холодну зворотку.', 'At Q1 < Q2 the loads top up with hot water from the tank top, not cold return.'),
@@ -567,6 +410,9 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 
 html = page(HERE, title='Урок 11. Обв’язка теплових насосів до 16 кВт: розділювальний теплообмінник і буфер',
             foot=('Урок 11 · Обв’язка теплових насосів до 16 кВт', 'Lesson 11 · Piping heat pumps up to 16 kW'),
-            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css'))
+            css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css'),
+            n=11,
+            pics=['mono16', 'acc-valve', 'mono16', 'acc-aqualink', 'acc-vision-d1', 'mono16'],
+            line=[('mono16', 220), ('acc-vision-d1', 240), ('acc-valve', 130), ('acc-aqualink', 230)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'flows', {k: round(v, 2) for k, v in FL.items()}, 'pct/K', round(PCT, 2))

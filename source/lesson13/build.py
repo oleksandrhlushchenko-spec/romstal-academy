@@ -2,15 +2,14 @@
 """Урок 12 · Великі чилери Midea: тепловий насос-чилер Aqua thermal Super MH-SU 50–140 кВт (Alex 2026-12-15: лише Super, MC-SU прибрано).
 Запуск: python3 build.py [out.html]
 Джерела: UA-брошура Midea Aqua thermal Super MH-SU50–140 2026-07 V4 (Drive 1JBul16ngsWdQPWZkgyoBhgGJ51o58LKJ, src/*.pdf) + PDC Super EN.
-Анімації Romstal Clima (assets/anim-*.js): evi, ch16, chbms (ті самі, що на сторінці aqua-super.html).
+Анімації — TECH(...) зі спільного tech.py.
 Генератор і стиль з уроку 7 (lesson0–11 css), додатки в lesson13.css. Попередня версія з MC-SU: git історії немає, див. пам’ять проєкту."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../common'))
-from deck_lib import b64, card, h2, LOGO, note, page, read, S, slides, T, tag, TS, warn  # noqa: E402
-ANIM_UK = read(HERE, 'anim-uk.js')
-ANIM_EN = read(HERE, 'anim-en.js')
+from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, TS, warn  # noqa: E402
+import schemes  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson13-midea-chillers.html')
 
 
@@ -23,6 +22,8 @@ def DOC(k, uk, en_, mh=600, extra=''):
 
 
 def en(x):
+    if x.startswith('до '):
+        x = 'up to ' + x[3:]
     x = re.sub(r'(\d),(\d)', r'\1.\2', x)
     for a, b in ((' кВт', ' kW'), ('кВт', 'kW'), (' мм', ' mm'), (' м³/год', ' m³/h'), (' м³', ' m³'), (' м', ' m'), (' кг', ' kg'),
                  (' Па', ' Pa'), (' Вт', ' W'), (' год', ' h'), ('до ', 'to '), ('від ', 'from '), (' В', ' V'), (' А', ' A'), (' см³', ' cm³')):
@@ -120,108 +121,12 @@ def f1(v):
     return fmt(v, 1) if v != int(v) else str(int(v))
 
 
-def anim(sec, extra, k, u, e):
-    S('%s%s<div class="ascheme a" data-anim-inline="%s"></div>' % (st(sec, extra), h2(u, e), k), 'tech')
-
-
 def pill(x, y, t, cls, w=220):
     return '<g class="pill %s"><rect x="%d" y="%d" width="%d" height="40" rx="20"/><text x="%d" y="%d">%s</text></g>' % (cls, x - w // 2, y - 20, w, x, y + 8, t)
 
 
 # ================================================================ SVG: Super principle, 3 modes (heating / DHW / cooling), cycles 12 s
-def hp_svg():
-    SUP, RET, RETB = 'M360 232 H600', 'M600 600 H440 V392 H360', 'M950 520 V600 H600'
-    TOBUF, TODHW, DHWR = 'M600 232 H900', 'M600 232 V330', 'M600 540 V600'
-    SEC, SECR = 'M1000 262 H1670', 'M1670 470 H1000'
-    o = ['<svg class="hxs hps" viewBox="0 70 1700 560" xmlns="http://www.w3.org/2000/svg">']
-    # base (inactive) pipes
-    for d in (SUP, RET, RETB, TOBUF, TODHW, DHWR, SEC, SECR):
-        o.append('<path d="%s" class="pq t-off"/>' % d)
-    for x in (1180, 1380, 1580):
-        o.append('<path d="M%d 262 V320 M%d 410 V470" class="pq sm t-off"/>' % (x, x))
-    # buffer tank, DHW tank, valve, pump, terminals
-    o.append('<rect x="900" y="190" width="100" height="330" rx="40" class="tank2"/><text x="950" y="350" class="tsm">%s</text><text x="950" y="376" class="tsm">%s</text>' % (TS('буфер', 'buffer'), TS('', '')))
-    o.append('<rect x="540" y="330" width="120" height="210" rx="36" class="tank2"/>')
-    o.append('<path d="M575 380 h50 l-50 22 h50 l-50 22 h50 l-50 22 h50" class="coil"/>')
-    o.append('<text x="600" y="500" class="tsm">%s</text>' % TS('бак ГВП', 'DHW tank'))
-    o.append('<g class="vlv3"><path d="M584 216 L616 216 L600 232 Z"/><path d="M584 248 L616 248 L600 232 Z"/><path d="M616 216 L616 248 L600 232 Z"/></g>')
-    o.append('<text x="600" y="196" class="tsm">%s</text>' % TS('3-ходовий клапан', '3-way valve'))
-    o.append('<circle cx="1070" cy="262" r="24" class="pmp"/><path d="M1059 251 L1085 262 L1059 273 Z" class="pmpa"/>')
-    names = [('фанкойли', 'fan coils'), ('AHU', 'AHU'), ('тепла підлога', 'underfloor')]
-    for i, x in enumerate((1180, 1380, 1580)):
-        o.append('<rect x="%d" y="320" width="184" height="90" rx="12" class="term"/><text x="%d" y="372" class="tt">%s</text>' % (x - 92, x, TS(*names[i])))
-    # mode overlays
-    modes = [
-        ('m1', 't-hot', 't-mid', [SUP, TOBUF], [RETB, RET], True, TS('тепло з повітря, навіть при −25 °C', 'heat from the air, even at −25 °C'), pill(760, 140, TS('подача 25…65 °C', 'supply 25…65 °C'), 't-hot', 280)),
-        ('m2', 't-hot', 't-mid', [SUP, TODHW], [DHWR, RET], False, TS('тепло з повітря → бак ГВП', 'heat from the air → DHW tank'), pill(760, 140, TS('ГВП 30…62 °C, з ТЕНом 70 °C', 'DHW 30…62 °C, 70 °C with heater'), 't-hot', 420)),
-        ('m3', 't-cold', 't-mid', [SUP, TOBUF], [RETB, RET], True, TS('тепло конденсації → в повітря', 'condensing heat → to the air'), pill(760, 140, TS('подача 7 °C (0…20 °C)', 'supply 7 °C (0…20 °C)'), 't-cold', 300)),
-    ]
-    for cls, sc, rc, sp, rp, sec, air, pl in modes:
-        g = ['<g class="mm %s">' % cls]
-        for d in sp:
-            g.append('<path d="%s" class="pq %s"/><path d="%s" class="flw"/>' % (d, sc, d))
-        for d in rp:
-            g.append('<path d="%s" class="pq %s"/><path d="%s" class="flw"/>' % (d, rc, d))
-        if sec:
-            g.append('<path d="%s" class="pq %s"/><path d="%s" class="flw"/><path d="%s" class="pq %s"/><path d="%s" class="flw"/>' % (SEC, sc, SEC, SECR, rc, SECR))
-            for x in (1180, 1380, 1580):
-                g.append('<path d="M%d 262 V320" class="pq sm %s"/><path d="M%d 410 V470" class="pq sm %s"/>' % (x, sc, x, rc))
-            g.append('<circle cx="1070" cy="262" r="24" class="pmp"/><path d="M1059 251 L1085 262 L1059 273 Z" class="pmpa"/>')
-        g.append('<text x="40" y="130" class="hlb %s" style="text-anchor:start">%s</text>' % (sc, air))
-        g.append(pl)
-        g.append('</g>')
-        o.append(''.join(g))
-    o.append('<image href="%s" x="20" y="120" width="390" height="420" preserveAspectRatio="xMidYMid meet"/>' % IMG['sup_l'])
-    o.append('<text x="215" y="520" class="ut">Aqua thermal Super</text>')
-    o.append('</svg>')
-    return ''.join(o)
-
-
 # ================================================================ SVG: hydraulic scheme of a 4-module plant (general practice)
-def hyd_svg():
-    o = ['<svg class="hxs hys" viewBox="0 0 1720 560" xmlns="http://www.w3.org/2000/svg">']
-    xs = (130, 420, 710, 1000)
-    RH, SH = 330, 262          # return header y, supply header y
-    for i, x in enumerate(xs):
-        o.append('<rect x="%d" y="30" width="230" height="110" rx="14" class="odu"/><text x="%d" y="94" class="ut dk">Super №%d</text>' % (x, x + 115, i + 1))
-        xi, xo = x + 60, x + 170      # inlet (return), outlet (supply)
-        o.append('<path d="M%d %d V140" class="pq t-mid sm"/>' % (xi, RH))
-        o.append('<path d="M%d 140 V%d" class="pq t-cold sm"/>' % (xo, SH))
-        o.append('<path d="M%d %d V140" class="flw fsm"/><path d="M%d 140 V%d" class="flw fsm"/>' % (xi, RH, xo, SH))
-        # filter on the inlet, valves on both
-        o.append('<path d="M%d 186 l-16 26 h32 Z" class="flt"/>' % xi)
-        o.append('<path d="M%d 232 l-14 -9 v18 Z M%d 232 l14 -9 v18 Z" class="vlv"/>' % (xi - 14, xi + 14) if False else '')
-        o.append('<g class="vlv"><path d="M%d 160 l-12 -8 v16 Z"/><path d="M%d 160 l12 -8 v16 Z"/></g>' % (xi, xi))
-        o.append('<g class="vlv"><path d="M%d 160 l-12 -8 v16 Z"/><path d="M%d 160 l12 -8 v16 Z"/></g>' % (xo, xo))
-    # supply header: from module 1 outlet to the right, to the buffer tank
-    sh = 'M300 %d H1330' % SH
-    o.append('<path d="%s" class="pq t-cold"/><path d="%s" class="flw"/>' % (sh, sh))
-    # return header fed from the LEFT end (reverse return)
-    rh = 'M80 %d H1060' % RH
-    o.append('<path d="%s" class="pq t-mid"/><path d="%s" class="flw"/>' % (rh, rh))
-    # buffer tank
-    o.append('<rect x="1330" y="200" width="100" height="230" rx="40" class="tank2"/><text x="1380" y="322" class="tsm">%s</text>' % TS('бак', 'tank'))
-    o.append('<path d="M1380 200 V176" class="pq t-cold sm"/><circle cx="1380" cy="168" r="10" class="av"/><text x="1380" y="150" class="tsm">%s</text>' % TS('повітровідвідник', 'air vent'))
-    # secondary circuit to terminals
-    s2 = 'M1430 240 H1580'
-    o.append('<path d="%s" class="pq t-cold"/><path d="%s" class="flw"/>' % (s2, s2))
-    o.append('<circle cx="1505" cy="240" r="24" class="pmp"/><path d="M1494 229 L1520 240 L1494 251 Z" class="pmpa"/><text x="1505" y="205" class="tsm">%s</text>' % TS('насос 2', 'pump 2'))
-    o.append('<rect x="1580" y="210" width="120" height="200" rx="14" class="term"/><text x="1640" y="300" class="tt">%s</text><text x="1640" y="330" class="tt s">%s</text>' % (TS('спожи-', 'termi-'), TS('вачі', 'nals')))
-    # return from terminals to the left end of the return header + tank return
-    r2 = 'M1640 410 V500 H80 V%d' % RH
-    o.append('<path d="%s" class="pq t-mid"/><path d="%s" class="flw"/>' % (r2, r2))
-    o.append('<path d="M1380 430 V500" class="pq t-mid sm"/>')
-    # primary pump (built into M versions) + expansion tank + strainer on the common return
-    o.append('<circle cx="80" cy="430" r="24" class="pmp"/><path d="M69 441 L80 415 L91 441 Z" class="pmpa"/>')
-    o.append('<text x="30" y="548" class="tsm l">%s</text>' % TS('насос 1 (у M-версії — вбудований)', 'pump 1 (built into M versions)'))
-    o.append('<ellipse cx="200" cy="440" rx="34" ry="22" class="exp"/><path d="M200 462 V500" class="pq t-mid sm"/><text x="200" y="404" class="tsm">%s</text>' % TS('розшир. бак', 'exp. tank'))
-    o.append(pill(1200, SH + 34, TS('подача', 'supply'), 't-cold', 160))
-    o.append(pill(560, RH + 36, TS('зворотна', 'return'), 't-mid', 170))
-    o.append(pill(1000, 535, TS('зворотна лінія заходить з протилежного кінця (Тіхельман)', 'the return enters from the opposite end (reverse return)'), 't-warn', 860))
-    o.append('</svg>')
-    return ''.join(o)
-
-
 # ================================================================ 1 Title
 S('''
 <div class="title-grid">
@@ -265,12 +170,7 @@ S('%s%s<div class="grid g3 a" style="gap:28px;align-items:stretch">%s%s%s</div>'
          'Super is a fully inverter R32 air-to-water heat pump chiller with vapour injection: heating up to 65 °C, DHW up to 62 °C (70 °C with a tank heater), chilled water 0…20 °C.'), 'fill')
 
 # ================================================================ 4 Principle: 3 modes
-steps4 = [('Опалення', 'Heating', 'вода 25…65 °C · повітря −25…43 °C', 'water 25…65 °C · air −25…43 °C', 'hot'),
-          ('ГВП', 'DHW', '30…62 °C, з ТЕНом у баку 70 °C', '30…62 °C, 70 °C with a tank heater', 'hot'),
-          ('Охолодження', 'Cooling', 'вода 0…20 °C · повітря −15…48 °C', 'water 0…20 °C · air −15…48 °C', 'cold')]
-S('%s%s<div class="a card svgc">%s</div><div class="st13 a">%s</div>' % (
-    st('in', ('принцип', 'principle')), h2('Три режими одного блока: опалення, ГВП, охолодження', 'One unit, three modes: heating, DHW, cooling'), hp_svg(),
-    ''.join('<div class="s%d"><em>%d</em><h3>%s</h3><span class="%s">%s</span></div>' % (i + 1, i + 1, T(a, b), c, U(T(u, e))) for i, (a, b, u, e, c) in enumerate(steps4))), 'tech tech4')
+TECH('heat3', ('Вступ · принцип', 'Introduction · principle'), ('Три режими одного блока: опалення, ГВП, охолодження', 'One unit, three modes: heating, DHW, cooling'))
 
 # ================================================================ 5 Divider Super
 S('<div class="center">%s<h1 class="a" style="margin-top:46px">%s</h1><p class="lead a" style="margin-top:28px">%s</p><div class="a" style="margin-top:40px;display:flex;gap:40px;justify-content:center">%s%s</div></div>' % (
@@ -305,7 +205,8 @@ S('''%s%s%s<div class="split" style="grid-template-columns:1.25fr .75fr;gap:34px
     '<div class="a card wbg2">%s<p class="cap">%s</p></div>' % (img('hydro', 260), T('Гідромодуль у корпусі Super (брошура Midea)', 'Hydro module inside the Super casing (Midea brochure)'))), 'fill')
 
 # ================================================================ 8 EVI animation (Romstal Clima)
-anim('su', ('EVI', 'EVI'), 'evi', 'Парова інжекція: 65 °C при −10 °C і обігрів до −25 °C', 'Vapour injection: 65 °C at −10 °C and heating down to −25 °C')
+TECH('evi', (SEC['su'][0] + ' · EVI', SEC['su'][1] + ' · EVI'), ('Парова інжекція: 65 °C при −10 °C і обігрів до −25 °C', 'Vapour injection: 65 °C at −10 °C and heating down to −25 °C'), odu='mars70', name=('Aqua thermal Super', 'Aqua thermal Super'), heat=('тепло у воду опалення', 'heat into heating water'), into=('у воду опалення', 'into heating water'),
+     low=('до −25 °C', 'down to −25 °C'), out=('обігрів надворі', 'outdoor, heating'))
 
 # ================================================================ 9 Technology
 S('''%s%s<div class="split" style="grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start"><div class="card">%s<h3 style="margin-top:14px">%s</h3><ul><li>%s</li></ul></div><div class="grid g2" style="gap:20px">%s%s%s%s</div></div>''' % (
@@ -318,7 +219,7 @@ S('''%s%s<div class="split" style="grid-template-columns:.8fr 1.2fr;gap:34px;ali
     card('Сервіс', 'Service', [('Оновлення програми через USB, без ноутбука і програматора.', 'Software update through USB, without a laptop or programmer.')], 'sm2')), 'fill')
 
 # ================================================================ 10 Cascade animation (Romstal Clima ch16)
-anim('su', ('каскад', 'cascade'), 'ch16', 'Каскад до 16 блоків: одна група, один пульт', 'Cascade of up to 16 units: one group, one controller')
+TECH('cas16', (SEC['su'][0] + ' · каскад', SEC['su'][1] + ' · cascade'), ('Каскад до 16 блоків: одна група, один пульт', 'Cascade of up to 16 units: one group, one controller'))
 
 # ================================================================ 11 Modularity facts
 S('%s%s<div class="kp a" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">%s%s%s</div><div class="grid g3 a" style="gap:22px;margin-top:22px">%s%s%s</div>' % (
@@ -360,7 +261,7 @@ S('''%s%s<div class="split" style="grid-template-columns:1.1fr .9fr;gap:34px;ali
          'Leaving water below 5 °C in cooling needs antifreeze (glycol). Glycol lowers capacity and flow: recheck the pump and HX.')), 'fill')
 
 # ================================================================ 14 BMS animation (Romstal Clima chbms)
-anim('su', ('керування', 'controls'), 'chbms', 'Modbus BMS: до 16 пультів і 256 блоків', 'Modbus BMS: up to 16 controllers and 256 units')
+TECH('bms', (SEC['su'][0] + ' · керування', SEC['su'][1] + ' · controls'), ('Modbus BMS: до 16 пультів і 256 блоків', 'Modbus BMS: up to 16 controllers and 256 units'))
 
 # ================================================================ 15 Divider design
 S('<div class="center">%s<h1 class="a" style="margin-top:46px">%s</h1><p class="lead a" style="margin-top:28px">%s</p></div>' % (
@@ -368,8 +269,8 @@ S('<div class="center">%s<h1 class="a" style="margin-top:46px">%s</h1><p class="
     T('Гідравліка, витрата, об’єм системи, розміщення на даху чи майданчику', 'Hydraulics, flow, system volume, siting on a roof or a pad')), 'divider')
 
 # ================================================================ 16 Hydraulic scheme
-S('%s%s<div class="a card svgc">%s</div><div class="grid g4 a" style="gap:18px;margin-top:16px">%s%s%s%s</div>' % (
-    st('des', ('гідравліка', 'hydraulics')), h2('Типова схема групи блоків', 'Typical layout of a unit group'), hyd_svg(),
+S('%s%s<div class="a">%s</div><div class="grid g4 a" style="gap:18px;margin-top:16px">%s%s%s%s</div>' % (
+    st('des', ('гідравліка', 'hydraulics')), h2('Типова схема групи блоків', 'Typical layout of a unit group'), schemes.plant(),
     card('Паралельно', 'In parallel', [('Блоки на спільних колекторах; зворотну лінію підводять з протилежного кінця — витрата між блоками рівна.', 'Units on common headers; the return enters from the opposite end so flow is equal.')], 'sm2'),
     card('На кожному блоці', 'At each unit', [('Запірна арматура на вході і виході, фільтр на вході, гнучкі вставки від вібрації.', 'Isolation valves in and out, an inlet strainer, flexible connectors against vibration.')], 'sm2'),
     card('Бак і два контури', 'Tank and two loops', [('Буферний бак розв’язує контур теплових насосів і споживачів: відтайка і мала витрата не зривають роботу.', 'A buffer tank decouples the heat pump loop from terminals: defrost and low flow do not upset operation.')], 'sm2'),
@@ -477,6 +378,8 @@ S('<div class="center"><h1 class="a">%s</h1><p class="lead a" style="margin-top:
 html = page(HERE, title='Урок 12. Великі чилери Midea: Aqua thermal Super',
             foot=('Урок 12 · Великі чилери Midea', 'Lesson 12 · Large Midea chillers'),
             css=('deck.css', 'lesson0.css', 'lesson3.css', 'lesson5.css', 'lesson6.css', 'lesson7.css', 'lesson9.css', 'lesson11.css', 'lesson13.css'),
-            anim=(ANIM_UK, ANIM_EN))
+            n=12,
+            pics=['aqua', 'aqua', 'acc-valve', 'aqua', 'aqua'],
+            line=[('mars70', 220), ('mars70', 260), ('mars70', 220)])
 open(OUT, 'w').write(html)
 print('slides', len(slides), 'bytes', len(html), 'QH45', QH45, 'QH55', QH55, 'PIN45', PIN45, 'QC7', QC7, 'FLOW', round(FLOW, 1), 'FMOD', round(FMOD, 1), 'QN1', QN1)
