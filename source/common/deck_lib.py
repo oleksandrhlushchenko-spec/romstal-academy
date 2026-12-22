@@ -4,7 +4,7 @@
 Файл стилю чи скрипту береться з папки уроку, а якщо там його немає, з цієї папки (common/).
 Відмінності, які потрібні лише одному уроку, лежать у його папці під тим самим іменем (напр. lesson3/src/lesson3.css).
 """
-import base64, hashlib, json, os, re
+import base64, json, os, re
 
 import look
 import tech
@@ -82,20 +82,13 @@ def S(html, cls=''):
     slides.append('<section class="slide %s">%s</section>' % (cls, html))
 
 
-def line_art(html):
-    """Креслення (перелік у line.json, рахує source/lineart.py) показуємо світлими лініями на темному."""
-    art = set(json.loads(read(COMMON, 'line.json')))
-    return re.sub(r'<div class="(docimg|fig)([^"]*)"([^>]*)>(\s*(?:<i[^>]*>.*?</i>)?\s*)<img src="([^"]+)"', lambda m: '<div class="%s%s%s"%s>%s<img src="%s"' % (
-        m[1], ' line' if hashlib.md5(m[5].encode()).hexdigest()[:12] in art else '', m[2], m[3], m[4], m[5]), html, flags=re.S)
-
-
 def page(here, title, foot, css, n, pics=(), line=()):
     """Готова колода одним файлом: стилі, шрифт, логотип і скрипти вшиті.
 
     n — номер уроку (масштаб тексту з fit.json), pics — фото плиток плану, line — фото на слайді «Запитання і тест».
     """
     fit = json.loads(read(COMMON, 'fit.json')).get(str(n), {})
-    body = line_art('\n'.join(look.apply(slides, dict(pics=pics, line=line), fit)))
+    body = '\n'.join(look.apply(slides, dict(pics=pics, line=line), fit))
     tk = '<script>%s%s</script>\n' % (read(COMMON, 'tk.js'), '\n'.join(tech.JS)) if tech.JS else ''
     js = read(here, 'deck.js')
     assert DECK0_FOOT in js
