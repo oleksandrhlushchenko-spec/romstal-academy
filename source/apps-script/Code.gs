@@ -27,7 +27,7 @@ function seen_(sh, when, email, lesson) {
   var last = sh.getLastRow(), n = Math.min(last - 1, 300);
   if (n < 1) return false;
   return sh.getRange(last - n + 1, 1, n, 5).getValues().some(function (r) {
-    return r[0] instanceof Date && Math.abs(r[0].getTime() - when.getTime()) < 1000 && String(r[3]) === email && String(r[4]) === String(lesson);
+    return Math.abs(new Date(r[0]).getTime() - when.getTime()) < 1000 && String(r[3]) === email && String(r[4]) === String(lesson);
   });
 }
 
