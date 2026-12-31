@@ -224,8 +224,8 @@ S('%s%s<div class="grid g2 a" style="gap:40px">%s%s</div>%s' % (st('hw', 'зов
         ['O/S, SV4', ('Масловідділювач і повернення мастила', 'Oil separator and oil return')],
         ['ACC', ('Відділювач рідини перед компресором', 'Accumulator before the compressor')],
         ['SV7', ('Скидання високого тиску на низький бік', 'High pressure bypass to the low side')]])
-    , note('Назви за Service Manual V8 HR, розд. 1. У ЗБ на 6 тонн один компресор; SV3 (байпас низького тиску) у ньому немає. Контур ЗБ Hyper Heat в IOM такий самий.',
-           'Names from the V8 HR Service Manual, ch. 1. The 6 ton ODU has one compressor and no SV3 (low pressure bypass). The Hyper Heat ODU circuit in the IOM is the same.')), 'fill')
+    , note('Назви за Service Manual V8 HR, розд. 1. У ЗБ 72K один компресор, у Hyper Heat 96K і 120K їх два; решта контуру така сама. SV3 (байпас низького тиску) у 72K немає.',
+           'Names from the V8 HR Service Manual, ch. 1. The 72K ODU has one compressor, Hyper Heat 96K and 120K have two; the rest of the circuit is the same. The 72K has no SV3 (low pressure bypass).')), 'fill')
 
 # ================================================================ 11 Bridge
 TECH('bridge', sg('hw', 'міст зворотних клапанів', 'check valve bridge'), ('Чому напрямок у двох трубах ніколи не змінюється', 'Why the flow direction in the two pipes never changes'), fn=scheme.bridge, lg=True)
@@ -237,12 +237,13 @@ S('%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:44px"><d
     table([('По порядку', 'In order'), ('Що відбувається', 'What happens')], [
         ['L/S', ('Газ іде вгору, у газову лінію портів. Рідина йде вниз.', 'Gas goes up to the port gas line. Liquid goes down.')],
         ['PHE A', ('Перше переохолодження рідини', 'First liquid subcooling')],
-        ['EEV1 / SVMC1', ('Знижує тиск рідини: PS1 до клапана, PS2 після. Так конденсат від ВБ може зайти в лінію', 'Drops the liquid pressure: PS1 before, PS2 after. This lets IDU condensate enter the line')],
-        [('Точка після EEV1', 'Point after EEV1'), ('Сюди приходить конденсат від ВБ, які гріють', 'Condensate from the heating IDUs joins here')],
+        ['EEV1 / SVMC1', ('Знижує тиск рідини, щоб зайшов конденсат', 'Drops the liquid pressure to let condensate in')],
+        [('Після EEV1', 'After EEV1'), ('Сюди приходить конденсат від ВБ, які гріють', 'Condensate from the heating IDUs joins here')],
         ['PHE B', ('Друге переохолодження вже спільного потоку', 'Second subcooling of the combined flow')],
-        ['EEV2, EEV3', ('Беруть частину рідини, вона кипить у PHE B і PHE A та йде в трубу НТ. EEV2 — в охолодженні, EEV3 — в обігріві', 'Take part of the liquid; it boils in PHE B and PHE A and goes to the LP pipe. EEV2 in cooling, EEV3 in heating')]]),
+        ['EEV2', ('Охолодження: частина рідини кипить у PHE B і PHE A', 'Cooling: part of the liquid boils in PHE B and PHE A')],
+        ['EEV3', ('Обігрів: пропускає в трубу НТ увесь конденсат; у «переважно обігрів» — лише зайвий', 'Heating: passes all condensate to the LP pipe; in mainly heating only the surplus')]]),
     card('Датчики', 'Sensors', [('PS1, PS2 — тиск до і після EEV1. PS3 — тиск у трубі НТ.', 'PS1, PS2 — pressure before and after EEV1. PS3 — LP pipe pressure.'),
-                                ('Tm1…Tm4 — температури навколо PHE A і PHE B, за ними рахують переохолодження.', 'Tm1…Tm4 — temperatures around PHE A and PHE B, used to calculate subcooling.')], 'sm2')), 'fill')
+                                ('Tm1, Tm2, Tm4 — температури біля PHE A і B. Tm3 є лише в додатковому MS.', 'Tm1, Tm2, Tm4 — temperatures at PHE A and B. Tm3 is only in the sub MS.')], 'sm2')), 'fill')
 
 # ================================================================ 13 Port
 TECH('port', sg('hw', 'порт', 'port'), ('Порт MS-блока: чотири лінії і два клапани', 'MS box port: four lines and two valves'), fn=scheme.port, lg=True)
@@ -258,7 +259,7 @@ TECH('mcool', sg('mode', '1 з 4', '1 of 4'), ('Охолодження: усі �
         ('1', ('Конденсація', 'Condensation'), ('у ЗБ', 'in the ODU'), R, ('весь гарячий газ стає рідиною в теплообміннику ЗБ', 'all hot gas becomes liquid in the ODU heat exchanger')),
         ('2', ('Труба ВТ', 'HP pipe'), ('рідина', 'liquid'), O, ('EEVE закритий, газу в трубі немає', 'EEVE is closed, no gas in the pipe')),
         ('3', ('Головний MS', 'Main MS'), ('переохолодження', 'subcooling'), O, ('частина рідини через EEV2 охолоджує решту', 'part of the liquid through EEV2 cools the rest')),
-        ('4', ('ВБ', 'IDUs'), ('кипіння', 'evaporation'), B, ('EEVn-C знижує тиск, рідина кипить і холодить', 'EEVn-C drops the pressure, liquid boils and cools')),
+        ('4', ('ВБ', 'IDUs'), ('кипіння', 'evaporation'), B, ('ЕРВ у самому ВБ знижує тиск, рідина кипить і холодить', 'the EEV inside the IDU drops the pressure, liquid boils and cools')),
         ('5', ('Труба НТ', 'LP pipe'), ('пара', 'vapour'), B, ('повертається у відділювач і компресор', 'returns to the accumulator and compressor'))])
 TECH('mmc', sg('mode', '2 з 4', '2 of 4'), ('Переважно охолодження: суміш у трубі ВТ', 'Mainly cooling: a mix in the HP pipe'), fn=scheme.circuit, lg=True, src=SRC('3.1.2'), mode='mc', idu='hcc', still=2,
      badges=[(1, 250, 40), (2, 755, 160), (3, 975, 82), (4, 1045, 345), (5, 815, 440)], cards=[
@@ -267,13 +268,13 @@ TECH('mmc', sg('mode', '2 з 4', '2 of 4'), ('Переважно охолодж�
         ('3', ('L/S у MS', 'L/S in the MS'), ('розділення', 'separation'), R, ('газ угору, до ВБ, який гріє; рідина вниз', 'gas up to the heating IDU; liquid down')),
         ('4', ('Конденсат', 'Condensate'), ('рекуперація', 'heat recovery'), O, ('рідина від ВБ обігріву йде до ВБ, які холодять', 'liquid from the heating IDU feeds the cooling IDUs')),
         ('5', ('Труба НТ', 'LP pipe'), ('пара', 'vapour'), B, ('від ВБ, які холодять, і з PHE', 'from the cooling IDUs and the PHEs'))])
-TECH('mheat', sg('mode', '3 з 4', '3 of 4'), ('Обігрів: труба НТ несе рідину', 'Heating: the LP pipe carries liquid'), fn=scheme.circuit, lg=True, src=SRC('3.1.3'), mode='h', idu='hhh', still=2,
+TECH('mheat', sg('mode', '3 з 4', '3 of 4'), ('Обігрів із впорскуванням: труба НТ несе рідину', 'Heating with injection: the LP pipe carries liquid'), fn=scheme.circuit, lg=True, src=SRC('3.1.3'), mode='h', idu='hhh', still=2,
      badges=[(1, 330, 345), (2, 1090, 190), (3, 1045, 345), (4, 815, 440), (5, 542, 420)], cards=[
         ('1', ('Труба ВТ', 'HP pipe'), ('гарячий газ', 'hot gas'), R, ('газ одразу йде до MS, повз теплообмінник ЗБ', 'gas goes straight to the MS, past the ODU heat exchanger')),
         ('2', ('ВБ', 'IDUs'), ('конденсація', 'condensation'), R, ('газ віддає тепло приміщенням', 'gas gives its heat to the rooms')),
         ('3', ('Конденсат', 'Condensate'), ('через PHE B і EEV3', 'via PHE B and EEV3'), O, ('MS збирає рідину і віддає її в трубу НТ', 'the MS collects liquid and sends it to the LP pipe')),
         ('4', ('Труба НТ', 'LP pipe'), ('рідина', 'liquid'), O, ('у ЗБ вона кипить і бере тепло з вулиці', 'in the ODU it boils and takes heat from outdoors')),
-        ('5', ('Впорскування', 'Injection'), ('EEVC відкритий', 'EEVC open'), V, ('пара з PHE йде в компресор; без потреби EEVC закритий', 'vapour from the PHE goes to the compressor; EEVC closes when not needed'))])
+        ('5', ('Впорскування', 'Injection'), ('EEVC відкритий', 'EEVC open'), V, ('пара з PHE йде в компресор. Коли EEVC закритий, тиск знижує EEV3 і в трубі НТ іде суміш', 'vapour from the PHE goes to the compressor. With EEVC closed, EEV3 drops the pressure and the LP pipe carries a mix'))])
 TECH('mmh', sg('mode', '4 з 4', '4 of 4'), ('Переважно обігрів: суміш у трубі НТ', 'Mainly heating: a mix in the LP pipe'), fn=scheme.circuit, lg=True, src=SRC('3.1.5'), mode='mh', idu='hhc', still=2,
      badges=[(1, 755, 160), (2, 1045, 470), (3, 815, 440), (4, 250, 40), (5, 470, 205)], cards=[
         ('1', ('Труба ВТ', 'HP pipe'), ('гарячий газ', 'hot gas'), R, ('увесь газ іде до ВБ, які гріють', 'all gas goes to the heating IDUs')),
@@ -284,18 +285,18 @@ TECH('mmh', sg('mode', '4 з 4', '4 of 4'), ('Переважно обігрів:
 
 # ================================================================ 19 EVI
 TECH('evi', sg('mode', 'впорскування пари', 'vapour injection'), ('Обігрів на морозі: як працює EEVC і PHE', 'Heating in frost: how EEVC and the PHE work'), fn=scheme.injection,
-     src=('Спрощено за схемою 3.1.3, Service Manual V8 HR. Без впорскування (схема 3.1.4) EEVC закритий.', 'Simplified from diagram 3.1.3, V8 HR Service Manual. Without injection (diagram 3.1.4) EEVC is closed.'))
+     src=('Спрощено за схемою 3.1.3, Service Manual V8 HR. Без впорскування (схема 3.1.4) EEVC закритий, тиск знижує вже EEV3, і трубою НТ іде пара + рідина.', 'Simplified from diagram 3.1.3, V8 HR Service Manual. Without injection (diagram 3.1.4) EEVC is closed, EEV3 already drops the pressure and the LP pipe carries vapour + liquid.'))
 
 # ================================================================ 20 What flows where
 S('%s%s%s%s' % (st('mode', 'підсумок', 'summary'), h2('Що тече в двох трубах у кожному режимі', 'What flows in the two pipes in each mode'),
     table([('Режим', 'Mode'), ('Теплообмінник ЗБ', 'ODU heat exchanger'), ('Труба ВТ → MS', 'HP pipe → MS'), ('Труба НТ → ЗБ', 'LP pipe → ODU'), 'EEVE', 'EEVC'], [
         [('Охолодження', 'Cooling'), ('конденсатор', 'condenser'), fz('liq'), fz('gas'), ('закритий', 'closed'), ('закритий', 'closed')],
         [('Переважно охолодження', 'Mainly cooling'), ('конденсатор', 'condenser'), fz('mid'), fz('gas'), ('+газ до L/S', 'gas to the L/S'), ('закритий', 'closed')],
-        [('Обігрів', 'Heating'), ('випарник', 'evaporator'), fz('hot'), fz('liq'), ('закритий', 'closed'), ('+впорскування', 'injection')],
-        [('Обігрів без впорскування', 'Heating without injection'), ('випарник', 'evaporator'), fz('hot'), fz('liq'), ('закритий', 'closed'), ('закритий', 'closed')],
+        [('Обігрів із впорскуванням', 'Heating with injection'), ('випарник', 'evaporator'), fz('hot'), fz('liq'), ('закритий', 'closed'), ('+впорскування', 'injection')],
+        [('Обігрів без впорскування', 'Heating without injection'), ('випарник', 'evaporator'), fz('hot'), fz('mid2'), ('закритий', 'closed'), ('закритий', 'closed')],
         [('Переважно обігрів', 'Mainly heating'), ('випарник', 'evaporator'), fz('hot'), fz('mid2'), ('+пара від L/S', 'vapour from the L/S'), ('закритий', 'closed')]], 'gl c'),
-    warn('Назви «ВТ» і «НТ» означають тиск, не фазу. У трубі НТ в обігріві йде рідина, а не пара. Через це за температурою труби не можна судити, що система «переплутала» труби.',
-         'The names “HP” and “LP” mean pressure, not phase. In heating the LP pipe carries liquid, not vapour. So pipe temperature alone does not prove the pipes are swapped.')), 'fill')
+    warn('Назви «ВТ» і «НТ» означають тиск, не фазу. В обігріві труба НТ несе рідину (з впорскуванням) або пару з рідиною (без нього). Через це за температурою труби не можна судити, що система «переплутала» труби.',
+         'The names “HP” and “LP” mean pressure, not phase. In heating the LP pipe carries liquid (with injection) or vapour with liquid (without it). So pipe temperature alone does not prove the pipes are swapped.')), 'fill')
 
 
 # ================================================================ 21 Balance
@@ -325,20 +326,20 @@ S('%s%s<div class="grid g3 a" style="gap:28px">%s%s%s</div>%s' % (st('ctl', 'п�
                                         ('В обігріві через нього йде конденсат до EEV3.', 'In heating, condensate passes through it to EEV3.')]),
     card('PHE C · додатковий MS', 'PHE C · sub MS', [('Рідина для додаткового MS відходить перед PHE B, тож іде без другого переохолодження.', 'Liquid for the sub MS branches off before PHE B, so it skips the second subcooling.'), ('PHE C з власним EEV2 повертає переохолодження.', 'PHE C with its own EEV2 restores subcooling.'),
                                         ('Сепаратора в додатковому MS немає: газ і рідина приходять уже окремо.', 'The sub MS has no separator: gas and liquid arrive already apart.')]),
-    note('Холод для всіх трьох теплообмінників дає сам холодоагент: частина рідини проходить через клапан, кипить з іншого боку пластин і йде в лінію НТ. Service Manual V8 HR, розд. 1.5, 1.6 і 3.',
-         'The refrigerant itself cools all three: part of the liquid passes a valve, boils on the other side of the plates and goes to the LP line. V8 HR Service Manual, ch. 1.5, 1.6 and 3.')), 'fill')
+    note('В охолодженні холод для всіх трьох теплообмінників дає сам холодоагент: частина рідини проходить через клапан, кипить з іншого боку пластин і йде в лінію НТ. Service Manual V8 HR, розд. 1.5, 1.6 і 3.',
+         'In cooling the refrigerant itself cools all three: part of the liquid passes a valve, boils on the other side of the plates and goes to the LP line. V8 HR Service Manual, ch. 1.5, 1.6 and 3.')), 'fill')
 
 # ================================================================ 23 Control
 S('%s%s%s%s' % (st('ctl', 'автоматика', 'automation'), h2('Що чим керує: тиски, температури, клапани', 'What controls what: pressures, temperatures, valves'),
     table([('Вузол', 'Part'), ('Охолодження', 'Cooling'), ('Обігрів', 'Heating'), ('Одночасно', 'Both at once')], [
-        [('Компресор', 'Compressor'), ('тримає Te: авто 6 °C, вибір −3…+11 °C', 'holds Te: auto 6 °C, range −3…+11 °C'), ('тримає Tc: авто 45 °C, вибір 41–51 °C', 'holds Tc: auto 45 °C, range 41–51 °C'), ('+стежить за обома', 'tracks both')],
-        ['EEVA/B', ('переохолодження після конденсатора', 'subcooling after the condenser'), ('перегрів T8 − Te', 'superheat T8 − Te'), ('за роллю теплообмінника', 'by the heat exchanger role')],
+        [('Компресор', 'Compressor'), ('тримає Te: авто 6 °C, вибір −3…+11 °C', 'holds Te: auto 6 °C, range −3…+11 °C'), ('тримає Tc: завод 48 °C, вибір 41–51 °C', 'holds Tc: factory 48 °C, range 41–51 °C'), ('+стежить за обома', 'tracks both')],
+        ['EEVA/B', ('переохолодження після конденсатора', 'subcooling after the condenser'), ('перегрів T8 − Te; без впорскування — перегрів нагнітання', 'superheat T8 − Te; without injection, discharge superheat'), ('за роллю теплообмінника', 'by the heat exchanger role')],
         ['EEVC', '—', ('перегрів нагнітання, ціль 22 або 30 °C', 'discharge superheat, target 22 or 30 °C'), ('у «переважно обігрів» закритий', 'closed in mainly heating')],
         ['EEVE', '—', '—', ('+газ для ВБ обігріву або пара повз випарник', 'gas for heating IDUs or vapour past the evaporator')],
-        [('EEVn-C порту', 'Port EEVn-C'), ('перегрів ВБ', 'IDU superheat'), ('переохолодження ВБ', 'IDU subcooling'), ('свій режим на кожен порт', 'each port has its own mode')],
-        ['EEVD', ('температура плати, ціль 70 °C', 'board temperature, target 70 °C'), ('так само', 'the same'), ('так само', 'the same')]], 'gl sm'),
-    note('Te — температура кипіння, Tc — температура конденсації. Захист: Pc ≥ 3,85 МПа — P12, Pe < 0,07 МПа — P22, нагнітання ≥ 120 °C — F72. Service Manual V8 HR, розд. «Control».',
-         'Te is evaporating temperature, Tc is condensing temperature. Protections: Pc ≥ 3.85 MPa — P12, Pe < 0.07 MPa — P22, discharge ≥ 120 °C — F72. V8 HR Service Manual, Control part.')), 'fill')
+        [('ЕРВ у ВБ', 'EEV inside the IDU'), ('перегрів ВБ', 'IDU superheat'), ('переохолодження ВБ', 'IDU subcooling'), ('за режимом свого порту', 'by the mode of its port')],
+        ['EEVD', ('відкритий, 480 імпульсів', 'open, 480 pulses'), ('температура плати, ціль 70 °C', 'board temperature, target 70 °C'), ('за роллю теплообмінника', 'by the heat exchanger role')]], 'gl sm'),
+    note('Te — температура кипіння, Tc — температура конденсації. EEVn-C і EEVn-D у MS — запірні клапани порту. Захист: Pc ≥ 3,85 МПа — P12, Pe < 0,07 МПа — P22, нагнітання ≥ 120 °C — F72. Service Manual V8 HR, розд. «Control».',
+         'Te is evaporating temperature, Tc is condensing temperature. EEVn-C and EEVn-D in the MS are port shut-off valves. Protections: Pc ≥ 3.85 MPa — P12, Pe < 0.07 MPa — P22, discharge ≥ 120 °C — F72. V8 HR Service Manual, Control part.')), 'fill')
 
 # ================================================================ 24 Defrost and oil
 S('%s%s<div class="grid g2 a" style="gap:36px">%s%s</div>%s' % (st('ctl', 'спеціальні режими', 'special modes'), h2('Відтайка і повернення мастила', 'Defrost and oil return'),
@@ -398,7 +399,7 @@ S('%s%s<div class="split" style="grid-template-columns:.8fr 1.2fr;gap:44px">%s<d
         ['MDC12N10', '12', '576 (168,8)', '1270 × 300 × 654'], ['MDC16N10', '16', '576 (168,8)', '1270 × 300 × 654']], 'gl sm nw'),
     card('Порт', 'Port', [('До 5 ВБ і до 54 kBtu/h (15,8 кВт).', 'Up to 5 IDUs and 54 kBtu/h (15.8 kW).'), ('Усі ВБ одного порту працюють в одному режимі.', 'All IDUs on one port run in the same mode.'), ('ВБ 72K і 96K — на два порти через комплект FQZHN-10A.', '72K and 96K IDUs use two ports with the FQZHN-10A kit.')], 'sm2'),
     card('Блок', 'Box', [('Закінчення -M — головний, -V — додатковий.', 'Suffix -M is main, -V is sub.'), ('Є дренаж 25 мм: клапани і PHE холодні.', 'There is a 25 mm drain: valves and PHEs are cold.'), ('Живлення 208/230 В, 1 фаза.', 'Power 208/230 V, single phase.')], 'sm2'),
-    note('Engineering Data Book, табл. 2-1.10…2-1.12. Сума індексів ВБ — 50–150 % від ЗБ для звичайних ВБ (табл. 1-5.1).', 'Engineering Data Book, tables 2-1.10…2-1.12. IDU index total is 50–150 % of the ODU for standard IDUs (table 1-5.1).')), 'fill')
+    note('Engineering Data Book, табл. 2-1.9…2-1.12. Сума індексів ВБ — 50–150 % від ЗБ для звичайних ВБ (табл. 1-5.1).', 'Engineering Data Book, tables 2-1.9…2-1.12. IDU index total is 50–150 % of the ODU for standard IDUs (table 1-5.1).')), 'fill')
 
 # ================================================================ 29 Example
 S('%s%s<div class="split" style="grid-template-columns:.9fr 1.1fr;gap:44px">%s%s</div>%s' % (st('des', 'приклад', 'example'), h2('Приклад з інструкції: 96K + 96K і шість ВБ', 'Manual example: 96K + 96K and six IDUs'),
@@ -422,7 +423,7 @@ S('%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px"><div cl
     st('des', 'заправка', 'charge'), h2('Дозаправка: чому рахують і трубу ВТ', 'Extra charge: why the HP pipe counts too'),
     T('Дозаправка R454B', 'R454B extra charge'), 'R = R<sub>ODU</sub> + R<sub>HP</sub> + R<sub>L</sub> + R<sub>MM</sub> + R<sub>SM</sub> + R<sub>CC</sub>',
     table([('Труба, мм', 'Pipe, mm'), ('Труба ВТ, кг/м', 'HP pipe, kg/m'), ('Рідинна, кг/м', 'Liquid, kg/m')], [
-        ['6,35 / 9,52', '—', '0,020 / 0,053'], ['12,7', '—', '0,100'], ['15,88', '+0,070', '0,160'], ['19,05', '+0,120', '0,240'], ['22,2', '+0,200', '—'], ['28,6', '+0,300', '—']], 'gl sm nw'),
+        ['6,35 / 9,52', '—', '0,020 / 0,053'], ['12,7', '—', '0,100'], ['15,88', '+0,070', '0,160'], ['19,05', '+0,120', '0,240'], ['22,2', '+0,200', '0,330'], ['28,6', '+0,300', '0,575']], 'gl sm nw'),
     table([('Складова', 'Part'), ('Скільки, кг', 'How much, kg')], [
         [('ЗБ: 72K / 96K і 120K', 'ODU: 72K / 96K and 120K'), '1,04 / 4,84'], [('Головний MS: 4 / 6 / 8 / 12 / 16 портів', 'Main MS: 4 / 6 / 8 / 12 / 16 ports'), '3,2 / 3,5 / 3,8 / 4,8 / 5,4'],
         [('Додатковий MS: ті самі порти', 'Sub MS: same ports'), '1,8 / 2,1 / 2,3 / 3,0 / 3,4'], [('Коефіцієнт 100–160 % / понад 160 %', 'Ratio 100–160 % / above 160 %'), '0,8 / 1,3']], 'gl sm'),
@@ -448,7 +449,7 @@ S('%s%s%s%s' % (st('des', 'сервіс', 'service'), h2('Коди і симпт
         ['!U13', ('ЗБ не бачить головного MS', 'The ODU does not see the main MS'), ('адресу 1, зв’язок ЗБ — MS, живлення MS', 'address 1, ODU to MS link, MS power')],
         ['!U54', ('MS підключено до ЗБ «тепловий насос»', 'An MS is connected to a heat pump ODU'), ('модель ЗБ: має бути серія 2R', 'the ODU model: it must be the 2R series')],
         ['A82', ('Несправність MS-блока', 'MS box fault'), ('код на платі самого MS', 'the code on the MS board')],
-        ['bA1', ('HyperLink не може рухати ЕРВ MS-блока', 'HyperLink cannot move the MS box EEV'), ('клапан, його роз’єм і живлення', 'the valve, its connector and power')],
+        ['bA1', ('HyperLink не може рухати ЕРВ MS-блока', 'HyperLink cannot move the MS box EEV'), ('живлення MS, кабель HyperLink ≥ 1,5 мм² і ≤ 200 м, клапан, плати', 'MS power, HyperLink cable ≥ 1.5 mm² and ≤ 200 m, the valve, boards')],
         ['P12, P22', ('Захист за високим і низьким тиском', 'High and low pressure protection'), ('запірні клапани, заправку, вентилятори', 'stop valves, charge, fans')],
         [('ВБ холодить слабо і шумить', 'IDU cools poorly and is noisy'), ('Газ у рідинній лінії', 'Gas in the liquid line'), ('переохолодження за Tm, заправку, діаметри', 'subcooling by Tm sensors, charge, pipe sizes')],
         [('Холодно на одному порту, коли треба тепло', 'One port is cold when heat is needed'), ('EEVn-D не перемкнувся або переплутано порт', 'EEVn-D did not switch or the port is swapped'), ('адресу ВБ і порту, роз’єм клапана', 'IDU and port address, valve connector')]], 'gl sm'),

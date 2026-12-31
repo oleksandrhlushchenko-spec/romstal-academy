@@ -95,7 +95,7 @@ def circuit(mode, idu, badges, still=2):
     b += seg(liq, 'liq') + (seg('M430 160 H420', 'tpl') if heat else '')
     # впорскування пари
     inj = mode == 'h'
-    b += seg('M470 235 V318 H512 V222 H542 V545 H90 V508' if inj else 'M470 250 V318 H512 V222 H542 V545 H90 V508', 'mid' if inj else '')
+    b += (seg('M470 235 V276', 'liq') if inj else '') + seg('M470 304 V318 H512 V222 H542 V545 H90 V508' if inj else 'M470 250 V318 H512 V222 H542 V545 H90 V508', 'mid' if inj else '')
     # лінія «4-ходовий — міст клапанів»
     ln = 'M160 300 H200 V345 H630' if heat else 'M630 345 H200 V300 H160'
     b += seg(ln, 'hot' if heat else 'gas', True)
@@ -163,7 +163,7 @@ def circuit(mode, idu, badges, still=2):
         b += seg('M1090 %d H1330 L1350 %d' % (g1, gy), 'hot' if h else '', True) + seg('M1350 %d L1330 %d H1150' % (gy, g2), 'gas' if c else '', True)
         b += seg('M1322 %d L1302 %d H1210' % (ly, l1), 'liq' if h else '', True) + seg('M1270 %d H1302 L1322 %d' % (l2, ly), 'liq' if c else '', i < 2)
         b += seg('M1350 %d H1454' % gy if h else 'M1454 %d H1350' % gy, 'hot' if h else 'gas' if c else '')
-        b += (seg('M1454 %d H1322' % ly, 'liq') if h else seg('M1322 %d H1375' % ly, 'liq') + seg('M1375 %d H1454' % ly, 'tpl') if c else seg('M1322 %d H1454' % ly, ''))
+        b += (seg('M1454 %d H1322' % ly, 'liq') if h else seg('M1322 %d H1454' % ly, 'liq') if c else seg('M1322 %d H1454' % ly, ''))
         for x, yy, on, cc in ((1090, g1, h, R), (1150, g2, c, B), (1210, l1, h, O), (1270, l2, c, O)):
             b += dot(x, yy, 7, cc if on else '#54708f')
         b += '<circle cx="1350" cy="%d" r="15" fill="%s" stroke="%s" stroke-width="4"/>' % (gy, DK, R if h else B if c else '#54708f') + val(1378, ly, m != 's', k=.88)
@@ -274,7 +274,7 @@ def port():
         g += seg('M%d 90 H%d L%d 120' % (x0 + 40, gx - 25, gx), 'hot' if h else '', True) + seg('M%d 120 L%d 150 H%d' % (gx, gx - 25, x0 + 95), 'gas' if c else '', True)
         g += seg('M%d 330 L%d 300 H%d' % (lx, lx - 25, x0 + 150), 'liq' if h else '', True) + seg('M%d 360 H%d L%d 330' % (x0 + 205, lx - 25, lx), 'liq' if c else '', False)
         g += seg('M%d 120 H%d' % (gx, x0 + 470) if h else 'M%d 120 H%d' % (x0 + 470, gx), 'hot' if h else 'gas' if c else '')
-        g += seg('M%d 330 H%d' % (x0 + 470, lx), 'liq') if h else (seg('M%d 330 H%d' % (lx, x0 + 340), 'liq') + seg('M%d 330 H%d' % (x0 + 340, x0 + 470), 'tpl') if c else seg('M%d 330 H%d' % (lx, x0 + 470), ''))
+        g += seg('M%d 330 H%d' % (x0 + 470, lx), 'liq') if h else (seg('M%d 330 H%d' % (lx, x0 + 470), 'liq') if c else seg('M%d 330 H%d' % (lx, x0 + 470), ''))
         for x, n, cl, on, cc, y in L:
             g += dot(x, y, 9, cc if on else '#54708f')
         g += '<circle cx="%d" cy="120" r="24" fill="%s" stroke="%s" stroke-width="5"/>' % (gx, DK, col) + tx(gx, 78, 'EEVn-D', '', 'middle', fill='#fff') + val(x0 + 345, 330, m != 's', k=1.35) + tx(x0 + 345, 292, 'EEVn-C', '', 'middle', fill='#fff')
@@ -284,8 +284,8 @@ def port():
             g += dot(x0 + 262, 414 + i * 36, 9, cc if on else '#54708f') + tx(x0 + 282, 421 + i * 36, n, '', fill='#fff' if on else '#7f9cc0')
         b += '<g data-o="q%d">%s</g>' % (k, g)
     cards = [(None, ('Обігрів', 'Heating'), ('EEVn-D на газ ВТ', 'EEVn-D to HP gas'), R, ('EEVn-C і байпас випускають конденсат у лінію конденсату', 'EEVn-C and its bypass let the condensate out to the condensate line')),
-             (None, ('Охолодження', 'Cooling'), ('EEVn-D на пару НТ', 'EEVn-D to LP vapour'), B, ('рідина йде з рідинної лінії, EEVn-C знижує тиск', 'liquid comes from the liquid line, EEVn-C drops the pressure')),
-             (None, ('Очікування', 'Standby'), ('клапан ВБ закритий', 'IDU valve closed'), '#a9c7e6', ('в охолодженні 0 імпульсів; в обігріві ЕРВ лишають прочиненим на 56 або 72, тому газ трохи тече', 'in cooling 0 pulses; in heating the EEV stays open at 56 or 72, so a little gas flows'))]
+             (None, ('Охолодження', 'Cooling'), ('EEVn-D на пару НТ', 'EEVn-D to LP vapour'), B, ('EEVn-C відкритий, рідина йде до ВБ; тиск знижує ЕРВ у самому ВБ', 'EEVn-C is open, liquid goes to the IDU; the EEV inside the IDU drops the pressure')),
+             (None, ('Очікування', 'Standby'), ('клапан ВБ закритий', 'IDU valve closed'), '#a9c7e6', ('ЕРВ самого ВБ: в охолодженні 0 імпульсів, в обігріві 56 або 72, тому газ трохи тече', 'EEV inside the IDU: 0 pulses in cooling, 56 or 72 in heating, so a little gas flows'))]
     js = "F('a',1);var z=/static/.test(location.search);for(var i=0;i<3;i++)A('q'+i,z||p===i?1:.4)"
     return cards, ('n — номер порту, 0…15. Service Manual V8 HR, розд. 1.5; режими за схемами потоків розд. 3.', 'n is the port number, 0…15. V8 HR Service Manual, ch. 1.5; modes from the flow diagrams in ch. 3.'), b, js, 21, 1
 
