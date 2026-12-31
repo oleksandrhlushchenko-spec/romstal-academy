@@ -311,3 +311,39 @@ def injection():
              ('', ('EEVA/B', 'EEVA/B'), ('низький тиск', 'low pressure'), B, ('рідина входить холоднішою', 'liquid enters colder')),
              ('', ('Випарник', 'Evaporator'), ('до −30 °C', 'down to −30 °C'), B, ('тепло з вулиці', 'heat from outdoors'))]
     return cards, None, b, JSC, 30, 13
+
+
+# ================================================================ рівні тиску в двох трубах за режимами (якісно) і де його знижують
+def pressure():
+    YH, YS = 118, 480
+    b = ''.join('<path d="M176 %d H1690" stroke="%s" stroke-width="3" stroke-dasharray="4 12" opacity=".55"/>' % (y, c) for y, c in ((YH, R), (YS, B)))
+    b += tx(160, YH + 8, ('високий тиск', 'high pressure'), 'nm', 'end', fill=R) + tx(160, YS + 8, ('всмоктування', 'suction'), 'nm', 'end', fill=B)
+    ih, ms, od = ('ЕРВ у ВБ', 'IDU EEV'), ('EEV3', 'EEV3'), ('EEVA/B', 'EEVA/B')
+    # клапани на одній висоті стоять паралельно
+    M = [([('Охолодження', 'Cooling')], 'liq', 'gas', YS, [ih]),
+         ([('Переважно', 'Mainly'), ('охолодження', 'cooling')], 'tph', 'gas', YS, [ih]),
+         ([('Обігрів', 'Heating'), ('із впорскуванням', 'with injection')], 'hot', 'liqr', 225, [od]),
+         ([('Обігрів без', 'Heating without'), ('впорскування', 'injection')], 'hot', 'tpl', 392, [ms]),
+         ([('Переважно', 'Mainly'), ('обігрів', 'heating')], 'hot', 'tpl', 392, [ms, ih])]
+    for i, (n, hp, lp, yl, vs) in enumerate(M):
+        x = 190 + i * 302
+        cx = x + 143
+        g = '<rect class="sh" x="%d" y="8" width="286" height="540" rx="18" fill-opacity=".35"/>' % x + tx(cx, 38, n[0], 'nm', 'middle') + (tx(cx, 66, n[1], 'nm', 'middle') if len(n) > 1 else '')
+        ln = lambda d: '<path d="%s" fill="none" stroke="#54708f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' % d
+        y = 350 if vs[0] is od else 280 if len(vs) == 1 and yl == YS else 245
+        if len(vs) == 1:
+            g += ln('M%d %d V%d' % (cx, YH + 30, YS)) + val(cx, y, k=1.1) + tx(cx + 30, y + 7, vs[0])
+        else:
+            g += ln('M%d %d V185 H%d V%d H%d V%d' % (cx, YH + 30, cx - 90, 325, cx, YS)) + ln('M%d 185 H%d V325 H%d' % (cx, cx + 90, cx))
+            g += val(cx - 90, y, k=1.1) + tx(cx - 62, y + 2, vs[0]) + val(cx + 90, y, k=1.1) + tx(cx + 78, y + 46, vs[1], '', 'end')
+        for t, y, k in ((('Труба ВТ', 'HP pipe'), YH, hp), (('Труба НТ', 'LP pipe'), yl, lp)):
+            c = {'liqr': '#d9822b'}.get(k) or PHASE[k][0]
+            g += '<rect x="%d" y="%d" width="252" height="58" rx="14" fill="%s" stroke="%s" stroke-width="3"/>' % (cx - 126, y - 29, c, DK) + tx(cx, y - 3, t, 'nm', 'middle', fill='#fff') + tx(cx, y + 20, PHASE[k][1], '', 'middle', fill='#fff')
+        b += '<g class="kp" data-k="%d">%s</g>' % (i + 1, g)
+    cards = [(None, ('Охолодження', 'Cooling'), ('НТ = всмоктування', 'LP = suction'), B, ('манометр на трубі НТ показує тиск кипіння', 'a gauge on the LP pipe shows evaporating pressure')),
+             (None, ('Переважно охолодження', 'Mainly cooling'), ('НТ = всмоктування', 'LP = suction'), B, ('у трубі ВТ суміш, а тиск усе одно високий', 'the HP pipe carries a mix, yet the pressure is high')),
+             (None, ('Обігрів із впорскуванням', 'Heating with injection'), ('НТ вище за всмоктування', 'LP above suction'), O, ('рідина ще не пройшла EEVA/B у зовнішньому блоці', 'the liquid has not passed EEVA/B in the outdoor unit yet')),
+             (None, ('Обігрів без впорскування', 'Heating, no injection'), ('НТ трохи вище', 'LP slightly above'), V, ('тиск уже знизив EEV3, лишилися втрати в ЗБ', 'EEV3 has dropped the pressure, only ODU losses remain')),
+             (None, ('Переважно обігрів', 'Mainly heating'), ('НТ трохи вище', 'LP slightly above'), V, ('у трубу НТ сходяться потоки після EEV3 і ВБ, який холодить', 'flows after EEV3 and the cooling IDU meet in the LP pipe'))]
+    return cards, ('Рівні якісні, висновок зі схем 3.1.1–3.1.5. Тиск всмоктування: датчик LP або Gauge point зовнішнього блока (IOM, рис. 15-9, 15-11).',
+                   'Levels are qualitative, derived from diagrams 3.1.1–3.1.5. Suction pressure: LP sensor or outdoor unit gauge point (IOM, fig. 15-9, 15-11).'), b, JSC, 30, 13

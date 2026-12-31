@@ -8,7 +8,7 @@
   • EDB — V8 Heat Recovery Standard Series, Engineering Data Book, 2026-08-27 V4 (271 с.): MS-блоки, CR, діапазони.
   • Сторінка серії hvac.midea.com (Hyper Heat HR): теплова потужність на морозі.
   Копії PDF: Library проєкту, manuals/midea-v8-heat-recovery-r454b.
-Частки пари (слайди 7, 8, 21) — власний розрахунок за властивостями R454B (CoolProp), не дані Midea: Te 6 °C, Tc 45 °C, переохолодження 5 K,
+Частки пари (слайди 7, 8, 22) — власний розрахунок за властивостями R454B (CoolProp), не дані Midea: Te 6 °C, Tc 45 °C, переохолодження 5 K,
 перегрів 5 K, ізоентропний ККД 0,7, без втрат тиску і ковзання фаз."""
 import math, os, re, sys
 
@@ -20,11 +20,16 @@ from look import I, IC, P as PIC, pipe, pill, svg, tx  # noqa: E402
 from tech import B, G, O, R, V, room  # noqa: E402
 import scheme  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson15.html')
-IMG = {k: b64(os.path.join(HERE, 'img', k + '.webp'), 'image/webp') for k in ('doc_ms', 'doc_msplan', 'doc_mc', 'doc_trace')}
+IMG = {k: b64(os.path.join(HERE, 'img', k + '.webp'), 'image/webp') for k in ('doc_ms', 'doc_msplan', 'doc_mc', 'doc_trace', 'doc_blank', 'doc_heat', 'doc_oil')}
 
 
 def DOC(k, uk, en, mh=600):
     return '<div class="docimg a"><img src="%s" style="max-height:%dpx"><span>%s</span></div>' % (IMG[k], mh, T(uk, en))
+
+
+def ans(uk, en):
+    """кнопка, що показує відповіді вправи; у PDF (?static) відповіді видно одразу"""
+    return '<button type="button" class="ans15 a" onclick="event.stopPropagation();this.blur();this.closest(\'.slide\').classList.toggle(\'shown\')">%s</button>' % T(uk, en)
 
 
 def tc(c):
@@ -109,10 +114,10 @@ S('''<div class="title-grid"><div>%s<h1 class="a" style="margin-top:44px;font-si
 # ================================================================ 2 Agenda
 AG = [('8', 'Серія Hyper Heat HR і дві труби замість трьох', 'Hyper Heat HR series and two pipes instead of three'), ('12', 'Двофазний потік: частка пари, сепаратор', 'Two-phase flow: vapour share, separator'),
       ('14', 'Будова: зовнішній блок, міст клапанів, MS, порт', 'Layout: outdoor unit, valve bridge, MS, port'), ('5', 'Перерва', 'Break'),
-      ('18', 'Режими роботи на живих схемах', 'Operating modes on live diagrams'), ('8', 'Керування, відтайка, повернення мастила', 'Control, defrost, oil return'),
-      ('10', 'Траса, діаметри, MS-блоки, заправка', 'Piping, sizes, MS boxes, charge')]
+      ('20', 'Режими роботи на живих схемах', 'Operating modes on live diagrams'), ('14', 'Керування, відтайка, мастило, вправа', 'Control, defrost, oil, exercise'),
+      ('18', 'Траса, MS-блоки, заправка, дві вправи', 'Piping, MS boxes, charge, two exercises')]
 S('%s%s<div class="agenda a">%s<div class="ag qa"><em>15\'</em>%s</div></div>%s' % (
-    tag('План уроку · 1,5 год', 'Lesson plan · 1.5 h'), h2('Що розберемо сьогодні', 'What we will cover today'),
+    tag('План уроку · 1 год 45 хв', 'Lesson plan · 1 h 45 min'), h2('Що розберемо сьогодні', 'What we will cover today'),
     ''.join('<div class="ag%s"><em>%s\'</em>%s</div>' % (' pause' if u == 'Перерва' else '', m, T(u, e)) for m, u, e in AG), T('Запитання та тест', 'Q&A and test'),
     note('Скорочення: ВТ — високий тиск, НТ — низький тиск, ЗБ і ВБ — зовнішній і внутрішній блоки, MS — блок перемикання режимів, ЕРВ (EEV) — електронний розширювальний клапан.',
          'Abbreviations: HP — high pressure, LP — low pressure, ODU and IDU — outdoor and indoor units, MS — mode switch box, EEV — electronic expansion valve.')))
@@ -298,6 +303,9 @@ S('%s%s%s%s' % (st('mode', 'підсумок', 'summary'), h2('Що тече в 
     warn('Назви «ВТ» і «НТ» означають тиск, не фазу. В обігріві труба НТ несе рідину (з впорскуванням) або пару з рідиною (без нього). Через це за температурою труби не можна судити, що система «переплутала» труби.',
          'The names “HP” and “LP” mean pressure, not phase. In heating the LP pipe carries liquid (with injection) or vapour with liquid (without it). So pipe temperature alone does not prove the pipes are swapped.')), 'fill')
 
+# ================================================================ 21 Pressure in the two pipes
+TECH('press', sg('mode', 'тиск у трубах', 'pressure in the pipes'), ('Що покаже манометр на двох трубах', 'What a gauge shows on the two pipes'), fn=scheme.pressure, lg=True)
+
 
 # ================================================================ 21 Balance
 def bal(t, rows, cards):
@@ -355,6 +363,18 @@ S('%s%s<div class="grid g2 a" style="gap:36px">%s%s</div>%s' % (st('ctl', 'сп�
     warn('Коли труба НТ довго несе суміш, рідина й мастило стікають у нижні точки. Тому пастки мастила ставлять кожні 20 м підйому, якщо ЗБ вищий за ВБ більш ніж на 20 м.',
          'When the LP pipe carries a mix for a long time, liquid and oil drain to low points. So oil traps are fitted every 20 m of rise when the ODU is more than 20 m above the IDUs.')), 'fill')
 
+# ================================================================ Oil between two ODUs
+S('%s%s<div class="split" style="grid-template-columns:1.1fr .9fr;gap:40px">%s<div class="grid a" style="gap:20px">%s%s</div></div>' % (
+    st('ctl', 'мастило', 'oil'), h2('Два зовнішні блоки: мастило в трубі', 'Two outdoor units: oil in the pipe'),
+    DOC('doc_oil', 'IOM Hyper Heat HR, рис. 7-8 і 7-10', 'Hyper Heat HR IOM, fig. 7-8 and 7-10', 640),
+    card('Як прокладати', 'How to route the pipes', [
+        ('Труби між ЗБ ідуть рівно або з невеликим підйомом, до 15°.', 'Pipes between the ODUs run level or slightly upward, up to 15°.'),
+        ('Труба і рефнет не вищі за патрубки блока.', 'The pipe and branch joint are not higher than the unit connections.'),
+        ('Між ЗБ 2 м або більше: на трубі НТ роблять петлю для мастила, висота від 200 мм.', 'With 2 m or more between ODUs the LP pipe gets an oil trap, at least 200 mm high.')], 'sm2'),
+    card('Навіщо', 'Why', [
+        ('Мастило стікає в найнижче місце. Якщо труба опущена до блока, який стоїть, воно збирається там.', 'Oil drains to the lowest point. If the pipe slopes down to an idle unit, oil collects there.'),
+        ('Тоді іншому компресору мастила бракує.', 'Then the other compressor runs short of oil.')], 'sm2')), 'fill')
+
 # ================================================================ 25 Original diagram
 S('%s%s<div class="split" style="grid-template-columns:1.2fr .8fr;gap:40px">%s<div class="grid a" style="gap:20px">%s%s</div></div>' % (
     st('ctl', 'читаємо схему', 'reading the diagram'), h2('Оригінальна схема Midea: переважно охолодження', 'The original Midea diagram: mainly cooling'),
@@ -367,6 +387,18 @@ S('%s%s<div class="split" style="grid-template-columns:1.2fr .8fr;gap:40px">%s<d
         ('Знайдіть EEVE і покажіть, де газ зустрічається з рідиною.', 'Find EEVE and show where gas meets liquid.'),
         ('Простежте конденсат першого ВБ до ВБ, який холодить.', 'Trace the condensate of the first IDU to a cooling IDU.'),
         ('Покажіть, де в додатковому MS рідину ще раз переохолоджують.', 'Show where liquid is subcooled again in the sub MS.')], 'sm2')), 'fill')
+
+# ================================================================ Exercise 1
+S('%s%s<div class="split ex15" style="grid-template-columns:1.5fr .7fr;gap:36px"><div class="sw15 a">%s%s</div><div class="grid" style="gap:20px">%s%s</div></div>' % (
+    st('ctl', 'вправа 1', 'exercise 1'), h2('Вправа 1: розфарбуйте обігрів із впорскуванням', 'Exercise 1: colour heating with injection'),
+    DOC('doc_blank', 'Схема 3.1.3, Service Manual V8 HR. Кольори прибрано для вправи, стрілки лишилися.', 'Diagram 3.1.3, V8 HR Service Manual. Colours removed for the exercise, arrows kept.', 660),
+    DOC('doc_heat', 'Відповідь: оригінальна схема 3.1.3. Червоний — газ, жовтий — рідина, синій — низький тиск.', 'Answer: original diagram 3.1.3. Red is gas, yellow is liquid, blue is low pressure.', 660).replace('docimg a', 'docimg an15'),
+    card('Завдання', 'Tasks', [
+        ('Розфарбуйте трубу ВТ і трубу НТ від ЗБ до MS.', 'Colour the HP and LP pipes from the ODU to the MS.'),
+        ('Позначте два відкриті зворотні клапани мосту.', 'Mark the two open check valves of the bridge.'),
+        ('Знайдіть, де рідина стає низьким тиском.', 'Find where liquid becomes low pressure.'),
+        ('Покажіть лінії, у яких потоку немає.', 'Show the lines with no flow.')], 'sm2'),
+    ans('Відповідь', 'Answer')), 'fill')
 
 # ================================================================ 26 Piping limits
 S('%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:40px"><div>%s%s</div>%s</div>' % (
@@ -433,6 +465,25 @@ S('%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px"><div cl
     note('IOM Hyper Heat HR, розд. 11.2. R<sub>HP</sub> — труба ВТ від ЗБ до головного MS, R<sub>L</sub> — усі рідинні труби (в IOM вона зветься R<sub>LP</sub>). Труба ВТ може нести рідину або суміш, тому на неї є своя норма, менша за рідинну того самого діаметра. Заводська заправка ЗБ 72K–120K — 11,96 кг.',
          'Hyper Heat HR IOM, ch. 11.2. R<sub>HP</sub> is the HP pipe from ODU to main MS, R<sub>L</sub> is all liquid piping (the IOM calls it R<sub>LP</sub>). The HP pipe may carry liquid or a mix, so it has its own rate, lower than a liquid pipe of the same size. Factory charge of 72K–120K ODUs is 11.96 kg.')), 'fill')
 
+# ================================================================ Exercise 2
+S('%s%s<div class="split ex15" style="grid-template-columns:.9fr 1.1fr;gap:44px"><div class="grid" style="gap:20px">%s%s%s</div><div class="an15">%s%s</div></div>' % (
+    st('des', 'вправа 2', 'exercise 2'), h2('Вправа 2: порахуйте дозаправку', 'Exercise 2: calculate the extra charge'),
+    card('Система', 'The system', [
+        ('Один ЗБ 96K, головний MS на 6 портів, додаткового MS немає.', 'One 96K ODU, a 6-port main MS, no sub MS.'),
+        ('Чотири ВБ по 24K: коефіцієнт 100 %.', 'Four 24K IDUs: ratio 100 %.'),
+        ('Труба ВТ від ЗБ до MS: 40 м екв.', 'HP pipe from ODU to MS: 40 m equivalent.'),
+        ('Рідинна труба 9,52 до кожного ВБ: 10 м екв.', '9.52 mm liquid pipe to each IDU: 10 m equivalent.')], 'sm2'),
+    card('Питання', 'Questions', [
+        ('Скільки R454B додати на об’єкті?', 'How much R454B to add on site?'),
+        ('Що зміниться, якщо труба ВТ буде 60 м?', 'What changes if the HP pipe is 60 m long?')], 'sm2'),
+    ans('Відповідь', 'Answer'),
+    table([('Складова', 'Part'), ('Труба ВТ 40 м', 'HP pipe 40 m'), ('Труба ВТ 60 м', 'HP pipe 60 m')], [
+        ['R<sub>ODU</sub>', '4,84', '4,84'], [('R<sub>HP</sub>: діаметр і маса', 'R<sub>HP</sub>: size and mass'), ('19,05 мм: 40 × 0,120 = 4,80', '19.05 mm: 40 × 0.120 = 4.80'), ('+22,2 мм: 60 × 0,200 = 12,00', '22.2 mm: 60 × 0.200 = 12.00')],
+        [('R<sub>L</sub>: 4 × 10 м, 9,52', 'R<sub>L</sub>: 4 × 10 m, 9.52'), '40 × 0,053 = 2,12', '2,12'], ['R<sub>MM</sub>', '3,50', '3,50'], ['R<sub>SM</sub>', '0', '0'], ['R<sub>CC</sub>', '0,80', '0,80'],
+        [('Разом, кг', 'Total, kg'), '+16,06', '+23,26']], 'gl sm'),
+    note('Довша труба ВТ впливає двічі: більше метрів і більший діаметр (від 50 м беруть 22,2 замість 19,05). Обидва варіанти в межах: додати можна до 30,64 кг для ЗБ 96K (IOM, табл. 11.7), разом із заводськими 11,96 кг вийде 28,02 або 35,22 кг, менше 76,96 кг.',
+         'A longer HP pipe counts twice: more metres and a larger size (from 50 m use 22.2 instead of 19.05). Both variants are within limits: up to 30.64 kg may be added for a 96K ODU (IOM table 11.7); with the 11.96 kg factory charge the total is 28.02 or 35.22 kg, below 76.96 kg.')), 'fill')
+
 # ================================================================ 31 V6R vs V8 HR
 S('%s%s%s%s' % (st('des', 'порівняння', 'comparison'), h2('V6R і V8 Hyper Heat HR поруч', 'V6R and V8 Hyper Heat HR side by side'),
     table([('Показник', 'Parameter'), ('V6R (урок 6)', 'V6R (lesson 6)'), 'V8 Hyper Heat HR'], [
@@ -454,6 +505,24 @@ S('%s%s%s%s' % (st('des', 'сервіс', 'service'), h2('Коди і симпт
         [('ВБ холодить слабо і шумить', 'IDU cools poorly and is noisy'), ('Газ у рідинній лінії', 'Gas in the liquid line'), ('переохолодження за Tm, заправку, діаметри', 'subcooling by Tm sensors, charge, pipe sizes')],
         [('Холодно на одному порту, коли треба тепло', 'One port is cold when heat is needed'), ('EEVn-D не перемкнувся або переплутано порт', 'EEVn-D did not switch or the port is swapped'), ('адресу ВБ і порту, роз’єм клапана', 'IDU and port address, valve connector')]], 'gl sm'),
     note('Коди — IOM Hyper Heat HR, таблиця помилок. Два останні рядки — висновок з роботи контуру, у таблиці Midea їх немає.', 'Codes are from the Hyper Heat HR IOM error table. The last two rows follow from how the circuit works; they are not in the Midea table.')), 'fill')
+
+# ================================================================ Exercise 3
+def case(n, t, q, w, c):
+    return '<div class="fx cs15"><h3>%s</h3><p>%s</p><div class="an15"><b>%s</b><p>%s</p><b>%s</b><p>%s</p></div></div>' % (T('%d. %s' % (n, t[0]), '%d. %s' % (n, t[1])), T(*q), T('Чому', 'Why'), T(*w), T('Що перевірити', 'What to check'), T(*c))
+
+
+S('%s%s<div class="grid g3 a ex15" style="gap:28px">%s%s%s</div><div class="rw15">%s%s</div>' % (st('des', 'вправа 3', 'exercise 3'), h2('Вправа 3: знайдіть причину', 'Exercise 3: find the cause'),
+    case(1, ('Гріти нічим', 'No heat'), ('Переважно охолодження. Три ВБ холодять добре, четвертий має гріти, але дме прохолодним.', 'Mainly cooling. Three IDUs cool well, the fourth should heat but blows cool air.'),
+         ('Якщо EEVE не відкрився, весь газ конденсується в ЗБ. Трубою ВТ іде лише рідина, і сепаратору нема що віддати на обігрів.', 'If EEVE did not open, all gas condenses in the ODU. The HP pipe carries only liquid and the separator has no gas for heating.'),
+         ('EEVE і його роз’єм; потім EEVn-D цього порту.', 'EEVE and its connector; then EEVn-D of this port.')),
+    case(2, ('Шумить дальній MS', 'Noisy far MS'), ('Охолодження. ВБ на головному MS працюють добре, на додатковому холодять слабо і шиплять.', 'Cooling. IDUs on the main MS work well, those on the sub MS cool poorly and hiss.'),
+         ('Рідина закипає дорогою до додаткового MS: вона відходить перед PHE B, а PHE C її не переохолодив.', 'Liquid flashes on the way to the sub MS: it branches off before PHE B, and PHE C did not subcool it.'),
+         ('EEV2 і датчики Tm додаткового MS, діаметр рідинної труби між MS, заправку.', 'EEV2 and Tm sensors of the sub MS, the liquid pipe size between MS boxes, the charge.')),
+    case(3, ('«Переплутані» труби', '“Swapped” pipes'), ('Обігрів на морозі. Манометр на трубі НТ показує більше, ніж датчик LP. Монтажник хоче переварити труби.', 'Heating in frost. A gauge on the LP pipe reads higher than the LP sensor. The installer wants to swap the pipes.'),
+         ('Це норма: з впорскуванням трубою НТ іде рідина, яка ще не пройшла EEVA/B.', 'This is normal: with injection the LP pipe carries liquid that has not passed EEVA/B yet.'),
+         ('Тиск всмоктування за датчиком LP. Труби не чіпати.', 'Suction pressure at the LP sensor. Leave the pipes alone.')),
+    ans('Відповіді', 'Answers'),
+    note('Причини виведено з роботи контуру, це не таблиця несправностей Midea.', 'The causes are derived from how the circuit works; this is not a Midea fault table.')), 'fill')
 
 # ================================================================ 33 Conclusions
 take = [('Труба ВТ завжди йде до MS, труба НТ завжди назад. Це робить міст із чотирьох зворотних клапанів.', 'The HP pipe always flows to the MS, the LP pipe always back. A bridge of four check valves does it.'),
