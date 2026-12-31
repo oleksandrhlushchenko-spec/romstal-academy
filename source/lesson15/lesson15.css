@@ -14,9 +14,3 @@ html.static .d .up15 circle,html.static .d .dn15 circle{animation-play-state:pau
 .ph15.hot{background:rgba(255,111,89,.3)}.ph15.liq{background:rgba(242,160,78,.3)}.ph15.gas{background:rgba(92,200,255,.25)}.ph15.mid{background:rgba(142,79,184,.5)}
 .bal15 .b{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:8px 0 18px}.bal15 .b i{font-style:normal;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .bal15 h4{font-size:23px;font-weight:700;color:#a9c7e6}
-.ans15{justify-self:start;font:700 24px Montserrat,sans-serif;color:#fff;background:#1d8fd0;border:0;border-radius:14px;padding:16px 28px;cursor:pointer;margin-top:18px}
-.an15{visibility:hidden}.slide.shown .an15,html.static .an15{visibility:visible}
-html.static .ans15{visibility:hidden}
-.rw15{display:flex;align-items:center;gap:32px;margin-top:22px}.rw15 .ans15{margin:0;flex:none}.rw15 .note,.rw15 p{margin:0}html.static .rw15 .ans15{display:none}
-.sw15{position:relative}.sw15 .an15{position:absolute;inset:0;margin:0}.sw15 .docimg{width:100%}html.static .sw15 .an15{visibility:hidden}
-.cs15{display:flex;flex-direction:column;gap:14px}.cs15 p{font-size:24px;line-height:1.4;margin:0}.cs15 .an15{border-top:2px solid rgba(169,199,230,.3);padding-top:14px}.cs15 .an15 b{color:#5cc8ff;font-size:22px}.cs15 .an15 p{margin:2px 0 10px}
