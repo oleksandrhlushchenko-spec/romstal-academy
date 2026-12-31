@@ -231,7 +231,7 @@ def separator():
     cards = [(None, ('Вхід', 'Inlet'), ('двофазний потік', 'two-phase flow'), V, ('однією трубою разом ідуть газ і рідина', 'gas and liquid travel together in one pipe')),
              (None, ('Верх', 'Top'), ('газ', 'gas'), R, ('у газову лінію портів, які гріють', 'to the gas line of the heating ports')),
              (None, ('Низ', 'Bottom'), ('рідина', 'liquid'), O, ('через PHE A і EEV1 до портів, які холодять', 'via PHE A and EEV1 to the cooling ports')),
-             (None, ('У зовнішньому блоці', 'In the outdoor unit'), ('змішує або ділить', 'mixes or splits'), B, ('охолодження: змішує газ із рідиною; обігрів: ділить потік із труби НТ', 'cooling: mixes gas with liquid; heating: splits the LP pipe flow'))]
+             (None, ('У зовнішньому блоці', 'In the outdoor unit'), ('змішує або ділить', 'mixes or splits'), B, ('переважно охолодження: змішує газ і рідину; переважно обігрів: ділить потік із труби НТ', 'mainly cooling: mixes gas and liquid; mainly heating: splits the LP pipe flow'))]
     return cards, ('Сепаратор L/S є і в головному MS-блоці, і в зовнішньому блоці. Service Manual V8 HR, розд. 1.5 і 3.', 'There is an L/S separator both in the main MS box and in the outdoor unit. V8 HR Service Manual, ch. 1.5 and 3.'), b, JSC, 24, 2
 
 
@@ -287,7 +287,7 @@ def port():
              (None, ('Охолодження', 'Cooling'), ('EEVn-D на пару НТ', 'EEVn-D to LP vapour'), B, ('EEVn-C відкритий, рідина йде до ВБ; тиск знижує ЕРВ у самому ВБ', 'EEVn-C is open, liquid goes to the IDU; the EEV inside the IDU drops the pressure')),
              (None, ('Очікування', 'Standby'), ('клапан ВБ закритий', 'IDU valve closed'), '#a9c7e6', ('ЕРВ самого ВБ: в охолодженні 0 імпульсів, в обігріві 56 або 72, тому газ трохи тече', 'EEV inside the IDU: 0 pulses in cooling, 56 or 72 in heating, so a little gas flows'))]
     js = "F('a',1);var z=/static/.test(location.search);for(var i=0;i<3;i++)A('q'+i,z||p===i?1:.4)"
-    return cards, ('n — номер порту, 0…15. Service Manual V8 HR, розд. 1.5; режими за схемами потоків розд. 3.', 'n is the port number, 0…15. V8 HR Service Manual, ch. 1.5; modes from the flow diagrams in ch. 3.'), b, js, 21, 1
+    return cards, ('n — номер порту, 0…15. На схемі MS-блока ці клапани підписані EEVD-n і EEVC-n. Service Manual V8 HR, розд. 1.5 і 3.', 'n is the port number, 0…15. The MS box diagram labels these valves EEVD-n and EEVC-n. V8 HR Service Manual, ch. 1.5 and 3.'), b, js, 21, 1
 
 
 # ================================================================ впорскування пари: відбір рідини після PHE, як у контурі V8 HR
@@ -297,7 +297,7 @@ def injection():
     b += seg('M1010 420 H1120 V395', 'liq') + seg('M1120 362 V150 H1215 V552 H100 V300 H156', 'mid')
     k = lambda n, g: '<g class="kp" data-k="%d">%s</g>' % (n, g)
     nn = lambda n, x, y, t: '<circle cx="%d" cy="%d" r="19" class="bd"/><text x="%d" y="%d" text-anchor="middle" class="bt">%d</text>' % (x, y, x, y + 8, n) + tx(x + 28, y + 8, t, 'nm')
-    b += k(1, '<circle class="sh" cx="220" cy="300" r="64"/><g data-g="rot" data-c="220 300"><path d="M220 262 V338 M182 300 H258" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>' + nn(1, 310, 270, ('Компресор', 'Compressor'))) + tx(244, 526, ('впорскування', 'injection'))
+    b += k(1, '<circle class="sh" cx="220" cy="300" r="64"/><g data-g="rot" data-c="220 300"><path d="M220 262 V338 M182 300 H258" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>' + nn(1, 310, 270, ('Компресор', 'Compressor'))) + tx(1198, 530, ('пара на впорскування', 'injection vapour'), '', 'end')
     b += k(2, '<rect class="sh" x="430" y="30" width="450" height="100" rx="16" fill-opacity=".55"/>' + nn(2, 450, 164, ('ВБ: конденсація', 'IDUs: condensation'))) + tx(765, 172, ('через MS і EEV3', 'via the MS and EEV3'))
     b += k(3, '<rect class="sh" x="960" y="200" width="210" height="150" rx="16" fill-opacity=".55"/>' + nn(3, 640, 270, ('PHE: теплообмінник', 'PHE: heat exchanger'))) + val(1120, 378) + tx(1094, 386, 'EEVC', 'nm', 'end') + dot(1010, 420, 9, O)
     b += k(4, '<circle class="sh" cx="850" cy="480" r="34"/>' + nn(4, 830, 420, ('EEVA/B', 'EEVA/B'))) + val(850, 480)
