@@ -48,7 +48,7 @@ function measure([low, max, min]) {
 (async () => {
   const b = await chromium.launch();
   const all = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {};
-  const want = process.argv.slice(2).length ? process.argv.slice(2) : [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(String);
+  const want = process.argv.slice(2).length ? process.argv.slice(2) : [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(String);
   const jobs = [...want];
   await Promise.all([1, 2, 3, 4].map(async () => {
     let n;

@@ -345,6 +345,50 @@
   ]
  },
  {
+  "id": 15,
+  "group": "vrf",
+  "status": "open",
+  "deckSrc": "lesson15/lesson15.html",
+  "questionsSrc": "lesson15-questions.json",
+  "title": {
+   "uk": "Midea V8 Hyper Heat: рекуперація на двох трубах",
+   "en": "Midea V8 Hyper Heat: two-pipe heat recovery"
+  },
+  "desc": {
+   "uk": "Як система одночасно гріє й холодить, коли від зовнішнього блока йдуть дві труби: двофазний потік, сепаратор, MS-блок, усі режими на живих схемах, траса і заправка. Серія на 60 Гц для Північної Америки, урок для розуміння циклу.",
+   "en": "How a system heats and cools at once with two pipes from the outdoor unit: two-phase flow, separator, MS box, all modes on live diagrams, piping and charge. A 60 Hz North American series; the lesson explains the cycle."
+  },
+  "duration": {
+   "uk": "1,5 год",
+   "en": "1.5 h"
+  },
+  "topics": [
+   {
+    "uk": "Двофазний потік: частка пари за масою й об’ємом",
+    "en": "Two-phase flow: vapour share by mass and volume"
+   },
+   {
+    "uk": "Міст зворотних клапанів і головний MS-блок",
+    "en": "Check valve bridge and the main MS box"
+   },
+   {
+    "uk": "Режими: охолодження, обігрів, два змішані",
+    "en": "Modes: cooling, heating, two mixed"
+   },
+   {
+    "uk": "Керування, відтайка, повернення мастила",
+    "en": "Control, defrost, oil return"
+   },
+   {
+    "uk": "Траса, діаметри, MS-блоки, дозаправка R454B",
+    "en": "Piping, sizes, MS boxes, R454B charge"
+   }
+  ],
+  "cover": [
+   "common/img/v8hr.webp"
+  ]
+ },
+ {
   "id": 7,
   "group": "vrf",
   "status": "open",

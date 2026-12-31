@@ -11,7 +11,7 @@ import concurrent.futures, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DECKS = {0: 'deck0', 2: 'lesson7', 3: 'lesson3/src', 4: 'lesson4/src', 5: 'lesson12', 6: 'lesson10', 7: 'lesson11', 8: 'deck8',
-         9: 'lesson5', 10: 'lesson6', 11: 'lesson9', 12: 'lesson13', 13: 'lesson14', 14: 'lesson8'}
+         9: 'lesson5', 10: 'lesson6', 11: 'lesson9', 12: 'lesson13', 13: 'lesson14', 14: 'lesson8', 15: 'lesson15'}
 
 
 def check(n, folder, tmp, write):

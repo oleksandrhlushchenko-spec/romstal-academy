@@ -1,0 +1,16 @@
+/* ---- lesson 15 additions (Midea V8 Hyper Heat HR) ---- */
+.hero.h15 .pi{width:100%;height:auto;max-height:780px}
+.d .fl.f2{stroke-dasharray:.1 52.1!important;stroke:#f2a04e!important}
+.d .st15 .bd{fill:#1d8fd0;stroke:#fff;stroke-width:3}.d .st15.on .bd{fill:#ed1d24;stroke-width:5}
+.d .up15 circle,.d .dn15 circle{opacity:0}
+.slide.active .d .up15 circle{animation:up15 2.4s linear infinite}.slide.active .d .dn15 circle{animation:dn15 1.9s linear infinite}
+@keyframes up15{0%{transform:none;opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-190px);opacity:0}}
+@keyframes dn15{0%{transform:none;opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(130px);opacity:0}}
+html.static .d .up15 circle,html.static .d .dn15 circle{animation-play-state:paused!important}
+.pn15{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}.pn15 i{display:block;height:14px;border-radius:7px}
+.pn15 .hp{background:#ff6f59}.pn15 .lp{background:#5cc8ff}.pn15 .lq{background:#f2a04e}
+.pn15 .mx{background:repeating-linear-gradient(90deg,#ff6f59 0 26px,#f2a04e 26px 52px)}.pn15 .ml{background:repeating-linear-gradient(90deg,#5cc8ff 0 26px,#f2a04e 26px 52px)}
+.ph15{display:inline-block;padding:5px 14px;border-radius:20px;font-weight:700;white-space:nowrap}
+.ph15.hot{background:rgba(255,111,89,.3)}.ph15.liq{background:rgba(242,160,78,.3)}.ph15.gas{background:rgba(92,200,255,.25)}.ph15.mid{background:rgba(142,79,184,.5)}
+.bal15 .b{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:8px 0 18px}.bal15 .b i{font-style:normal;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.bal15 h4{font-size:23px;font-weight:700;color:#a9c7e6}

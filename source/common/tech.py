@@ -46,9 +46,9 @@ def t1(c):
     return T(*c) if isinstance(c, tuple) else c
 
 
-def slide(key, tag, h, cards=None, src=None, lg=False, **o):
-    """lg — картки з довгим поясненням"""
-    c0, s0, body, js, D, still = globals()[key](**o)
+def slide(key, tag, h, cards=None, src=None, lg=False, fn=None, **o):
+    """lg — картки з довгим поясненням; fn — функція анімації, якщо вона лежить у папці уроку"""
+    c0, s0, body, js, D, still = (fn or globals()[key])(**o)
     cards, src, id = cards or c0, src or s0, key + (str(len(JS)))
     cs = ''.join('<button type="button" class="tkb"><i></i><b>%s%s</b><u style="color:%s">%s</u>%s</button>' % (
         '<em>%s · </em>' % T(*a) if a else '', t1(b), c, t1(v), '<small>%s</small>' % t1(n) if n else '') for a, b, v, c, n in cards)
