@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(HERE, '../common'))
 sys.path.insert(0, HERE)
 from deck_lib import b64, card, h2, LOGO, note, page, S, slides, T, tag, TECH, warn  # noqa: E402
 from look import I, IC, P as PIC, pipe, pill, svg, tx  # noqa: E402
-from tech import B, G, O, R, V, evi, room  # noqa: E402
+from tech import B, G, O, R, V, room  # noqa: E402
 import scheme  # noqa: E402
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'lesson15.html')
 IMG = {k: b64(os.path.join(HERE, 'img', k + '.webp'), 'image/webp') for k in ('doc_ms', 'doc_msplan', 'doc_mc', 'doc_trace')}
@@ -165,14 +165,14 @@ b = room(0, 20, 330, 520) + I('v8hr', 40, 90, w=250) + tx(165, 500, ('Зовні
 b += scheme.tp('M330 200 H640') + scheme.tp('M640 330 H330', False) + tx(485, 160, ('2 труби', '2 pipes'), 'big', 'middle') + tx(485, 238, ('ВТ', 'HP'), '', 'middle') + tx(485, 368, ('НТ', 'LP'), '', 'middle')
 b += scheme.box(640, 130, 240, 270, B, '#17436b', 20) + tx(760, 250, ('Головний', 'Main'), 'nm', 'middle') + tx(760, 284, 'MS', 'big', 'middle') + tx(760, 330, ('адреса 1', 'address 1'), '', 'middle')
 b += pipe('M880 180 H1130', 'hot') + pipe('M880 250 H1130', 'liq') + pipe('M1130 340 H880', 'gas') + tx(1005, 120, ('3 труби', '3 pipes'), 'big', 'middle')
-b += tx(1005, 166, ('газ ВТ', 'HP gas'), '', 'middle') + tx(1005, 234, ('рідина', 'liquid'), '', 'middle') + tx(1005, 324, ('пара НТ', 'LP vapour'), '', 'middle')
+b += tx(1005, 166, ('газ ВТ', 'HP gas'), '', 'middle') + tx(1005, 234, ('рідина ↔', 'liquid ↔'), '', 'middle') + tx(1005, 324, ('пара НТ', 'LP vapour'), '', 'middle')
 b += scheme.box(1130, 130, 240, 270, '#a9c7e6', '#14294a', 20) + tx(1250, 250, ('Додатковий', 'Sub'), 'nm', 'middle') + tx(1250, 284, 'MS', 'big', 'middle') + tx(1250, 330, ('адреси 2…F', 'addresses 2…F'), '', 'middle')
 for x, im in ((680, 'v8cas'), (840, 'v8wall'), (1170, 'v8duct'), (1330, 'v8cas')):
     b += pipe('M%d 400 V470' % (x - 12), 'hot' if x in (680, 1330) else 'gas', x not in (680, 1330)) + pipe('M%d 400 V470' % (x + 12), 'liq', x in (680, 1330)) + IC(im, x, 500, 140, 60)
 b += tx(1420, 450, ('2 труби від кожного', '2 pipes from each')) + tx(1420, 478, ('порту до ВБ', 'port to the IDUs')) + tx(1420, 200, ('Лише в головному', 'Only the main box')) + tx(1420, 228, ('MS є сепаратор L/S', 'has the L/S separator')) + tx(1420, 256, ('і теплообмінники', 'and the heat')) + tx(1420, 284, ('PHE A, PHE B', 'exchangers PHE A, B'))
 S('%s%s<div class="a">%s</div>%s' % (st('in'), h2('З чого складається система', 'What the system consists of'), svg(1700, 560, b),
-    note('У системі рівно один головний MS. Якщо він не знайдений, ЗБ показує U13. MS на зовнішньому блоці типу «тепловий насос» дає U54.',
-         'A system has exactly one main MS. If it is not detected the ODU shows U13. An MS on a heat pump outdoor unit gives U54.')), 'fill')
+    note('У системі рівно один головний MS. Рідинна труба між MS працює в обидва боки: в охолодженні несе рідину до додаткового MS, в обігріві повертає з нього конденсат.',
+         'A system has exactly one main MS. The liquid pipe between MS boxes works both ways: in cooling it feeds the sub MS, in heating it returns condensate from it.')), 'fill')
 
 # ================================================================ 7 p-h
 E3 = [(None, ('1 → 2 Стиснення', '1 → 2 Compression'), ('одна фаза: пара', 'single phase: vapour'), R, ('компресор', 'compressor')),
@@ -237,7 +237,7 @@ S('%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:44px"><d
     table([('По порядку', 'In order'), ('Що відбувається', 'What happens')], [
         ['L/S', ('Газ іде вгору, у газову лінію портів. Рідина йде вниз.', 'Gas goes up to the port gas line. Liquid goes down.')],
         ['PHE A', ('Перше переохолодження рідини', 'First liquid subcooling')],
-        ['EEV1 / SVMC1', ('Тримає різницю тиску між PS1 і PS2, щоб конденсат від ВБ міг зайти в лінію', 'Holds a pressure difference between PS1 and PS2 so that condensate from the IDUs can enter the line')],
+        ['EEV1 / SVMC1', ('Знижує тиск рідини: PS1 до клапана, PS2 після. Так конденсат від ВБ може зайти в лінію', 'Drops the liquid pressure: PS1 before, PS2 after. This lets IDU condensate enter the line')],
         [('Точка після EEV1', 'Point after EEV1'), ('Сюди приходить конденсат від ВБ, які гріють', 'Condensate from the heating IDUs joins here')],
         ['PHE B', ('Друге переохолодження вже спільного потоку', 'Second subcooling of the combined flow')],
         ['EEV2, EEV3', ('Беруть частину рідини, вона кипить у PHE B і PHE A та йде в трубу НТ. EEV2 — в охолодженні, EEV3 — в обігріві', 'Take part of the liquid; it boils in PHE B and PHE A and goes to the LP pipe. EEV2 in cooling, EEV3 in heating')]]),
@@ -252,7 +252,7 @@ S('<div class="center">%s<h1 class="a" style="margin-top:50px">%s</h1><p class="
     tag('5 хвилин', '5 minutes', 'grad'), T('Перерва', 'Break'), T('Далі режими: що тече в кожній трубі, крок за кроком.', 'Next, the modes: what flows in each pipe, step by step.')), 'divider')
 
 # ================================================================ 15–18 Modes
-SRC = lambda n: ('Спрощено за схемою потоків %s, Service Manual V8 HR, розд. 3. Клік по картці показує крок.' % n, 'Simplified from flow diagram %s, V8 HR Service Manual, ch. 3. Click a card to show the step.' % n)
+SRC = lambda n: ('Спрощено за схемою %s, Service Manual V8 HR. Не показано: масловідділювач, охолодження плати (SV5, EEVD), додатковий MS.' % n, 'Simplified from diagram %s, V8 HR Service Manual. Not shown: oil separator, board cooling (SV5, EEVD), sub MS.' % n)
 TECH('mcool', sg('mode', '1 з 4', '1 of 4'), ('Охолодження: усі внутрішні блоки холодять', 'Cooling: all indoor units cool'), fn=scheme.circuit, lg=True, src=SRC('3.1.1'), mode='c', idu='ccc', still=2,
      badges=[(1, 112, 215), (2, 755, 160), (3, 1045, 470), (4, 1425, 120), (5, 815, 440)], cards=[
         ('1', ('Конденсація', 'Condensation'), ('у ЗБ', 'in the ODU'), R, ('весь гарячий газ стає рідиною в теплообміннику ЗБ', 'all hot gas becomes liquid in the ODU heat exchanger')),
@@ -263,7 +263,7 @@ TECH('mcool', sg('mode', '1 з 4', '1 of 4'), ('Охолодження: усі �
 TECH('mmc', sg('mode', '2 з 4', '2 of 4'), ('Переважно охолодження: суміш у трубі ВТ', 'Mainly cooling: a mix in the HP pipe'), fn=scheme.circuit, lg=True, src=SRC('3.1.2'), mode='mc', idu='hcc', still=2,
      badges=[(1, 250, 40), (2, 755, 160), (3, 975, 82), (4, 1045, 345), (5, 815, 440)], cards=[
         ('1', ('Два шляхи газу', 'Two gas paths'), ('EEVE відкритий', 'EEVE open'), R, ('частина газу конденсується в ЗБ, частина йде повз', 'part of the gas condenses in the ODU, part goes past it')),
-        ('2', ('Труба ВТ', 'HP pipe'), ('газ + рідина', 'gas + liquid'), V, ('суміш утворюється після L/S зовнішнього блока', 'the mix forms after the outdoor unit L/S')),
+        ('2', ('Труба ВТ', 'HP pipe'), ('газ + рідина', 'gas + liquid'), V, ('газ з EEVE і рідина з теплообмінника сходяться в L/S зовнішнього блока', 'gas from EEVE and liquid from the coil meet in the outdoor unit L/S')),
         ('3', ('L/S у MS', 'L/S in the MS'), ('розділення', 'separation'), R, ('газ угору, до ВБ, який гріє; рідина вниз', 'gas up to the heating IDU; liquid down')),
         ('4', ('Конденсат', 'Condensate'), ('рекуперація', 'heat recovery'), O, ('рідина від ВБ обігріву йде до ВБ, які холодять', 'liquid from the heating IDU feeds the cooling IDUs')),
         ('5', ('Труба НТ', 'LP pipe'), ('пара', 'vapour'), B, ('від ВБ, які холодять, і з PHE', 'from the cooling IDUs and the PHEs'))])
@@ -283,8 +283,8 @@ TECH('mmh', sg('mode', '4 з 4', '4 of 4'), ('Переважно обігрів:
         ('5', ('EEVA/B', 'EEVA/B'), ('рідина у випарник', 'liquid to the coil'), O, ('ЗБ добирає з вулиці лише нестачу тепла', 'the ODU takes only the missing heat from outdoors'))])
 
 # ================================================================ 19 EVI
-TECH('evi', sg('mode', 'впорскування пари', 'vapour injection'), ('Обігрів на морозі: як працює EEVC і PHE', 'Heating in frost: how EEVC and the PHE work'), fn=evi, odu='v8hr', name=('ЗБ V8 Hyper Heat HR', 'V8 Hyper Heat HR ODU'),
-     src=('ЕРВ 2 на схемі — це EEVC, ЕРВ 1 — EEVA/EEVB. У Service Manual є два варіанти обігріву: з впорскуванням і без нього (EEVC закритий).', 'EEV 2 in the diagram is EEVC, EEV 1 is EEVA/EEVB. The Service Manual shows two heating variants: with injection and without it (EEVC closed).'))
+TECH('evi', sg('mode', 'впорскування пари', 'vapour injection'), ('Обігрів на морозі: як працює EEVC і PHE', 'Heating in frost: how EEVC and the PHE work'), fn=scheme.injection,
+     src=('Спрощено за схемою 3.1.3, Service Manual V8 HR. Без впорскування (схема 3.1.4) EEVC закритий.', 'Simplified from diagram 3.1.3, V8 HR Service Manual. Without injection (diagram 3.1.4) EEVC is closed.'))
 
 # ================================================================ 20 What flows where
 S('%s%s%s%s' % (st('mode', 'підсумок', 'summary'), h2('Що тече в двох трубах у кожному режимі', 'What flows in the two pipes in each mode'),
@@ -314,8 +314,8 @@ S('%s%s<div class="grid g2 a" style="gap:36px">%s%s</div>%s' % (st('mode', 'ба
     bal(('Переважно обігрів: 40 кВт тепла, 10 кВт холоду', 'Mainly heating: 40 kW heating, 10 kW cooling'), [
         (('Забрали', 'Taken'), [(10, C1, ('10 кВт', '10 kW')), (22, C3, ('22 кВт з вулиці', '22 kW outdoors')), (8, C3 + ';filter:brightness(.8)', ('8 комп.', '8 comp.'))]), (('Віддали', 'Given'), [(40, C2, ('40 кВт у кімнати', '40 kW to rooms'))])],
         kpi('47 %', 'пари за масою в трубі НТ', 'vapour by mass in the LP pipe') + kpi('97 %', 'об’єму труби займає пара', 'of the pipe volume is vapour')),
-    note('Розрахунок для R454B: кипіння 6 °C, конденсація 45 °C, переохолодження й перегрів по 5 K, ККД стиснення 0,7, без втрат тиску. Це приклад, а не паспортні дані Midea. Без рекуперації 10 кВт обігріву в першому прикладі довелося б отримати окремо.',
-         'Calculated for R454B: evaporation 6 °C, condensation 45 °C, 5 K subcooling and superheat, compression efficiency 0.7, no pressure losses. An example, not Midea rated data. Without heat recovery the 10 kW of heating in the first example would need a separate source.')), 'fill')
+    note('Розрахунок для R454B: кипіння 6 °C, конденсація 45 °C, переохолодження й перегрів по 5 K, ККД стиснення 0,7, без втрат тиску. Обидва випарники при 6 °C, тобто надворі тепло. Це приклад, а не паспортні дані Midea. Без рекуперації 10 кВт обігріву в першому прикладі довелося б отримати окремо.',
+         'Calculated for R454B: evaporation 6 °C, condensation 45 °C, 5 K subcooling and superheat, compression efficiency 0.7, no pressure losses. Both evaporators at 6 °C, so it is mild outdoors. An example, not Midea rated data. Without heat recovery the 10 kW of heating in the first example would need a separate source.')), 'fill')
 
 # ================================================================ 22 Subcooling
 S('%s%s<div class="grid g3 a" style="gap:28px">%s%s%s</div>%s' % (st('ctl', 'переохолодження', 'subcooling'), h2('Навіщо в MS-блоках теплообмінники PHE A, B і C', 'Why the MS boxes need PHE A, PHE B and PHE C'),
@@ -323,7 +323,7 @@ S('%s%s<div class="grid g3 a" style="gap:28px">%s%s%s</div>%s' % (st('ctl', 'п�
                                         ('PHE A забирає цей ризик перед EEV1.', 'PHE A removes this risk before EEV1.')]),
     card('PHE B · головний MS', 'PHE B · main MS', [('Стоїть після точки, де додався конденсат від ВБ.', 'Sits after the point where IDU condensate joins.'), ('Охолоджує спільний потік перед лінією до портів.', 'Cools the combined flow before the line to the ports.'),
                                         ('В обігріві через нього йде конденсат до EEV3.', 'In heating, condensate passes through it to EEV3.')]),
-    card('PHE C · додатковий MS', 'PHE C · sub MS', [('До додаткового MS рідина йде ще одну трасу і може підкипіти.', 'Liquid travels another line to the sub MS and may start to boil.'), ('PHE C з власним EEV2 повертає переохолодження.', 'PHE C with its own EEV2 restores subcooling.'),
+    card('PHE C · додатковий MS', 'PHE C · sub MS', [('Рідина для додаткового MS відходить перед PHE B, тож іде без другого переохолодження.', 'Liquid for the sub MS branches off before PHE B, so it skips the second subcooling.'), ('PHE C з власним EEV2 повертає переохолодження.', 'PHE C with its own EEV2 restores subcooling.'),
                                         ('Сепаратора в додатковому MS немає: газ і рідина приходять уже окремо.', 'The sub MS has no separator: gas and liquid arrive already apart.')]),
     note('Холод для всіх трьох теплообмінників дає сам холодоагент: частина рідини проходить через клапан, кипить з іншого боку пластин і йде в лінію НТ. Service Manual V8 HR, розд. 1.5, 1.6 і 3.',
          'The refrigerant itself cools all three: part of the liquid passes a valve, boils on the other side of the plates and goes to the LP line. V8 HR Service Manual, ch. 1.5, 1.6 and 3.')), 'fill')
@@ -360,7 +360,7 @@ S('%s%s<div class="split" style="grid-template-columns:1.2fr .8fr;gap:40px">%s<d
     DOC('doc_mc', '6 Ton main cooling operation. Service Manual V8 HR, розд. 3.1.2', '6 Ton main cooling operation. V8 HR Service Manual, ch. 3.1.2', 690),
     card('Як читати', 'How to read it', [
         ('Червоний — гарячий газ, жовтий — рідина, синій — пара НТ.', 'Red is hot gas, yellow is liquid, blue is LP vapour.'),
-        ('Труба ВТ намальована червоним і жовтим одразу: це і є двофазний потік.', 'The HP pipe is drawn red and yellow at once: this is the two-phase flow.'),
+        ('На червоній трубі ВТ стоїть жовта стрілка: разом із газом іде рідина, це двофазний потік.', 'The red HP pipe carries a yellow arrow: liquid travels with the gas, this is the two-phase flow.'),
         ('Cond — ВБ гріє, Evap — ВБ холодить, Standby — ВБ чекає.', 'Cond — the IDU heats, Evap — the IDU cools, Standby — the IDU waits.')], 'sm2'),
     card('Вправа для групи', 'Group exercise', [
         ('Знайдіть EEVE і покажіть, де газ зустрічається з рідиною.', 'Find EEVE and show where gas meets liquid.'),
@@ -371,7 +371,7 @@ S('%s%s<div class="split" style="grid-template-columns:1.2fr .8fr;gap:40px">%s<d
 S('%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:40px"><div>%s%s</div>%s</div>' % (
     st('des', 'траса', 'piping'), h2('Довжини і перепади висот', 'Pipe lengths and height differences'),
     DOC('doc_trace', 'IOM Hyper Heat HR, рис. 7-1', 'Hyper Heat HR IOM, fig. 7-1', 470),
-    note('Відгалуження і коліно рахують по 0,5 м еквівалентної довжини.', 'A branch joint and a bend count as 0.5 m of equivalent length each.'),
+    note('Рефнет і коліно — по 0,5 м екв. довжини. 60 і 90 м дозволені за графіками рис. 7-3 і 7-4; у заштрихованій зоні 7-4 трубу ВТ і рідинну між MS беруть на розмір більшими.', 'A joint and a bend are 0.5 m equivalent each. 60 and 90 m are allowed per charts 7-3 and 7-4; in the shaded area of 7-4 the HP and liquid pipes between MS boxes go up one size.'),
     table([('Ділянка', 'Section'), ('Межа, м', 'Limit, m')], [
         [('Уся траса; ділянки між MS рахують двічі', 'Total; sections between MS boxes count twice'), '≤ 1000'], [('ЗБ — найдальший ВБ, факт. / екв.', 'ODU to the farthest IDU, actual / equiv.'), '≤ 165 / 190'],
         [('ЗБ — головний MS (L1)', 'ODU to main MS (L1)'), '+≤ 110'], [('ЗБ — рефнет ЗБ', 'ODU to ODU branch joint'), '≤ 10'],
@@ -382,12 +382,12 @@ S('%s%s<div class="split" style="grid-template-columns:.95fr 1.05fr;gap:40px"><d
 # ================================================================ 27 Diameters
 S('%s%s<div class="grid g2 a" style="gap:40px">%s%s</div>%s' % (st('des', 'діаметри', 'sizes'), h2('Діаметри труб, мм', 'Pipe sizes, mm'),
     table([('ЗБ, kBtu/h', 'ODU, kBtu/h'), ('ВТ, L < 50 м', 'HP, L < 50 m'), ('НТ, L < 50 м', 'LP, L < 50 m'), ('ВТ, L ≥ 50 м', 'HP, L ≥ 50 m'), ('НТ, L ≥ 50 м', 'LP, L ≥ 50 m')], [
-        ['72', '15,88', '19,05', '+19,05', '+28,6'], ['96', '19,05', '22,2', '+22,2', '22,2'], ['120', '19,05', '28,6', '+22,2', '28,6'], ['144–192', '22,2', '28,6', '22,2', '28,6'], ['216', '28,6', '28,6', '28,6', '+34,9'], ['240', '28,6', '34,9', '28,6', '34,9']], 'gl sm nw'),
+        ['72', '15,88', '19,05', '+19,05', '+28,6 *'], ['96', '19,05', '22,2', '+22,2', '22,2 *'], ['120', '19,05', '28,6', '+22,2', '28,6'], ['144–192', '22,2', '28,6', '22,2', '28,6'], ['216', '28,6', '28,6', '28,6', '+34,9'], ['240', '28,6', '34,9', '28,6', '34,9']], 'gl sm nw'),
     table([('ВБ за MS, kBtu/h', 'IDUs after, kBtu/h'), ('Газ ВТ', 'HP gas'), ('Рідина', 'Liquid'), ('Пара НТ', 'LP vapour')], [
         ['≤ 72', '15,88', '9,52', '19,05'], ['73–108', '19,05', '9,52', '22,2'], ['109–126', '19,05', '12,7', '28,6'], ['127–144', '22,2', '12,7', '28,6'], ['145–216', '22,2', '15,88', '28,6'],
         ['217–234', '28,6', '15,88', '28,6'], ['235–264', '28,6', '15,88', '34,9'], ['265–336', '28,6', '19,05', '34,9'], ['337–384', '28,6', '19,05', '41,3']], 'gl sm nw'),
-    note('Ліворуч: дві труби ЗБ — головний MS (табл. 7.4 і 7.5, L — еквівалентна довжина труби ВТ, 164 фути; виділено, що зросло). Праворуч: три труби між MS (табл. 7.6). MS — ВБ, рідина / газ: до 18K 6,35 (9,52 від 15 м) / 12,7; 24–54K 9,52 / 15,88; 72K 9,52 / 19,05; 96K 9,52 / 22,2.',
-         'Left: the two pipes from ODU to main MS (tables 7.4 and 7.5, L is the equivalent HP pipe length, 164 ft; increases are highlighted). Right: three pipes between MS boxes (table 7.6). MS to IDU, liquid / gas: up to 18K 6.35 (9.52 from 15 m) / 12.7; 24–54K 9.52 / 15.88; 72K 9.52 / 19.05; 96K 9.52 / 22.2.')), 'fill')
+    note('Ліворуч: дві труби ЗБ — головний MS (табл. 7.4 і 7.5, L — еквівалентна довжина труби ВТ, 164 фути; виділено, що зросло). Праворуч: три труби між MS (табл. 7.6). MS — ВБ, рідина / газ: до 18K 6,35 (9,52 від 15 м) / 12,7; 24–54K 9,52 / 15,88; 72K 9,52 / 19,05; 96K 9,52 / 22,2. * У IOM стандартної серії навпаки: 72 — 22,2, 96 — 28,6. Перед монтажем уточніть у Midea.',
+         'Left: the two pipes from ODU to main MS (tables 7.4 and 7.5, L is the equivalent HP pipe length, 164 ft; increases are highlighted). Right: three pipes between MS boxes (table 7.6). MS to IDU, liquid / gas: up to 18K 6.35 (9.52 from 15 m) / 12.7; 24–54K 9.52 / 15.88; 72K 9.52 / 19.05; 96K 9.52 / 22.2. * The standard series IOM has them the other way round: 72 — 22.2, 96 — 28.6. Check with Midea before installation.')), 'fill')
 
 # ================================================================ 28 MS boxes
 S('%s%s<div class="split" style="grid-template-columns:.8fr 1.2fr;gap:44px">%s<div class="grid a" style="gap:20px">%s<div class="grid g2" style="gap:20px">%s%s</div></div></div>%s' % (
@@ -420,7 +420,7 @@ S('%s%s<div class="split" style="grid-template-columns:.9fr 1.1fr;gap:44px">%s%s
 # ================================================================ 30 Charge
 S('%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px"><div class="grid a" style="gap:20px"><div class="fx"><h3>%s</h3><p class="fm">%s</p></div>%s</div><div class="grid a" style="gap:20px">%s%s</div></div>%s' % (
     st('des', 'заправка', 'charge'), h2('Дозаправка: чому рахують і трубу ВТ', 'Extra charge: why the HP pipe counts too'),
-    T('Дозаправка R454B', 'R454B extra charge'), 'R = R<sub>ODU</sub> + R<sub>HP</sub> + R<sub>LP</sub> + R<sub>MM</sub> + R<sub>SM</sub> + R<sub>CC</sub>',
+    T('Дозаправка R454B', 'R454B extra charge'), 'R = R<sub>ODU</sub> + R<sub>HP</sub> + R<sub>L</sub> + R<sub>MM</sub> + R<sub>SM</sub> + R<sub>CC</sub>',
     table([('Труба, мм', 'Pipe, mm'), ('Труба ВТ, кг/м', 'HP pipe, kg/m'), ('Рідинна, кг/м', 'Liquid, kg/m')], [
         ['6,35 / 9,52', '—', '0,020 / 0,053'], ['12,7', '—', '0,100'], ['15,88', '+0,070', '0,160'], ['19,05', '+0,120', '0,240'], ['22,2', '+0,200', '—'], ['28,6', '+0,300', '—']], 'gl sm nw'),
     table([('Складова', 'Part'), ('Скільки, кг', 'How much, kg')], [
@@ -429,8 +429,8 @@ S('%s%s<div class="split" style="grid-template-columns:1fr 1fr;gap:44px"><div cl
     card('Безпека: R454B займистий, клас A2L', 'Safety: R454B is flammable, class A2L', [
         ('Уся система — менше 76,96 кг.', 'Whole system below 76.96 kg.'), ('Низ MS і ВБ — від 1,8 м над підлогою.', 'MS and IDU bottoms at least 1.8 m above the floor.'),
         ('У разі витоку MS закриває клапани порту.', 'On a leak the MS closes the port valves.')], 'sm2'),
-    note('IOM Hyper Heat HR, розд. заправки. Труба ВТ може нести рідину або суміш, тому на неї є своя норма, менша за рідинну того самого діаметра. Заводська заправка ЗБ 72K–120K — 11,96 кг.',
-         'Hyper Heat HR IOM, charging section. The HP pipe may carry liquid or a mix, so it has its own rate, lower than a liquid pipe of the same size. Factory charge of 72K–120K ODUs is 11.96 kg.')), 'fill')
+    note('IOM Hyper Heat HR, розд. 11.2. R<sub>HP</sub> — труба ВТ від ЗБ до головного MS, R<sub>L</sub> — усі рідинні труби (в IOM вона зветься R<sub>LP</sub>). Труба ВТ може нести рідину або суміш, тому на неї є своя норма, менша за рідинну того самого діаметра. Заводська заправка ЗБ 72K–120K — 11,96 кг.',
+         'Hyper Heat HR IOM, ch. 11.2. R<sub>HP</sub> is the HP pipe from ODU to main MS, R<sub>L</sub> is all liquid piping (the IOM calls it R<sub>LP</sub>). The HP pipe may carry liquid or a mix, so it has its own rate, lower than a liquid pipe of the same size. Factory charge of 72K–120K ODUs is 11.96 kg.')), 'fill')
 
 # ================================================================ 31 V6R vs V8 HR
 S('%s%s%s%s' % (st('des', 'порівняння', 'comparison'), h2('V6R і V8 Hyper Heat HR поруч', 'V6R and V8 Hyper Heat HR side by side'),

@@ -116,14 +116,14 @@ def circuit(mode, idu, badges, still=2):
     b += coil(190, 115, 230, 90) + val(442, 160)
     b += lab(305, 232, ('теплообмінник: ', 'heat exchanger: ')) + tx(305, 262, ('випарник', 'evaporator') if heat else ('конденсатор', 'condenser'), 'nm', 'middle', fill=B if heat else R)
     b += lab(430, 134, 'EEVA/B', 'start') + val(365, 40, mix) + lab(365, 82, 'EEVE')
-    b += box(492, 208, 70, 54) + lab(527, 285, 'PHE', 'middle') + val(470, 290, inj, k=.85) + lab(448, 296, 'EEVC', 'end')
+    b += box(492, 208, 70, 54) + lab(527, 241, 'PHE', 'middle') + val(470, 290, inj, k=.85) + lab(448, 296, 'EEVC', 'end')
     b += box(560, 122, 40, 76, r=18) + lab(536, 158, 'L/S', 'middle')
     b += box(60, 268, 104, 64) + lab(112, 306, ('4-ход.', '4-way'), c='#fff', s=20)
     b += comp(90, 460).replace('data-g="rot"', 'data-g="rot" data-c="90 460"') + lab(150, 526, ('компресор', 'compressor'), 'start')
     b += box(260, 418, 80, 104, r=22) + lab(354, 476, ('відділювач', 'accumulator'), 'start') + (lab(354, 498, ('рідини', ''), 'start'))
     b += tx(738, 516, ('Зовнішній блок', 'Outdoor unit'), 'nm', 'end')
     # ---- дві труби
-    b += seg('M%d %d H955' % (X2, Y1), hp) + seg('M1150 530 H815 V345 H%d' % X2, lp)
+    b += seg('M%d %d H955' % (X2, Y1), hp) + seg('M900 530 H815 V345 H%d' % X2, lp) + seg('M1150 530 H%d' % (900 if anyc else 918), 'gas' if anyc else '')
     for y, n, k in ((160, ('Труба ВТ', 'HP pipe'), hp), (345, ('Труба НТ', 'LP pipe'), lp)):
         c, t = PHASE[k]
         b += tx(815, y - 58, n, 'nm', 'middle') + pill(815, y - 34, t, c, w=128, size=15)
@@ -132,7 +132,9 @@ def circuit(mode, idu, badges, still=2):
     b += seg('M975 125 V38 H1090', 'hot' if top else '')
     b += seg('M975 195 V345', 'liq' if bot else '')
     b += seg('M975 345 V470', 'liq')
-    b += seg('M975 470 V505 H930 V212 H900 V530', 'tpl' if not heat else ('liq' if mode == 'h' else 'tpl'))
+    # EEV2/EEV3: до клапана рідина; після нього в охолодженні суміш, що докипає в PHE B і PHE A до пари
+    low = 'liq' if mode == 'h' else 'tpl'
+    b += seg('M975 470 V505 H930 V480', 'liq') + seg('M930 446 V246', low) + seg('M930 228 V212 H900 V530', low if heat else 'gas')
     ys = (85, 235, 385)
     # стояки
     def riser(x, y0, ys_, c, inv=False):
@@ -172,7 +174,7 @@ def circuit(mode, idu, badges, still=2):
     b += box(955, 122, 40, 76, r=18) + lab(1004, 168, 'L/S', 'start')
     b += box(914, 228, 78, 36) + lab(1002, 253, 'PHE A', 'start') + val(975, 304, bot) + lab(1000, 311, 'EEV1', 'start')
     b += box(914, 384, 78, 36) + lab(1002, 409, 'PHE B', 'start') + val(930, 462) + lab(990, 508, 'EEV3' if heat else 'EEV2', 'start')
-    b += dot(975, 345, 7, O) + dot(900, 530, 7, B) + tx(1408, 552, ('Головний MS', 'Main MS box'), 'nm', 'end')
+    b += dot(975, 345, 7, O) + dot(900, 530, 7, O if mode == 'h' else B) + tx(1408, 552, ('Головний MS', 'Main MS box'), 'nm', 'end')
     b += ''.join(num(*z) for z in badges)
     return None, None, b, JSC, 6 * len(badges), still
 
@@ -229,7 +231,7 @@ def separator():
     cards = [(None, ('Вхід', 'Inlet'), ('двофазний потік', 'two-phase flow'), V, ('однією трубою разом ідуть газ і рідина', 'gas and liquid travel together in one pipe')),
              (None, ('Верх', 'Top'), ('газ', 'gas'), R, ('у газову лінію портів, які гріють', 'to the gas line of the heating ports')),
              (None, ('Низ', 'Bottom'), ('рідина', 'liquid'), O, ('через PHE A і EEV1 до портів, які холодять', 'via PHE A and EEV1 to the cooling ports')),
-             (None, ('У зовнішньому блоці', 'In the outdoor unit'), ('так само', 'the same'), B, ('там L/S ділить потік, що повернувся', 'there the L/S splits the returning flow'))]
+             (None, ('У зовнішньому блоці', 'In the outdoor unit'), ('змішує або ділить', 'mixes or splits'), B, ('охолодження: змішує газ із рідиною; обігрів: ділить потік із труби НТ', 'cooling: mixes gas with liquid; heating: splits the LP pipe flow'))]
     return cards, ('Сепаратор L/S є і в головному MS-блоці, і в зовнішньому блоці. Service Manual V8 HR, розд. 1.5 і 3.', 'There is an L/S separator both in the main MS box and in the outdoor unit. V8 HR Service Manual, ch. 1.5 and 3.'), b, JSC, 24, 2
 
 
@@ -248,11 +250,12 @@ def bridge():
         g += chk(x0 + 410, Y1, 0, not heat) + chk(x0 + 410, Y2, 180, not heat) + chk(x0 + 355, 360, -47, heat) + chk(x0 + 355, 240, -133, heat)
         g += box(x0 + 30, Y1 - 45, 150, 90) + tx(x0 + 105, Y1 - 4, ('Теплообм.', 'Heat exch.'), '', 'middle', fill='#fff') + tx(x0 + 105, Y1 + 24, ('рідинний бік', 'liquid side'), '', 'middle', font_size='17px')
         g += box(x0 + 30, Y2 - 45, 150, 90) + tx(x0 + 105, Y2 - 4, ('4-ходовий', '4-way'), '', 'middle', fill='#fff') + tx(x0 + 105, Y2 + 24, ('клапан', 'valve'), '', 'middle', font_size='17px')
-        g += tx(x0 + 800, Y1 - 62, ('Труба ВТ: завжди до MS', 'HP pipe: always to the MS'), 'nm', 'end') + tx(x0 + 800, Y1 - 30, PHASE[hp][1], '', 'end', fill=PHASE[hp][0] if hp != 'liq' else O)
-        g += tx(x0 + 800, Y2 + 52, ('Труба НТ: завжди назад', 'LP pipe: always back'), 'nm', 'end') + tx(x0 + 800, Y2 + 84, PHASE[lp][1], '', 'end', fill=B if lp == 'gas' else O)
+        ph = (('гарячий газ', 'hot gas'), ('рідина або пара + рідина', 'liquid or vapour + liquid')) if heat else (('рідина або газ + рідина', 'liquid or gas + liquid'), ('пара', 'vapour'))
+        g += tx(x0 + 800, Y1 - 62, ('Труба ВТ: завжди до MS', 'HP pipe: always to the MS'), 'nm', 'end') + tx(x0 + 800, Y1 - 30, ph[0], '', 'end', fill=PHASE[hp][0] if hp != 'liq' else O)
+        g += tx(x0 + 800, Y2 + 52, ('Труба НТ: завжди назад', 'LP pipe: always back'), 'nm', 'end') + tx(x0 + 800, Y2 + 84, ph[1], '', 'end', fill=B if lp == 'gas' else O)
         b += '<g data-o="s%d">%s</g>' % (k, g)
-    cards = [(None, ('Зовнішній блок холодить', 'The outdoor unit cools'), ('відкриті прямі клапани', 'straight valves open'), B, ('рідина з конденсатора виходить у трубу ВТ, пара повертається трубою НТ', 'liquid from the condenser leaves by the HP pipe, vapour returns by the LP pipe')),
-             (None, ('Зовнішній блок гріє', 'The outdoor unit heats'), ('відкриті перехресні клапани', 'crossed valves open'), R, ('гарячий газ виходить у ту саму трубу ВТ, рідина повертається трубою НТ', 'hot gas leaves by the same HP pipe, liquid returns by the LP pipe'))]
+    cards = [(None, ('Зовнішній блок холодить', 'The outdoor unit cools'), ('відкриті прямі клапани', 'straight valves open'), B, ('рідина (або газ + рідина) виходить у трубу ВТ, пара повертається трубою НТ', 'liquid (or gas + liquid) leaves by the HP pipe, vapour returns by the LP pipe')),
+             (None, ('Зовнішній блок гріє', 'The outdoor unit heats'), ('відкриті перехресні клапани', 'crossed valves open'), R, ('гарячий газ виходить у ту саму трубу ВТ, рідина (або пара + рідина) повертається трубою НТ', 'hot gas leaves by the same HP pipe, liquid (or vapour + liquid) returns by the LP pipe'))]
     js = "F('a',1);A('s0',p===0?1:.35);A('s1',p===1?1:.35);if(/static/.test(location.search)){A('s0',1);A('s1',1)}"
     return cards, ('Чотири зворотні клапани працюють від різниці тисків, без електрики. Service Manual V8 HR, розд. 3.', 'Four check valves work from the pressure difference, without electricity. V8 HR Service Manual, ch. 3.'), b, js, 20, 1
 
@@ -260,7 +263,7 @@ def bridge():
 # ================================================================ порт MS-блока в трьох станах
 def port():
     b = ''
-    for k, (m, t) in enumerate((('h', ('Порт гріє', 'Port heats')), ('c', ('Порт холодить', 'Port cools')), ('s', ('Порт чекає', 'Port waits')))):
+    for k, (m, t) in enumerate((('h', ('Порт гріє', 'Port heats')), ('c', ('Порт холодить', 'Port cools')), ('s', ('Порт чекає (охолодження)', 'Port waits (cooling)')))):
         x0, h, c = k * 573, m == 'h', m == 'c'
         col = R if h else B if c else '#a9c7e6'
         g = room(x0, 0, 554, 566) + tx(x0 + 24, 42, t, 'nm', fill=col)
@@ -282,6 +285,29 @@ def port():
         b += '<g data-o="q%d">%s</g>' % (k, g)
     cards = [(None, ('Обігрів', 'Heating'), ('EEVn-D на газ ВТ', 'EEVn-D to HP gas'), R, ('EEVn-C і байпас випускають конденсат у лінію конденсату', 'EEVn-C and its bypass let the condensate out to the condensate line')),
              (None, ('Охолодження', 'Cooling'), ('EEVn-D на пару НТ', 'EEVn-D to LP vapour'), B, ('рідина йде з рідинної лінії, EEVn-C знижує тиск', 'liquid comes from the liquid line, EEVn-C drops the pressure')),
-             (None, ('Очікування', 'Standby'), ('потоку немає', 'no flow'), '#a9c7e6', ('зворотні клапани не дають рідині піти не в той бік', 'check valves keep the liquid from going the wrong way'))]
+             (None, ('Очікування', 'Standby'), ('клапан ВБ закритий', 'IDU valve closed'), '#a9c7e6', ('в охолодженні 0 імпульсів; в обігріві ЕРВ лишають прочиненим на 56 або 72, тому газ трохи тече', 'in cooling 0 pulses; in heating the EEV stays open at 56 or 72, so a little gas flows'))]
     js = "F('a',1);var z=/static/.test(location.search);for(var i=0;i<3;i++)A('q'+i,z||p===i?1:.4)"
     return cards, ('n — номер порту, 0…15. Service Manual V8 HR, розд. 1.5; режими за схемами потоків розд. 3.', 'n is the port number, 0…15. V8 HR Service Manual, ch. 1.5; modes from the flow diagrams in ch. 3.'), b, js, 21, 1
+
+
+# ================================================================ впорскування пари: відбір рідини після PHE, як у контурі V8 HR
+def injection():
+    b = seg('M220 236 V80 H430', 'hot') + seg('M430 80 H880', 'hot') + seg('M880 80 H1010 V200', 'liq') + seg('M1010 200 V480 H868', 'liq')
+    b += seg('M832 480 H760', 'tpl') + seg('M760 480 H400', 'tpl') + seg('M400 480 H220 V364', 'gas')
+    b += seg('M1010 420 H1120 V395', 'liq') + seg('M1120 362 V150 H1215 V552 H100 V300 H156', 'mid')
+    k = lambda n, g: '<g class="kp" data-k="%d">%s</g>' % (n, g)
+    nn = lambda n, x, y, t: '<circle cx="%d" cy="%d" r="19" class="bd"/><text x="%d" y="%d" text-anchor="middle" class="bt">%d</text>' % (x, y, x, y + 8, n) + tx(x + 28, y + 8, t, 'nm')
+    b += k(1, '<circle class="sh" cx="220" cy="300" r="64"/><g data-g="rot" data-c="220 300"><path d="M220 262 V338 M182 300 H258" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>' + nn(1, 310, 270, ('Компресор', 'Compressor'))) + tx(244, 526, ('впорскування', 'injection'))
+    b += k(2, '<rect class="sh" x="430" y="30" width="450" height="100" rx="16" fill-opacity=".55"/>' + nn(2, 450, 164, ('ВБ: конденсація', 'IDUs: condensation'))) + tx(765, 172, ('через MS і EEV3', 'via the MS and EEV3'))
+    b += k(3, '<rect class="sh" x="960" y="200" width="210" height="150" rx="16" fill-opacity=".55"/>' + nn(3, 640, 270, ('PHE: теплообмінник', 'PHE: heat exchanger'))) + val(1120, 378) + tx(1094, 386, 'EEVC', 'nm', 'end') + dot(1010, 420, 9, O)
+    b += k(4, '<circle class="sh" cx="850" cy="480" r="34"/>' + nn(4, 830, 420, ('EEVA/B', 'EEVA/B'))) + val(850, 480)
+    b += k(5, '<rect class="sh" x="400" y="430" width="360" height="100" rx="16" fill-opacity=".55"/>' + nn(5, 420, 402, ('Випарник ЗБ', 'ODU evaporator')))
+    b += IC('v8hr', 1505, 130, 300, 250) + tx(1505, 300, ('ЗБ V8 Hyper Heat HR', 'V8 Hyper Heat HR ODU'), 'nm', 'middle')
+    for i, (c, t) in enumerate([(R, ('гарячий газ', 'hot gas')), (O, ('рідина', 'liquid')), (V, ('пара проміжного тиску', 'intermediate-pressure vapour')), (B, ('низький тиск', 'low pressure'))]):
+        b += dot(1362, 350 + i * 36, 8, c) + tx(1384, 357 + i * 36, t)
+    cards = [('', ('Компресор', 'Compressor'), ('2 входи', '2 inlets'), R, ('всмоктування і впорскування', 'suction and injection')),
+             ('', ('ВБ через MS', 'IDUs via the MS'), ('тепло в кімнати', 'heat to the rooms'), R, ('рідина вертається трубою НТ', 'liquid returns by the LP pipe')),
+             ('', ('PHE і EEVC', 'PHE and EEVC'), ('рідину відбирають після PHE', 'liquid is tapped after the PHE'), V, ('вона кипить і охолоджує решту', 'it boils and cools the rest')),
+             ('', ('EEVA/B', 'EEVA/B'), ('низький тиск', 'low pressure'), B, ('рідина входить холоднішою', 'liquid enters colder')),
+             ('', ('Випарник', 'Evaporator'), ('до −30 °C', 'down to −30 °C'), B, ('тепло з вулиці', 'heat from outdoors'))]
+    return cards, None, b, JSC, 30, 13
